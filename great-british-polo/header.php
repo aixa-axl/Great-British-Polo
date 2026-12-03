@@ -24,17 +24,17 @@ $header_class = $overlay
 	<?php wp_body_open(); ?>
 
 	<header id="masthead" class="site-header text-white <?php echo esc_attr( $header_class ); ?>">
-		<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-1.5">
-			<div class="flex w-full items-center justify-between border-b border-white px-5 py-4 lg:grid lg:grid-cols-3 lg:px-10 lg:py-[27px]">
-				<div class="hidden lg:flex">
+		<div class="w-full border-b border-white">
+			<div class="mx-auto grid w-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-4 lg:px-10 lg:py-[27px]">
+				<div class="hidden justify-self-start lg:flex">
 					<?php gbp_the_social_icons(); ?>
 				</div>
 
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="justify-self-center no-underline">
-					<?php gbp_the_logo( $logo, 'h-[27px] w-auto max-w-[220px] object-contain object-left lg:w-[325px] lg:max-w-[325px] lg:object-center' ); ?>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="col-start-2 justify-self-center no-underline">
+					<?php gbp_the_logo( $logo, 'h-[27px] w-auto max-w-[220px] object-contain lg:w-[325px] lg:max-w-[325px]' ); ?>
 				</a>
 
-				<div class="flex items-center justify-end gap-3">
+				<div class="col-start-3 flex items-center justify-end gap-3 justify-self-end">
 					<div class="hidden lg:block">
 						<?php
 						if ( ! empty( $button['url'] ) ) {
@@ -55,8 +55,10 @@ $header_class = $overlay
 					</button>
 				</div>
 			</div>
+		</div>
 
-			<nav class="hidden pb-2 text-[16px] leading-[1.2] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] lg:block" aria-label="<?php echo esc_attr__( 'Header menu', 'great-british-polo' ); ?>">
+		<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-1.5">
+			<nav class="hidden pb-2 pt-1.5 text-[16px] leading-[1.2] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] lg:block" aria-label="<?php echo esc_attr__( 'Header menu', 'great-british-polo' ); ?>">
 				<?php gbp_the_header_nav( 'gbp-menu' ); ?>
 			</nav>
 		</div>
