@@ -1,0 +1,398 @@
+<?php
+/**
+ * Great British Polo theme functions.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Theme setup.
+ */
+function gbp_theme_setup() {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+
+	register_nav_menus(
+		array(
+			'primary'      => __( 'Header menu', 'great-british-polo' ),
+			'footer_col_1' => __( 'Footer column 1', 'great-british-polo' ),
+			'footer_col_2' => __( 'Footer column 2', 'great-british-polo' ),
+			'footer_legal' => __( 'Footer legal links', 'great-british-polo' ),
+		)
+	);
+
+	load_theme_textdomain( 'great-british-polo', get_template_directory() . '/languages' );
+}
+add_action( 'after_setup_theme', 'gbp_theme_setup' );
+
+/**
+ * Enqueue compiled Tailwind CSS and the theme script.
+ */
+function gbp_enqueue_assets() {
+	$css_rel  = '/assets/css/style.css';
+	$css_abs  = get_stylesheet_directory() . $css_rel;
+	$js_rel   = '/assets/js/main.js';
+	$js_abs   = get_stylesheet_directory() . $js_rel;
+	$version  = wp_get_theme()->get( 'Version' );
+
+	wp_enqueue_style(
+		'great-british-polo-fonts',
+		'https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Prata&display=swap',
+		array(),
+		null
+	);
+
+	wp_enqueue_style(
+		'great-british-polo-style',
+		get_stylesheet_directory_uri() . $css_rel,
+		array( 'great-british-polo-fonts' ),
+		file_exists( $css_abs ) ? filemtime( $css_abs ) : $version
+	);
+
+	wp_enqueue_script(
+		'great-british-polo-main',
+		get_stylesheet_directory_uri() . $js_rel,
+		array(),
+		file_exists( $js_abs ) ? filemtime( $js_abs ) : $version,
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'gbp_enqueue_assets' );
+
+/**
+ * Keep ACF field groups in the theme so deploys do not drop them.
+ */
+add_filter(
+	'acf/settings/save_json',
+	function () {
+		return get_stylesheet_directory() . '/acf-json';
+	}
+);
+
+add_filter(
+	'acf/settings/load_json',
+	function ( $paths ) {
+		$paths[] = get_stylesheet_directory() . '/acf-json';
+		return $paths;
+	}
+);
+
+/**
+ * Header & Footer options page. Field group location uses menu slug header-footer.
+ */
+function gbp_register_acf_options_page() {
+	if ( ! function_exists( 'acf_add_options_page' ) ) {
+		return;
+	}
+
+	acf_add_options_page(
+		array(
+			'page_title' => __( 'Header & Footer', 'great-british-polo' ),
+			'menu_title' => __( 'Header & Footer', 'great-british-polo' ),
+			'menu_slug'  => 'header-footer',
+			'capability' => 'edit_theme_options',
+			'redirect'   => false,
+			'position'   => 59,
+		)
+	);
+}
+add_action( 'acf/init', 'gbp_register_acf_options_page' );
+
+/**
+ * URL for an ACF image field.
+ *
+ * @param int|array|false $image Image field value.
+ * @param string          $size  Image size.
+ * @return string
+ */
+function gbp_image_url( $image, $size = 'full' ) {
+	if ( is_numeric( $image ) ) {
+		$url = wp_get_attachment_image_url( (int) $image, $size );
+		return $url ? $url : '';
+	}
+
+	if ( is_array( $image ) ) {
+		if ( 'full' !== $size && ! empty( $image['sizes'][ $size ] ) ) {
+			return $image['sizes'][ $size ];
+		}
+		if ( ! empty( $image['url'] ) ) {
+			return $image['url'];
+		}
+		if ( ! empty( $image['ID'] ) ) {
+			$url = wp_get_attachment_image_url( (int) $image['ID'], $size );
+			return $url ? $url : '';
+		}
+	}
+
+	return '';
+}
+
+/**
+ * Alt text for an ACF image field.
+ *
+ * @param int|array|false $image Image field value.
+ * @return string
+ */
+function gbp_image_alt( $image ) {
+	if ( is_array( $image ) && ! empty( $image['alt'] ) ) {
+		return $image['alt'];
+	}
+
+	return get_bloginfo( 'name' );
+}
+
+/**
+ * Print an ACF image (attachment ID or image array).
+ *
+ * @param int|array|false $image Image field value.
+ * @param string          $class CSS classes.
+ * @param string          $size  Image size.
+ */
+function gbp_the_image( $image, $class = '', $size = 'full' ) {
+	$url = gbp_image_url( $image, $size );
+	if ( ! $url ) {
+		return;
+	}
+
+	printf(
+		'<img src="%s" alt="%s" class="%s" />',
+		esc_url( $url ),
+		esc_attr( gbp_image_alt( $image ) ),
+		esc_attr( $class )
+	);
+}
+
+/**
+ * Wordmark. Uses the options image when set, otherwise the white logo from the design.
+ *
+ * @param int|array|false $image Image field value.
+ * @param string          $class CSS classes.
+ */
+function gbp_the_logo( $image, $class = '' ) {
+	if ( gbp_image_url( $image ) ) {
+		gbp_the_image( $image, $class );
+		return;
+	}
+
+	printf(
+		'<img src="%s" alt="%s" class="%s" width="325" height="27" />',
+		esc_url( get_stylesheet_directory_uri() . '/assets/images/logo-white.png' ),
+		esc_attr( get_bloginfo( 'name' ) ),
+		esc_attr( $class )
+	);
+}
+
+/**
+ * Print an ACF link field.
+ *
+ * @param array|false $link  Link field value.
+ * @param string      $class CSS classes.
+ */
+function gbp_the_link( $link, $class = '' ) {
+	if ( empty( $link['url'] ) ) {
+		return;
+	}
+
+	$title  = ! empty( $link['title'] ) ? $link['title'] : $link['url'];
+	$target = ! empty( $link['target'] ) ? $link['target'] : '';
+	$rel    = '_blank' === $target ? 'noopener noreferrer' : '';
+	?>
+	<a
+		href="<?php echo esc_url( $link['url'] ); ?>"
+		class="<?php echo esc_attr( $class ); ?>"
+		<?php echo $target ? 'target="' . esc_attr( $target ) . '"' : ''; ?>
+		<?php echo $rel ? 'rel="' . esc_attr( $rel ) . '"' : ''; ?>
+	><?php echo esc_html( $title ); ?></a>
+	<?php
+}
+
+/**
+ * Shared args for wp_nav_menu().
+ *
+ * @param string $location Theme location.
+ * @param string $class    Menu class.
+ * @return array
+ */
+function gbp_menu_args( $location, $class ) {
+	return array(
+		'theme_location' => $location,
+		'container'      => false,
+		'menu_class'     => $class,
+		'fallback_cb'    => false,
+		'depth'          => 2,
+	);
+}
+
+/**
+ * True when the first page section is full-bleed media the header should sit on.
+ *
+ * @return bool
+ */
+function gbp_header_overlays_media() {
+	if ( ! function_exists( 'get_field' ) || ! is_singular() ) {
+		return false;
+	}
+
+	$sections = get_field( 'page_sections' );
+	if ( empty( $sections[0]['acf_fc_layout'] ) ) {
+		return false;
+	}
+
+	return in_array( $sections[0]['acf_fc_layout'], array( 'hero', 'gallery_banner', 'statement_image' ), true );
+}
+
+/**
+ * Button classes from the Figma button component.
+ *
+ * @param string $variant night, saddle, or forest.
+ * @return string
+ */
+function gbp_button_class( $variant = 'night' ) {
+	$backgrounds = array(
+		'night'  => 'bg-night',
+		'saddle' => 'bg-saddle',
+		'forest' => 'bg-forest',
+	);
+	$background  = isset( $backgrounds[ $variant ] ) ? $backgrounds[ $variant ] : $backgrounds['night'];
+
+	return 'inline-flex items-center justify-center border-2 border-champagne px-[38px] py-3 text-center font-sans text-[16px] uppercase leading-[1.2] text-champagne no-underline ' . $background;
+}
+
+/**
+ * Print an ACF link as a design-system button.
+ *
+ * @param array|false $link    Link field value.
+ * @param string      $variant night, saddle, or forest.
+ */
+function gbp_the_button( $link, $variant = 'night' ) {
+	gbp_the_link( $link, gbp_button_class( $variant ) );
+}
+
+/**
+ * Social rows from Header & Footer, or the three design icons when none are saved yet.
+ *
+ * @return array
+ */
+function gbp_social_links() {
+	$rows = function_exists( 'get_field' ) ? get_field( 'footer_social', 'option' ) : array();
+	if ( is_array( $rows ) && $rows ) {
+		return $rows;
+	}
+
+	return array(
+		array(
+			'label' => 'Instagram',
+			'url'   => '',
+		),
+		array(
+			'label' => 'LinkedIn',
+			'url'   => '',
+		),
+		array(
+			'label' => 'Facebook',
+			'url'   => '',
+		),
+	);
+}
+
+/**
+ * Theme SVG for a known social network.
+ *
+ * @param string $label Network name.
+ * @return string
+ */
+function gbp_social_icon_uri( $label ) {
+	$map = array(
+		'instagram' => 'social/instagram.svg',
+		'linkedin'  => 'social/linkedin.svg',
+		'facebook'  => 'social/facebook.svg',
+	);
+	$key = strtolower( trim( (string) $label ) );
+
+	if ( ! isset( $map[ $key ] ) ) {
+		return '';
+	}
+
+	return get_stylesheet_directory_uri() . '/assets/images/' . $map[ $key ];
+}
+
+/**
+ * Print the social icon row.
+ */
+function gbp_the_social_icons() {
+	echo '<ul class="m-0 flex list-none items-center gap-3 p-0">';
+	foreach ( gbp_social_links() as $item ) {
+		$label = isset( $item['label'] ) ? $item['label'] : '';
+		$url   = isset( $item['url'] ) ? $item['url'] : '';
+		$icon  = gbp_image_url( isset( $item['icon'] ) ? $item['icon'] : '' );
+		if ( ! $icon ) {
+			$icon = gbp_social_icon_uri( $label );
+		}
+		if ( ! $icon ) {
+			continue;
+		}
+
+		$img = sprintf(
+			'<img src="%s" alt="" width="20" height="20" />',
+			esc_url( $icon )
+		);
+
+		echo '<li>';
+		if ( $url ) {
+			printf(
+				'<a href="%s" class="block" target="_blank" rel="noopener noreferrer">%s<span class="sr-only">%s</span></a>',
+				esc_url( $url ),
+				$img,
+				esc_html( $label )
+			);
+		} else {
+			echo $img;
+		}
+		echo '</li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * Labels shown until a menu is assigned in Appearance → Menus.
+ *
+ * @param string $location Theme location.
+ * @return array
+ */
+function gbp_menu_placeholders( $location ) {
+	$menus = array(
+		'primary'      => array( 'Events', 'What we do', 'Partnerships', 'Gallery' ),
+		'footer_col_1' => array( 'Events', 'World Tour', 'Private Events', 'Escorted Tours', 'Gallery' ),
+		'footer_col_2' => array( 'Brand Partnerships', 'Sponsorship', 'Enquire' ),
+		'footer_legal' => array( 'Privacy Policy', 'Terms & Conditions' ),
+	);
+
+	return isset( $menus[ $location ] ) ? $menus[ $location ] : array();
+}
+
+/**
+ * Print a theme menu, or the design labels when that location is still empty.
+ *
+ * @param string $location Theme location.
+ * @param string $class    Menu class.
+ */
+function gbp_the_menu( $location, $class ) {
+	if ( has_nav_menu( $location ) ) {
+		wp_nav_menu( gbp_menu_args( $location, $class ) );
+		return;
+	}
+
+	$items = gbp_menu_placeholders( $location );
+	if ( ! $items ) {
+		return;
+	}
+
+	echo '<ul class="' . esc_attr( $class ) . '">';
+	foreach ( $items as $label ) {
+		echo '<li><span>' . esc_html( $label ) . '</span></li>';
+	}
+	echo '</ul>';
+}

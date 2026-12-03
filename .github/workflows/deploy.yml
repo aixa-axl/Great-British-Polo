@@ -1,0 +1,37 @@
+name: Deploy to WP Engine
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: great-british-polo/package-lock.json
+
+      - name: Install theme dependencies
+        run: npm ci
+        working-directory: great-british-polo
+
+      - name: Build Tailwind assets
+        run: npm run build
+        working-directory: great-british-polo
+
+      - name: Deploy to staging
+        uses: wpengine/github-action-wpe-site-deploy@v3
+        with:
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
+          WPE_ENV: greatbriti1stg
+          SRC_PATH: "great-british-polo/"
+          REMOTE_PATH: "wp-content/themes/great-british-polo/"
+          FLAGS: -avz --inplace --delete --exclude-from=great-british-polo/.deployignore
+          CACHE_CLEAR: false

@@ -1,0 +1,181 @@
+{
+    "key": "group_gbp_header_footer",
+    "title": "Header & Footer",
+    "fields": [
+        {
+            "key": "field_gbp_header_tab",
+            "label": "Header",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_gbp_header_logo",
+            "label": "Logo",
+            "name": "header_logo",
+            "type": "image",
+            "required": 0,
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_gbp_header_button",
+            "label": "Button",
+            "name": "header_button",
+            "type": "link",
+            "instructions": "Button label and URL.",
+            "required": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_gbp_footer_tab",
+            "label": "Footer",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_gbp_footer_tagline",
+            "label": "Tagline",
+            "name": "footer_tagline",
+            "type": "textarea",
+            "instructions": "Two lines. Shown in the large serif type.",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_gbp_footer_col_1_heading",
+            "label": "Column 1 heading",
+            "name": "footer_col_1_heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "Explore"
+        },
+        {
+            "key": "field_gbp_footer_col_2_heading",
+            "label": "Column 2 heading",
+            "name": "footer_col_2_heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "Work with us"
+        },
+        {
+            "key": "field_gbp_footer_logo",
+            "label": "Logo",
+            "name": "footer_logo",
+            "type": "image",
+            "required": 0,
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_gbp_footer_phone",
+            "label": "Phone",
+            "name": "footer_phone",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_gbp_footer_email",
+            "label": "Email",
+            "name": "footer_email",
+            "type": "email",
+            "required": 0
+        },
+        {
+            "key": "field_gbp_footer_address",
+            "label": "Address",
+            "name": "footer_address",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_gbp_footer_social",
+            "label": "Social links",
+            "name": "footer_social",
+            "type": "repeater",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add social link",
+            "sub_fields": [
+                {
+                    "key": "field_gbp_social_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_gbp_social_url",
+                    "label": "URL",
+                    "name": "url",
+                    "type": "url",
+                    "required": 0
+                },
+                {
+                    "key": "field_gbp_social_icon",
+                    "label": "Icon",
+                    "name": "icon",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "array",
+                    "preview_size": "thumbnail",
+                    "library": "all"
+                }
+            ]
+        },
+        {
+            "key": "field_gbp_footer_legal",
+            "label": "Legal text",
+            "name": "footer_legal",
+            "type": "repeater",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add legal block",
+            "sub_fields": [
+                {
+                    "key": "field_gbp_legal_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "wysiwyg",
+                    "required": 0,
+                    "tabs": "all",
+                    "toolbar": "basic",
+                    "media_upload": 0
+                }
+            ]
+        },
+        {
+            "key": "field_gbp_footer_copyright",
+            "label": "Copyright line",
+            "name": "footer_copyright",
+            "type": "text",
+            "instructions": "Shown after the year.",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "header-footer"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1764774000
+}
