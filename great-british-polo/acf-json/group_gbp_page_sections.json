@@ -81,6 +81,77 @@
                             "return_format": "array"
                         }
                     ]
+                },
+                "layout_gbp_featured_event": {
+                    "key": "layout_gbp_featured_event",
+                    "name": "featured_event",
+                    "label": "Featured event",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_event_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_event_destination",
+                            "label": "Destination",
+                            "name": "destination",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_event_venue",
+                            "label": "Venue",
+                            "name": "venue",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_event_date",
+                            "label": "Date",
+                            "name": "date",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_event_image",
+                            "label": "Image",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "array",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_gbp_event_caption",
+                            "label": "Caption",
+                            "name": "caption",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_event_caption_link",
+                            "label": "Caption link",
+                            "name": "caption_link",
+                            "type": "link",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_gbp_event_button",
+                            "label": "Button",
+                            "name": "button",
+                            "type": "link",
+                            "required": 0,
+                            "return_format": "array"
+                        }
+                    ]
                 }
             },
             "button_label": "Add section"
@@ -104,5 +175,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764781200
+    "modified": 1764781800
 }
