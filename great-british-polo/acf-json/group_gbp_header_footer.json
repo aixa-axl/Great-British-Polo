@@ -14,6 +14,7 @@
             "label": "Logo",
             "name": "header_logo",
             "type": "image",
+            "instructions": "White wordmark for the centre of the navigation.",
             "required": 0,
             "return_format": "array",
             "preview_size": "medium",
@@ -21,12 +22,69 @@
         },
         {
             "key": "field_gbp_header_button",
-            "label": "Button",
+            "label": "Enquire button",
             "name": "header_button",
             "type": "link",
-            "instructions": "Button label and URL.",
+            "instructions": "Button label and URL. Defaults to Enquire when empty.",
             "required": 0,
             "return_format": "array"
+        },
+        {
+            "key": "field_gbp_header_nav_links",
+            "label": "Nav links",
+            "name": "header_nav_links",
+            "type": "repeater",
+            "instructions": "Second row under the logo. Example: Events, What we do, Partnerships, Gallery.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add link",
+            "sub_fields": [
+                {
+                    "key": "field_gbp_header_nav_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                }
+            ]
+        },
+        {
+            "key": "field_gbp_header_social",
+            "label": "Social links",
+            "name": "header_social",
+            "type": "repeater",
+            "instructions": "Left of the logo. Label Instagram, LinkedIn, or Facebook to use the built-in icons. Also shown in the footer.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add social link",
+            "sub_fields": [
+                {
+                    "key": "field_gbp_header_social_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_gbp_header_social_url",
+                    "label": "URL",
+                    "name": "url",
+                    "type": "url",
+                    "required": 0
+                },
+                {
+                    "key": "field_gbp_header_social_icon",
+                    "label": "Icon",
+                    "name": "icon",
+                    "type": "image",
+                    "instructions": "Optional. Leave empty to use the theme icon for Instagram, LinkedIn, or Facebook.",
+                    "required": 0,
+                    "return_format": "array",
+                    "preview_size": "thumbnail",
+                    "library": "all"
+                }
+            ]
         },
         {
             "key": "field_gbp_footer_tab",
@@ -95,41 +153,6 @@
             "new_lines": ""
         },
         {
-            "key": "field_gbp_footer_social",
-            "label": "Social links",
-            "name": "footer_social",
-            "type": "repeater",
-            "required": 0,
-            "layout": "table",
-            "button_label": "Add social link",
-            "sub_fields": [
-                {
-                    "key": "field_gbp_social_label",
-                    "label": "Label",
-                    "name": "label",
-                    "type": "text",
-                    "required": 0
-                },
-                {
-                    "key": "field_gbp_social_url",
-                    "label": "URL",
-                    "name": "url",
-                    "type": "url",
-                    "required": 0
-                },
-                {
-                    "key": "field_gbp_social_icon",
-                    "label": "Icon",
-                    "name": "icon",
-                    "type": "image",
-                    "required": 0,
-                    "return_format": "array",
-                    "preview_size": "thumbnail",
-                    "library": "all"
-                }
-            ]
-        },
-        {
             "key": "field_gbp_footer_legal",
             "label": "Legal text",
             "name": "footer_legal",
@@ -177,5 +200,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764774000
+    "modified": 1764777600
 }

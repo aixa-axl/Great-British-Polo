@@ -2,8 +2,8 @@
 /**
  * Header. Sits over a hero when the first section is full-bleed media.
  *
- * Options: header_logo, header_button, footer_social.
- * Menu location: primary.
+ * Options (Header & Footer → Header):
+ * header_logo, header_button, header_nav_links, header_social.
  */
 
 $logo    = function_exists( 'get_field' ) ? get_field( 'header_logo', 'option' ) : null;
@@ -57,13 +57,13 @@ $header_class = $overlay
 			</div>
 
 			<nav class="hidden pb-2 text-[16px] leading-[1.2] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] lg:block" aria-label="<?php echo esc_attr__( 'Header menu', 'great-british-polo' ); ?>">
-				<?php gbp_the_menu( 'primary', 'gbp-menu' ); ?>
+				<?php gbp_the_header_nav( 'gbp-menu' ); ?>
 			</nav>
 		</div>
 
 		<div id="mobile-nav-panel" class="border-t border-white/30 bg-night px-5 py-6 lg:hidden" data-mobile-nav-panel hidden>
 			<nav aria-label="<?php echo esc_attr__( 'Header menu', 'great-british-polo' ); ?>">
-				<?php gbp_the_menu( 'primary', 'gbp-menu-stack text-[16px] leading-[1.2]' ); ?>
+				<?php gbp_the_header_nav( 'gbp-menu-stack text-[16px] leading-[1.2]' ); ?>
 			</nav>
 			<div class="mt-6">
 				<?php

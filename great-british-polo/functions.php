@@ -272,12 +272,15 @@ function gbp_the_button( $link, $variant = 'night' ) {
 }
 
 /**
- * Social rows from Header & Footer, or the three design icons when none are saved yet.
+ * Social rows from Header & Footer → Header, or the three design icons when none are saved yet.
  *
  * @return array
  */
 function gbp_social_links() {
-	$rows = function_exists( 'get_field' ) ? get_field( 'footer_social', 'option' ) : array();
+	$rows = function_exists( 'get_field' ) ? get_field( 'header_social', 'option' ) : array();
+	if ( ! is_array( $rows ) || ! $rows ) {
+		$rows = function_exists( 'get_field' ) ? get_field( 'footer_social', 'option' ) : array();
+	}
 	if ( is_array( $rows ) && $rows ) {
 		return $rows;
 	}
@@ -296,6 +299,45 @@ function gbp_social_links() {
 			'url'   => '',
 		),
 	);
+}
+
+/**
+ * Header nav rows from Header & Footer → Header.
+ *
+ * @return array
+ */
+function gbp_header_nav_links() {
+	$rows = function_exists( 'get_field' ) ? get_field( 'header_nav_links', 'option' ) : array();
+	if ( is_array( $rows ) && $rows ) {
+		return $rows;
+	}
+
+	return array();
+}
+
+/**
+ * Print the header nav from ACF, the primary menu, or design placeholders.
+ *
+ * @param string $class Menu class.
+ */
+function gbp_the_header_nav( $class ) {
+	$rows = gbp_header_nav_links();
+	if ( $rows ) {
+		echo '<ul class="' . esc_attr( $class ) . '">';
+		foreach ( $rows as $row ) {
+			$link = isset( $row['link'] ) ? $row['link'] : null;
+			if ( empty( $link['url'] ) ) {
+				continue;
+			}
+			echo '<li>';
+			gbp_the_link( $link, 'text-inherit no-underline' );
+			echo '</li>';
+		}
+		echo '</ul>';
+		return;
+	}
+
+	gbp_the_menu( 'primary', $class );
 }
 
 /**
