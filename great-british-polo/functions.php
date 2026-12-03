@@ -399,42 +399,51 @@ function gbp_the_social_icons() {
 }
 
 /**
- * Labels shown until a menu is assigned in Appearance → Menus.
+ * Print a list of ACF link rows. Returns true when at least one link printed.
  *
- * @param string $location Theme location.
- * @return array
+ * @param array|false $rows  Repeater rows with a link sub field.
+ * @param string      $class List class.
+ * @return bool
  */
-function gbp_menu_placeholders( $location ) {
-	$menus = array(
-		'primary'      => array( 'Events', 'What we do', 'Partnerships', 'Gallery' ),
-		'footer_col_1' => array( 'Events', 'World Tour', 'Private Events', 'Escorted Tours', 'Gallery' ),
-		'footer_col_2' => array( 'Brand Partnerships', 'Sponsorship', 'Enquire' ),
-		'footer_legal' => array( 'Privacy Policy', 'Terms & Conditions' ),
-	);
+function gbp_the_link_rows( $rows, $class ) {
+	if ( ! is_array( $rows ) || ! $rows ) {
+		return false;
+	}
 
-	return isset( $menus[ $location ] ) ? $menus[ $location ] : array();
+	$printed = false;
+	ob_start();
+	echo '<ul class="' . esc_attr( $class ) . '">';
+	foreach ( $rows as $row ) {
+		$link = isset( $row['link'] ) ? $row['link'] : null;
+		if ( empty( $link['url'] ) ) {
+			continue;
+		}
+		$printed = true;
+		echo '<li>';
+		gbp_the_link( $link, 'text-inherit no-underline' );
+		echo '</li>';
+	}
+	echo '</ul>';
+	$html = ob_get_clean();
+
+	if ( ! $printed ) {
+		return false;
+	}
+
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	return true;
 }
 
 /**
- * Print a theme menu, or the design labels when that location is still empty.
+ * Print a theme menu when one is assigned. No placeholder labels.
  *
  * @param string $location Theme location.
  * @param string $class    Menu class.
  */
 function gbp_the_menu( $location, $class ) {
-	if ( has_nav_menu( $location ) ) {
-		wp_nav_menu( gbp_menu_args( $location, $class ) );
+	if ( ! has_nav_menu( $location ) ) {
 		return;
 	}
 
-	$items = gbp_menu_placeholders( $location );
-	if ( ! $items ) {
-		return;
-	}
-
-	echo '<ul class="' . esc_attr( $class ) . '">';
-	foreach ( $items as $label ) {
-		echo '<li><span>' . esc_html( $label ) . '</span></li>';
-	}
-	echo '</ul>';
+	wp_nav_menu( gbp_menu_args( $location, $class ) );
 }

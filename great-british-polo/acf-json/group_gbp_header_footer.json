@@ -98,7 +98,7 @@
             "label": "Tagline",
             "name": "footer_tagline",
             "type": "textarea",
-            "instructions": "Two lines. Shown in the large serif type.",
+            "instructions": "Two lines. Large Prata text on the left.",
             "required": 0,
             "rows": 2,
             "new_lines": ""
@@ -108,22 +108,61 @@
             "label": "Column 1 heading",
             "name": "footer_col_1_heading",
             "type": "text",
+            "instructions": "e.g. Explore",
+            "required": 0
+        },
+        {
+            "key": "field_gbp_footer_col_1_links",
+            "label": "Column 1 links",
+            "name": "footer_col_1_links",
+            "type": "repeater",
             "required": 0,
-            "default_value": "Explore"
+            "layout": "table",
+            "button_label": "Add link",
+            "sub_fields": [
+                {
+                    "key": "field_gbp_footer_col_1_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                }
+            ]
         },
         {
             "key": "field_gbp_footer_col_2_heading",
             "label": "Column 2 heading",
             "name": "footer_col_2_heading",
             "type": "text",
+            "instructions": "e.g. Work with us",
+            "required": 0
+        },
+        {
+            "key": "field_gbp_footer_col_2_links",
+            "label": "Column 2 links",
+            "name": "footer_col_2_links",
+            "type": "repeater",
             "required": 0,
-            "default_value": "Work with us"
+            "layout": "table",
+            "button_label": "Add link",
+            "sub_fields": [
+                {
+                    "key": "field_gbp_footer_col_2_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                }
+            ]
         },
         {
             "key": "field_gbp_footer_logo",
             "label": "Logo",
             "name": "footer_logo",
             "type": "image",
+            "instructions": "White wordmark on the right.",
             "required": 0,
             "return_format": "array",
             "preview_size": "medium",
@@ -144,42 +183,32 @@
             "required": 0
         },
         {
-            "key": "field_gbp_footer_address",
-            "label": "Address",
-            "name": "footer_address",
-            "type": "textarea",
-            "required": 0,
-            "rows": 3,
-            "new_lines": ""
-        },
-        {
-            "key": "field_gbp_footer_legal",
-            "label": "Legal text",
-            "name": "footer_legal",
-            "type": "repeater",
-            "required": 0,
-            "layout": "block",
-            "button_label": "Add legal block",
-            "sub_fields": [
-                {
-                    "key": "field_gbp_legal_text",
-                    "label": "Text",
-                    "name": "text",
-                    "type": "wysiwyg",
-                    "required": 0,
-                    "tabs": "all",
-                    "toolbar": "basic",
-                    "media_upload": 0
-                }
-            ]
-        },
-        {
             "key": "field_gbp_footer_copyright",
-            "label": "Copyright line",
+            "label": "Copyright name",
             "name": "footer_copyright",
             "type": "text",
-            "instructions": "Shown after the year.",
+            "instructions": "Shown before \u00a9 and the year. e.g. Great British Polo",
             "required": 0
+        },
+        {
+            "key": "field_gbp_footer_legal_links",
+            "label": "Legal links",
+            "name": "footer_legal_links",
+            "type": "repeater",
+            "instructions": "e.g. Privacy Policy \u00b7 Terms & Conditions",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add link",
+            "sub_fields": [
+                {
+                    "key": "field_gbp_footer_legal_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                }
+            ]
         }
     ],
     "location": [
@@ -200,5 +229,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764777600
+    "modified": 1764783000
 }

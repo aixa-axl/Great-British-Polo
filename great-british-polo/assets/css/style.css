@@ -713,8 +713,8 @@ body {
   margin-bottom: 0.75rem;
 }
 
-.mb-\[21px\] {
-  margin-bottom: 21px;
+.mb-4 {
+  margin-bottom: 1rem;
 }
 
 .mt-6 {
@@ -793,6 +793,10 @@ body {
   max-width: 220px;
 }
 
+.max-w-\[280px\] {
+  max-width: 280px;
+}
+
 .max-w-\[319px\] {
   max-width: 319px;
 }
@@ -853,6 +857,10 @@ body {
   gap: 2.5rem;
 }
 
+.gap-12 {
+  gap: 3rem;
+}
+
 .gap-3 {
   gap: 0.75rem;
 }
@@ -865,12 +873,8 @@ body {
   gap: 1.5rem;
 }
 
-.gap-\[34px\] {
-  gap: 34px;
-}
-
-.gap-\[52px\] {
-  gap: 52px;
+.gap-8 {
+  gap: 2rem;
 }
 
 .gap-\[7px\] {
@@ -985,6 +989,11 @@ body {
      object-position: center;
 }
 
+.object-left {
+  -o-object-position: left;
+     object-position: left;
+}
+
 .p-0 {
   padding: 0px;
 }
@@ -1002,11 +1011,6 @@ body {
 .px-\[38px\] {
   padding-left: 38px;
   padding-right: 38px;
-}
-
-.py-10 {
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
 }
 
 .py-12 {
@@ -1044,6 +1048,11 @@ body {
   padding-bottom: 1.5rem;
 }
 
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
 .pb-2 {
   padding-bottom: 0.5rem;
 }
@@ -1073,6 +1082,10 @@ body {
   line-height: 2.25rem;
 }
 
+.text-\[15px\] {
+  font-size: 15px;
+}
+
 .text-\[16px\] {
   font-size: 16px;
 }
@@ -1085,24 +1098,16 @@ body {
   font-size: 18px;
 }
 
-.text-\[19px\] {
-  font-size: 19px;
-}
-
 .text-\[20px\] {
   font-size: 20px;
 }
 
-.text-\[22px\] {
-  font-size: 22px;
+.text-\[26px\] {
+  font-size: 26px;
 }
 
 .text-\[28px\] {
   font-size: 28px;
-}
-
-.text-\[33px\] {
-  font-size: 33px;
 }
 
 .text-\[36px\] {
@@ -1214,14 +1219,6 @@ body {
     flex-direction: row;
   }
 
-  .sm\:items-center {
-    align-items: center;
-  }
-
-  .sm\:justify-between {
-    justify-content: space-between;
-  }
-
   .sm\:gap-16 {
     gap: 4rem;
   }
@@ -1239,6 +1236,10 @@ body {
 
   .md\:bottom-8 {
     bottom: 2rem;
+  }
+
+  .md\:mb-5 {
+    margin-bottom: 1.25rem;
   }
 
   .md\:block {
@@ -1261,8 +1262,24 @@ body {
     max-width: 877px;
   }
 
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:items-center {
+    align-items: center;
+  }
+
+  .md\:justify-between {
+    justify-content: space-between;
+  }
+
   .md\:gap-12 {
     gap: 3rem;
+  }
+
+  .md\:gap-14 {
+    gap: 3.5rem;
   }
 
   .md\:gap-5 {
@@ -1271,6 +1288,10 @@ body {
 
   .md\:gap-8 {
     gap: 2rem;
+  }
+
+  .md\:gap-9 {
+    gap: 2.25rem;
   }
 
   .md\:bg-transparent {
@@ -1292,9 +1313,27 @@ body {
     padding-bottom: 0px;
   }
 
+  .md\:py-10 {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .md\:py-14 {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
   .md\:py-20 {
     padding-top: 5rem;
     padding-bottom: 5rem;
+  }
+
+  .md\:text-\[16px\] {
+    font-size: 16px;
+  }
+
+  .md\:text-\[18px\] {
+    font-size: 18px;
   }
 
   .md\:text-\[19px\] {
@@ -1305,12 +1344,20 @@ body {
     font-size: 20px;
   }
 
+  .md\:text-\[21px\] {
+    font-size: 21px;
+  }
+
   .md\:text-\[22px\] {
     font-size: 22px;
   }
 
   .md\:text-\[24px\] {
     font-size: 24px;
+  }
+
+  .md\:text-\[30px\] {
+    font-size: 30px;
   }
 
   .md\:text-\[34px\] {
@@ -1336,6 +1383,10 @@ body {
     bottom: 70px;
   }
 
+  .lg\:mb-\[21px\] {
+    margin-bottom: 21px;
+  }
+
   .lg\:block {
     display: block;
   }
@@ -1356,12 +1407,24 @@ body {
     min-height: 640px;
   }
 
+  .lg\:w-\[207px\] {
+    width: 207px;
+  }
+
   .lg\:w-\[325px\] {
     width: 325px;
   }
 
+  .lg\:w-\[401px\] {
+    width: 401px;
+  }
+
   .lg\:max-w-\[325px\] {
     max-width: 325px;
+  }
+
+  .lg\:max-w-none {
+    max-width: none;
   }
 
   .lg\:flex-row {
@@ -1380,6 +1443,10 @@ body {
     justify-content: space-between;
   }
 
+  .lg\:gap-0 {
+    gap: 0px;
+  }
+
   .lg\:gap-\[19px\] {
     gap: 19px;
   }
@@ -1388,8 +1455,16 @@ body {
     gap: 22px;
   }
 
+  .lg\:gap-\[34px\] {
+    gap: 34px;
+  }
+
   .lg\:gap-\[38px\] {
     gap: 38px;
+  }
+
+  .lg\:gap-\[52px\] {
+    gap: 52px;
   }
 
   .lg\:gap-\[60px\] {
@@ -1428,6 +1503,10 @@ body {
     text-align: right;
   }
 
+  .lg\:text-\[19px\] {
+    font-size: 19px;
+  }
+
   .lg\:text-\[21px\] {
     font-size: 21px;
   }
@@ -1442,6 +1521,10 @@ body {
 
   .lg\:text-\[28px\] {
     font-size: 28px;
+  }
+
+  .lg\:text-\[33px\] {
+    font-size: 33px;
   }
 
   .lg\:text-\[40px\] {
