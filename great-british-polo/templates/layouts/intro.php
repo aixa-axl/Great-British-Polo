@@ -1,0 +1,45 @@
+<?php
+/**
+ * Layout: intro
+ * Centred title, subtitle, body, and night button.
+ */
+
+$title    = get_sub_field( 'title' );
+$subtitle = get_sub_field( 'subtitle' );
+$body     = get_sub_field( 'body' );
+$button   = get_sub_field( 'button' );
+
+if ( ! $title && ! $subtitle && ! $body && empty( $button['url'] ) ) {
+	return;
+}
+?>
+<section class="bg-white px-5 py-16 text-night md:px-8 md:py-20 lg:py-[100px]">
+	<div class="mx-auto flex w-full max-w-[636px] flex-col items-center gap-10 text-center md:gap-12 lg:gap-[69px]">
+		<div class="flex w-full flex-col items-center gap-6 md:gap-8 lg:gap-[38px]">
+			<?php if ( $title || $subtitle ) : ?>
+				<div class="flex w-full flex-col items-center gap-1.5">
+					<?php if ( $title ) : ?>
+						<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+							<?php echo esc_html( $title ); ?>
+						</h2>
+					<?php endif; ?>
+					<?php if ( $subtitle ) : ?>
+						<p class="font-display text-[20px] leading-[1.1] tracking-[-0.72px] md:text-[22px] lg:text-[24px]">
+							<?php echo nl2br( esc_html( $subtitle ) ); ?>
+						</p>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( $body ) : ?>
+				<div class="gbp-prose w-full max-w-[592px] font-sans text-[18px] font-light leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px]">
+					<?php echo wp_kses_post( $body ); ?>
+				</div>
+			<?php endif; ?>
+		</div>
+
+		<?php if ( ! empty( $button['url'] ) ) : ?>
+			<?php gbp_the_button( $button, 'night' ); ?>
+		<?php endif; ?>
+	</div>
+</section>

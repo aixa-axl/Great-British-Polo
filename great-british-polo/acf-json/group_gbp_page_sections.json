@@ -32,11 +32,53 @@
                             "label": "Placeholder image",
                             "name": "placeholder",
                             "type": "image",
-                            "instructions": "Shown until a video is uploaded, and used as the video poster. Upload the hero still here — it is not stored in the theme.",
+                            "instructions": "Shown until a video is uploaded, and used as the video poster. Upload the hero still here \u2014 it is not stored in the theme.",
                             "required": 0,
                             "return_format": "array",
                             "preview_size": "medium",
                             "library": "all"
+                        }
+                    ]
+                },
+                "layout_gbp_intro": {
+                    "key": "layout_gbp_intro",
+                    "name": "intro",
+                    "label": "Intro",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_intro_title",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_intro_subtitle",
+                            "label": "Subtitle",
+                            "name": "subtitle",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_intro_body",
+                            "label": "Body",
+                            "name": "body",
+                            "type": "wysiwyg",
+                            "required": 0,
+                            "tabs": "all",
+                            "toolbar": "basic",
+                            "media_upload": 0
+                        },
+                        {
+                            "key": "field_gbp_intro_button",
+                            "label": "Button",
+                            "name": "button",
+                            "type": "link",
+                            "required": 0,
+                            "return_format": "array"
                         }
                     ]
                 }
@@ -62,5 +104,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764780000
+    "modified": 1764781200
 }
