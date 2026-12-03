@@ -30,12 +30,6 @@ get_header();
 								include $layout_path;
 							}
 						}
-					} else {
-						?>
-						<div class="mx-auto w-full max-w-7xl px-5 py-12">
-							<?php the_content(); ?>
-						</div>
-						<?php
 					}
 					?>
 				</div>
