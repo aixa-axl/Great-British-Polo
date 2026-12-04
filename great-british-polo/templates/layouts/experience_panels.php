@@ -4,13 +4,18 @@
  * 2x2 image cards plus a full-bleed statement image.
  */
 
-$cards              = get_sub_field( 'cards' );
-$statement_image    = get_sub_field( 'statement_image' );
-$statement_heading  = get_sub_field( 'statement_heading' );
-$statement_url      = gbp_image_url( $statement_image );
-$has_cards          = is_array( $cards ) && $cards;
+$cards               = get_sub_field( 'cards' );
+$statement_image     = get_sub_field( 'statement_image' );
+$statement_heading   = get_sub_field( 'statement_heading' );
+$statement_style     = get_sub_field( 'statement_style' );
+$statement_text      = get_sub_field( 'statement_text' );
+$statement_button    = get_sub_field( 'statement_button' );
+$statement_url       = gbp_image_url( $statement_image );
+$has_cards           = is_array( $cards ) && $cards;
+$is_invite           = ( 'invite' === $statement_style );
+$has_statement_button = ! empty( $statement_button['url'] );
 
-if ( ! $has_cards && ! $statement_url && ! $statement_heading ) {
+if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_text && ! $has_statement_button ) {
 	return;
 }
 ?>
@@ -54,20 +59,54 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading ) {
 		</div>
 	<?php endif; ?>
 
-	<?php if ( $statement_url || $statement_heading ) : ?>
-		<div class="relative min-h-[360px] w-full overflow-hidden bg-night md:min-h-[520px] lg:min-h-[836px]">
-			<?php if ( $statement_url ) : ?>
-				<img
-					src="<?php echo esc_url( $statement_url ); ?>"
-					alt="<?php echo esc_attr( gbp_image_alt( $statement_image ) ); ?>"
-					class="absolute inset-0 h-full w-full object-cover object-center"
-				/>
-			<?php endif; ?>
-			<?php if ( $statement_heading ) : ?>
-				<h2 class="relative max-w-[1112px] px-5 pt-10 font-display text-[26px] leading-[1.2] tracking-[-0.4px] text-champagne md:px-10 md:pt-14 md:text-[32px] lg:px-[84px] lg:pt-20 lg:text-[40px]">
-					<?php echo nl2br( esc_html( $statement_heading ) ); ?>
-				</h2>
-			<?php endif; ?>
-		</div>
+	<?php if ( $statement_url || $statement_heading || ( $is_invite && ( $statement_text || $has_statement_button ) ) ) : ?>
+		<?php if ( $is_invite ) : ?>
+			<div class="relative flex min-h-[420px] w-full flex-col justify-between overflow-hidden bg-night px-5 py-10 text-champagne md:min-h-[560px] md:px-8 md:py-12 lg:min-h-[782px] lg:px-[60px] lg:py-[60px]">
+				<?php if ( $statement_url ) : ?>
+					<img
+						src="<?php echo esc_url( $statement_url ); ?>"
+						alt="<?php echo esc_attr( gbp_image_alt( $statement_image ) ); ?>"
+						class="absolute inset-0 h-full w-full object-cover object-center"
+					/>
+				<?php endif; ?>
+				<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black/60" aria-hidden="true"></div>
+
+				<?php if ( $statement_heading ) : ?>
+					<h2 class="relative max-w-[1112px] font-display text-[26px] leading-[1.2] tracking-[-0.4px] md:text-[32px] lg:text-[40px]">
+						<?php echo esc_html( $statement_heading ); ?>
+					</h2>
+				<?php else : ?>
+					<span class="relative block" aria-hidden="true"></span>
+				<?php endif; ?>
+
+				<?php if ( $statement_text || $has_statement_button ) : ?>
+					<div class="relative flex max-w-[1060px] flex-col items-start gap-5 md:gap-6">
+						<?php if ( $statement_text ) : ?>
+							<p class="font-display text-[18px] leading-[1.1] tracking-[-0.54px] md:text-[20px] md:tracking-[-0.6px] lg:text-[24px] lg:tracking-[-0.72px]">
+								<?php echo nl2br( esc_html( $statement_text ) ); ?>
+							</p>
+						<?php endif; ?>
+						<?php if ( $has_statement_button ) : ?>
+							<?php gbp_the_button( $statement_button, 'night' ); ?>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+			</div>
+		<?php else : ?>
+			<div class="relative min-h-[360px] w-full overflow-hidden bg-night md:min-h-[520px] lg:min-h-[836px]">
+				<?php if ( $statement_url ) : ?>
+					<img
+						src="<?php echo esc_url( $statement_url ); ?>"
+						alt="<?php echo esc_attr( gbp_image_alt( $statement_image ) ); ?>"
+						class="absolute inset-0 h-full w-full object-cover object-center"
+					/>
+				<?php endif; ?>
+				<?php if ( $statement_heading ) : ?>
+					<h2 class="relative max-w-[1112px] px-5 pt-10 font-display text-[26px] leading-[1.2] tracking-[-0.4px] text-champagne md:px-10 md:pt-14 md:text-[32px] lg:px-[84px] lg:pt-20 lg:text-[40px]">
+						<?php echo nl2br( esc_html( $statement_heading ) ); ?>
+					</h2>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 	<?php endif; ?>
 </section>

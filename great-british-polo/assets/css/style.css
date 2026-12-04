@@ -842,6 +842,10 @@ body {
   max-width: 1053px;
 }
 
+.max-w-\[1060px\] {
+  max-width: 1060px;
+}
+
 .max-w-\[1112px\] {
   max-width: 1112px;
 }
@@ -960,6 +964,10 @@ body {
 
 .justify-center {
   justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
 }
 
 .gap-1\.5 {
@@ -1115,6 +1123,10 @@ body {
 
 .to-black {
   --tw-gradient-to: #000 var(--tw-gradient-to-position);
+}
+
+.to-black\/60 {
+  --tw-gradient-to: rgb(0 0 0 / 0.6) var(--tw-gradient-to-position);
 }
 
 .to-black\/80 {
@@ -1332,6 +1344,10 @@ body {
 
 .tracking-\[-0\.4px\] {
   letter-spacing: -0.4px;
+}
+
+.tracking-\[-0\.54px\] {
+  letter-spacing: -0.54px;
 }
 
 .tracking-\[-0\.57px\] {
@@ -1684,6 +1700,10 @@ body {
     letter-spacing: -0.66px;
   }
 
+  .md\:tracking-\[-0\.6px\] {
+    letter-spacing: -0.6px;
+  }
+
   .md\:tracking-\[2px\] {
     letter-spacing: 2px;
   }
@@ -1753,6 +1773,10 @@ body {
 
   .lg\:min-h-\[640px\] {
     min-height: 640px;
+  }
+
+  .lg\:min-h-\[782px\] {
+    min-height: 782px;
   }
 
   .lg\:min-h-\[788px\] {
@@ -2022,6 +2046,10 @@ body {
 
   .lg\:tracking-\[-0\.45px\] {
     letter-spacing: -0.45px;
+  }
+
+  .lg\:tracking-\[-0\.72px\] {
+    letter-spacing: -0.72px;
   }
 
   .lg\:tracking-\[-0\.78px\] {

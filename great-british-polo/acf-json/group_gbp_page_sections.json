@@ -257,14 +257,67 @@
                             "library": "all"
                         },
                         {
+                            "key": "field_gbp_experience_statement_style",
+                            "label": "Statement style",
+                            "name": "statement_style",
+                            "type": "select",
+                            "instructions": "Heading only keeps the original top-left copy. Invite adds supporting text and a button at the bottom left.",
+                            "required": 0,
+                            "choices": {
+                                "heading": "Heading only",
+                                "invite": "Invite (heading, text, button)"
+                            },
+                            "default_value": "heading",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
+                        },
+                        {
                             "key": "field_gbp_experience_statement_heading",
                             "label": "Statement heading",
                             "name": "statement_heading",
                             "type": "textarea",
-                            "instructions": "One sentence per line.",
+                            "instructions": "One sentence per line for Heading only. Single line is fine for Invite.",
                             "required": 0,
                             "rows": 2,
                             "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_experience_statement_text",
+                            "label": "Statement text",
+                            "name": "statement_text",
+                            "type": "textarea",
+                            "instructions": "Shown with Invite style, above the button.",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": "",
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_gbp_experience_statement_style",
+                                        "operator": "==",
+                                        "value": "invite"
+                                    }
+                                ]
+                            ]
+                        },
+                        {
+                            "key": "field_gbp_experience_statement_button",
+                            "label": "Statement button",
+                            "name": "statement_button",
+                            "type": "link",
+                            "required": 0,
+                            "return_format": "array",
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_gbp_experience_statement_style",
+                                        "operator": "==",
+                                        "value": "invite"
+                                    }
+                                ]
+                            ]
                         }
                     ]
                 },
@@ -589,5 +642,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796378800
+    "modified": 1796379600
 }
