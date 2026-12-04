@@ -328,6 +328,23 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_gbp_partner_background",
+                            "label": "Background",
+                            "name": "background",
+                            "type": "select",
+                            "instructions": "Forest is the original green panel. Saddle is the brown sponsorship variant.",
+                            "required": 0,
+                            "choices": {
+                                "forest": "Forest",
+                                "saddle": "Saddle"
+                            },
+                            "default_value": "forest",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
+                        },
+                        {
                             "key": "field_gbp_partner_image",
                             "label": "Image",
                             "name": "image",
@@ -742,5 +759,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796380500
+    "modified": 1796381400
 }

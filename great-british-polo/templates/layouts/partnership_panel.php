@@ -1,20 +1,27 @@
 <?php
 /**
  * Layout: partnership_panel
- * Forest panel with image, copy, text link, then partner logos.
+ * Coloured panel with image, copy, text link, then partner logos.
  */
 
-$image   = get_sub_field( 'image' );
-$heading = get_sub_field( 'heading' );
-$tagline = get_sub_field( 'tagline' );
-$body    = get_sub_field( 'body' );
-$body_2  = get_sub_field( 'body_secondary' );
-$link    = get_sub_field( 'link' );
-$logos   = get_sub_field( 'logos' );
+$image      = get_sub_field( 'image' );
+$heading    = get_sub_field( 'heading' );
+$tagline    = get_sub_field( 'tagline' );
+$body       = get_sub_field( 'body' );
+$body_2     = get_sub_field( 'body_secondary' );
+$link       = get_sub_field( 'link' );
+$logos      = get_sub_field( 'logos' );
+$background = get_sub_field( 'background' );
 
 $image_url = gbp_image_url( $image );
 $has_logos = is_array( $logos ) && $logos;
 $has_copy  = $heading || $tagline || $body || $body_2 || ! empty( $link['url'] );
+
+$panel_backgrounds = array(
+	'forest' => 'bg-forest',
+	'saddle' => 'bg-saddle',
+);
+$panel_bg = isset( $panel_backgrounds[ $background ] ) ? $panel_backgrounds[ $background ] : $panel_backgrounds['forest'];
 
 if ( ! $image_url && ! $has_copy && ! $has_logos ) {
 	return;
@@ -23,7 +30,7 @@ if ( ! $image_url && ! $has_copy && ! $has_logos ) {
 <section class="bg-white px-5 py-10 md:px-8 md:py-12 lg:px-[60px] lg:py-[60px]">
 	<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 md:gap-12 lg:gap-[60px]">
 		<?php if ( $image_url || $has_copy ) : ?>
-			<div class="grid w-full items-center gap-8 bg-forest px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:grid-cols-[minmax(0,504px)_minmax(0,1fr)] lg:gap-[72px] lg:px-[60px] lg:py-[52px]">
+			<div class="grid w-full items-center gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:grid-cols-[minmax(0,504px)_minmax(0,1fr)] lg:gap-[72px] lg:px-[60px] lg:py-[52px] <?php echo esc_attr( $panel_bg ); ?>">
 				<?php if ( $image_url ) : ?>
 					<img
 						src="<?php echo esc_url( $image_url ); ?>"
