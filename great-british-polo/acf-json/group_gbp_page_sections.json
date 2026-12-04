@@ -152,6 +152,73 @@
                             "return_format": "array"
                         }
                     ]
+                },
+                "layout_gbp_experience_panels": {
+                    "key": "layout_gbp_experience_panels",
+                    "name": "experience_panels",
+                    "label": "Experience panels",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_experience_cards",
+                            "label": "Cards",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "Usually four cards in a 2x2 grid.",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add card",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_experience_card_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "type": "image",
+                                    "required": 0,
+                                    "return_format": "array",
+                                    "preview_size": "medium",
+                                    "library": "all"
+                                },
+                                {
+                                    "key": "field_gbp_experience_card_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_experience_card_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "required": 0,
+                                    "rows": 2,
+                                    "new_lines": ""
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_gbp_experience_statement_image",
+                            "label": "Statement image",
+                            "name": "statement_image",
+                            "type": "image",
+                            "instructions": "Full-width band below the cards.",
+                            "required": 0,
+                            "return_format": "array",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_gbp_experience_statement_heading",
+                            "label": "Statement heading",
+                            "name": "statement_heading",
+                            "type": "textarea",
+                            "instructions": "One sentence per line.",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        }
+                    ]
                 }
             },
             "button_label": "Add section"
@@ -175,5 +242,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764781800
+    "modified": 1764837000
 }
