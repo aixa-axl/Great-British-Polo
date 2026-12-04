@@ -930,6 +930,10 @@ body {
   max-width: 454px;
 }
 
+.max-w-\[520px\] {
+  max-width: 520px;
+}
+
 .max-w-\[592px\] {
   max-width: 592px;
 }
@@ -1861,6 +1865,10 @@ body {
 
   .lg\:bottom-16 {
     bottom: 4rem;
+  }
+
+  .lg\:bottom-\[40px\] {
+    bottom: 40px;
   }
 
   .lg\:bottom-\[70px\] {

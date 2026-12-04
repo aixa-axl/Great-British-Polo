@@ -685,6 +685,93 @@
                         }
                     ]
                 },
+                "layout_gbp_featured_events": {
+                    "key": "layout_gbp_featured_events",
+                    "name": "featured_events",
+                    "label": "Featured events",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_featured_events_items",
+                            "label": "Events",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "Stacked destination panels. Use Night, Forest, or Saddle for each.",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add event",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_featured_events_item_background",
+                                    "label": "Background",
+                                    "name": "background",
+                                    "type": "select",
+                                    "required": 0,
+                                    "choices": {
+                                        "night": "Night",
+                                        "forest": "Forest",
+                                        "saddle": "Saddle"
+                                    },
+                                    "default_value": "night",
+                                    "return_format": "value",
+                                    "allow_null": 0,
+                                    "multiple": 0,
+                                    "ui": 0
+                                },
+                                {
+                                    "key": "field_gbp_featured_events_item_destination",
+                                    "label": "Destination",
+                                    "name": "destination",
+                                    "type": "text",
+                                    "instructions": "e.g. DUBAI",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_featured_events_item_venue",
+                                    "label": "Venue",
+                                    "name": "venue",
+                                    "type": "text",
+                                    "instructions": "e.g. DESERT PALM POLO CLUB",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_featured_events_item_date",
+                                    "label": "Date",
+                                    "name": "date",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_featured_events_item_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "type": "image",
+                                    "required": 0,
+                                    "return_format": "array",
+                                    "preview_size": "medium",
+                                    "library": "all"
+                                },
+                                {
+                                    "key": "field_gbp_featured_events_item_caption",
+                                    "label": "Caption",
+                                    "name": "caption",
+                                    "type": "textarea",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                },
+                                {
+                                    "key": "field_gbp_featured_events_item_caption_link",
+                                    "label": "Caption link",
+                                    "name": "caption_link",
+                                    "type": "link",
+                                    "required": 0,
+                                    "return_format": "array"
+                                }
+                            ]
+                        }
+                    ]
+                },
                 "layout_gbp_from_the_field": {
                     "key": "layout_gbp_from_the_field",
                     "name": "from_the_field",
@@ -855,5 +942,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796383000
+    "modified": 1796384000
 }
