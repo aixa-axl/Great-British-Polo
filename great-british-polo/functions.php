@@ -345,17 +345,23 @@ function gbp_the_header_nav( $class ) {
 			$item_class = $has_children ? 'gbp-has-children' : '';
 			echo '<li' . ( $item_class ? ' class="' . esc_attr( $item_class ) . '"' : '' ) . '>';
 
-			if ( $has_children && $is_stack ) {
+			$chevron = '<span class="gbp-nav-chevron" aria-hidden="true"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+			if ( $has_children ) {
 				echo '<div class="gbp-nav-parent">';
 				if ( ! empty( $link['url'] ) ) {
 					gbp_the_link( $link, 'text-inherit no-underline' );
 				} elseif ( ! empty( $link['title'] ) ) {
 					echo '<span class="text-inherit">' . esc_html( $link['title'] ) . '</span>';
 				}
-				echo '<button type="button" class="gbp-nav-toggle" data-nav-dropdown-toggle aria-expanded="false" aria-controls="gbp-submenu-' . esc_attr( (string) $index ) . '">';
-				echo '<span class="sr-only">' . esc_html__( 'Toggle submenu', 'great-british-polo' ) . '</span>';
-				echo '<span aria-hidden="true">+</span>';
-				echo '</button>';
+				if ( $is_stack ) {
+					echo '<button type="button" class="gbp-nav-toggle" data-nav-dropdown-toggle aria-expanded="false" aria-controls="gbp-submenu-' . esc_attr( (string) $index ) . '">';
+					echo '<span class="sr-only">' . esc_html__( 'Toggle submenu', 'great-british-polo' ) . '</span>';
+					echo $chevron; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo '</button>';
+				} else {
+					echo $chevron; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
 				echo '</div>';
 			} elseif ( ! empty( $link['url'] ) ) {
 				gbp_the_link( $link, 'text-inherit no-underline' );

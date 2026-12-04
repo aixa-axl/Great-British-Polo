@@ -612,16 +612,26 @@ body {
   position: relative;
 }
 
+.gbp-menu .gbp-nav-parent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.gbp-menu .gbp-nav-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
 .gbp-menu .gbp-submenu {
   position: absolute;
-  left: 50%;
+  left: 0px;
   top: 100%;
   z-index: 50;
   margin-top: 0.25rem;
   display: none;
   min-width: 220px;
-  --tw-translate-x: -50%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   list-style-type: none;
   --tw-bg-opacity: 1;
   background-color: rgb(24 35 63 / var(--tw-bg-opacity, 1));
@@ -670,34 +680,45 @@ body {
 
 .gbp-menu-stack .gbp-nav-parent {
   display: flex;
+  width: 100%;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.375rem;
 }
 
 .gbp-menu-stack .gbp-nav-toggle {
   display: inline-flex;
-  height: 2rem;
-  width: 2rem;
   align-items: center;
   justify-content: center;
-  border-width: 1px;
-  border-color: rgb(237 235 233 / 0.5);
   background-color: transparent;
-  font-size: 18px;
-  line-height: 1;
-  --tw-text-opacity: 1;
-  color: rgb(237 235 233 / var(--tw-text-opacity, 1));
+  padding: 0px;
+  color: currentColor;
+}
+
+.gbp-menu-stack .gbp-nav-toggle[aria-expanded="true"] .gbp-nav-chevron {
+  --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
 .gbp-menu-stack .gbp-submenu {
+  position: static;
   margin: 0px;
+  margin-top: 0px;
+  --tw-translate-x: 0px;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   list-style-type: none;
   flex-direction: column;
   gap: 0.25rem;
   border-left-width: 1px;
   border-color: rgb(255 255 255 / 0.2);
+  background-color: transparent;
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
   padding-left: 1rem;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
 .gbp-menu-stack .gbp-submenu:not([hidden]) {

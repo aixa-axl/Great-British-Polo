@@ -20,10 +20,6 @@
 			var submenu = controls ? document.getElementById(controls) : null;
 
 			button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-			var icon = button.querySelector('[aria-hidden="true"]');
-			if (icon) {
-				icon.textContent = expanded ? '+' : '−';
-			}
 
 			if (submenu) {
 				submenu.hidden = expanded;

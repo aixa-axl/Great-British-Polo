@@ -17,8 +17,16 @@
     @apply relative;
   }
 
+  .gbp-menu .gbp-nav-parent {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  .gbp-menu .gbp-nav-chevron {
+    @apply inline-flex shrink-0 text-current;
+  }
+
   .gbp-menu .gbp-submenu {
-    @apply absolute left-1/2 top-full z-50 mt-1 hidden min-w-[220px] -translate-x-1/2 list-none bg-night px-4 py-3 text-left text-champagne shadow-lg;
+    @apply absolute left-0 top-full z-50 mt-1 hidden min-w-[220px] list-none bg-night px-4 py-3 text-left text-champagne shadow-lg;
   }
 
   .gbp-menu .gbp-submenu li + li {
@@ -45,15 +53,19 @@
   }
 
   .gbp-menu-stack .gbp-nav-parent {
-    @apply flex items-center justify-between gap-3;
+    @apply flex w-full items-center gap-1.5;
   }
 
   .gbp-menu-stack .gbp-nav-toggle {
-    @apply inline-flex h-8 w-8 items-center justify-center border border-champagne/50 bg-transparent text-[18px] leading-none text-champagne;
+    @apply inline-flex items-center justify-center bg-transparent p-0 text-current;
+  }
+
+  .gbp-menu-stack .gbp-nav-toggle[aria-expanded="true"] .gbp-nav-chevron {
+    @apply rotate-180;
   }
 
   .gbp-menu-stack .gbp-submenu {
-    @apply m-0 list-none flex-col gap-1 border-l border-white/20 pl-4;
+    @apply static m-0 mt-0 list-none translate-x-0 flex-col gap-1 border-l border-white/20 bg-transparent px-0 py-0 pl-4 shadow-none;
   }
 
   .gbp-menu-stack .gbp-submenu:not([hidden]) {
