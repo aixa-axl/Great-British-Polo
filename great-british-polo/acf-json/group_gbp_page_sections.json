@@ -144,6 +144,23 @@
                             "type": "link",
                             "required": 0,
                             "return_format": "array"
+                        },
+                        {
+                            "key": "field_gbp_intro_button_style",
+                            "label": "Button colour",
+                            "name": "button_style",
+                            "type": "select",
+                            "required": 0,
+                            "choices": {
+                                "night": "Night",
+                                "saddle": "Saddle",
+                                "forest": "Forest"
+                            },
+                            "default_value": "night",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
                         }
                     ]
                 },
@@ -942,5 +959,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796384000
+    "modified": 1796385000
 }

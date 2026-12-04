@@ -1,13 +1,19 @@
 <?php
 /**
  * Layout: intro
- * Centred title, subtitle, body, and night button.
+ * Centred title, subtitle, body, and coloured button.
  */
 
-$title    = get_sub_field( 'title' );
-$subtitle = get_sub_field( 'subtitle' );
-$body     = get_sub_field( 'body' );
-$button   = get_sub_field( 'button' );
+$title        = get_sub_field( 'title' );
+$subtitle     = get_sub_field( 'subtitle' );
+$body         = get_sub_field( 'body' );
+$button       = get_sub_field( 'button' );
+$button_style = get_sub_field( 'button_style' );
+
+$allowed_styles = array( 'night', 'saddle', 'forest' );
+if ( ! in_array( $button_style, $allowed_styles, true ) ) {
+	$button_style = 'night';
+}
 
 if ( ! $title && ! $subtitle && ! $body && empty( $button['url'] ) ) {
 	return;
@@ -39,7 +45,7 @@ if ( ! $title && ! $subtitle && ! $body && empty( $button['url'] ) ) {
 		</div>
 
 		<?php if ( ! empty( $button['url'] ) ) : ?>
-			<?php gbp_the_button( $button, 'night' ); ?>
+			<?php gbp_the_button( $button, $button_style ); ?>
 		<?php endif; ?>
 	</div>
 </section>
