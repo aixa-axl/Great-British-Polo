@@ -433,6 +433,71 @@
                         }
                     ]
                 },
+                "layout_gbp_schedule": {
+                    "key": "layout_gbp_schedule",
+                    "name": "schedule",
+                    "label": "Schedule",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_schedule_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "e.g. The day",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_schedule_location",
+                            "label": "Location",
+                            "name": "location",
+                            "type": "text",
+                            "instructions": "Shown in uppercase. e.g. DESERT PALM POLO CLUB",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_schedule_subtitle",
+                            "label": "Subtitle",
+                            "name": "subtitle",
+                            "type": "text",
+                            "instructions": "e.g. A day at Great British Polo",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_schedule_items",
+                            "label": "Items",
+                            "name": "items",
+                            "type": "repeater",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add item",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_schedule_item_time",
+                                    "label": "Time",
+                                    "name": "time",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_schedule_item_activity",
+                                    "label": "Activity",
+                                    "name": "activity",
+                                    "type": "text",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_gbp_schedule_note",
+                            "label": "Note",
+                            "name": "note",
+                            "type": "text",
+                            "instructions": "Optional footer line under the itinerary.",
+                            "required": 0
+                        }
+                    ]
+                },
                 "layout_gbp_closing_actions": {
                     "key": "layout_gbp_closing_actions",
                     "name": "closing_actions",
@@ -524,5 +589,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796378000
+    "modified": 1796378800
 }

@@ -898,6 +898,10 @@ body {
   max-width: 636px;
 }
 
+.max-w-\[640px\] {
+  max-width: 640px;
+}
+
 .max-w-\[700px\] {
   max-width: 700px;
 }
@@ -992,6 +996,10 @@ body {
 
 .gap-8 {
   gap: 2rem;
+}
+
+.gap-\[3px\] {
+  gap: 3px;
 }
 
 .gap-\[7px\] {
@@ -1266,6 +1274,10 @@ body {
   font-size: 28px;
 }
 
+.text-\[32px\] {
+  font-size: 32px;
+}
+
 .text-\[36px\] {
   font-size: 36px;
 }
@@ -1302,6 +1314,10 @@ body {
   letter-spacing: -0.28px;
 }
 
+.tracking-\[-0\.32px\] {
+  letter-spacing: -0.32px;
+}
+
 .tracking-\[-0\.33px\] {
   letter-spacing: -0.33px;
 }
@@ -1328,6 +1344,10 @@ body {
 
 .tracking-\[-0\.66px\] {
   letter-spacing: -0.66px;
+}
+
+.tracking-\[-0\.6px\] {
+  letter-spacing: -0.6px;
 }
 
 .tracking-\[-0\.72px\] {
@@ -1640,6 +1660,10 @@ body {
     font-size: 36px;
   }
 
+  .md\:text-\[38px\] {
+    font-size: 38px;
+  }
+
   .md\:text-\[48px\] {
     font-size: 48px;
   }
@@ -1650,6 +1674,14 @@ body {
 
   .md\:tracking-\[-0\.36px\] {
     letter-spacing: -0.36px;
+  }
+
+  .md\:tracking-\[-0\.38px\] {
+    letter-spacing: -0.38px;
+  }
+
+  .md\:tracking-\[-0\.66px\] {
+    letter-spacing: -0.66px;
   }
 
   .md\:tracking-\[2px\] {
@@ -1807,6 +1839,10 @@ body {
     gap: 22px;
   }
 
+  .lg\:gap-\[31px\] {
+    gap: 31px;
+  }
+
   .lg\:gap-\[34px\] {
     gap: 34px;
   }
@@ -1817,6 +1853,10 @@ body {
 
   .lg\:gap-\[38px\] {
     gap: 38px;
+  }
+
+  .lg\:gap-\[51px\] {
+    gap: 51px;
   }
 
   .lg\:gap-\[52px\] {
@@ -1948,6 +1988,10 @@ body {
     font-size: 24px;
   }
 
+  .lg\:text-\[26px\] {
+    font-size: 26px;
+  }
+
   .lg\:text-\[28px\] {
     font-size: 28px;
   }
@@ -1978,6 +2022,10 @@ body {
 
   .lg\:tracking-\[-0\.45px\] {
     letter-spacing: -0.45px;
+  }
+
+  .lg\:tracking-\[-0\.78px\] {
+    letter-spacing: -0.78px;
   }
 
   .lg\:tracking-\[2\.32px\] {
