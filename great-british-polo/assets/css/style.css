@@ -770,6 +770,10 @@ body {
   height: 27px;
 }
 
+.h-\[63px\] {
+  height: 63px;
+}
+
 .h-\[70svh\] {
   height: 70svh;
 }
@@ -798,6 +802,10 @@ body {
   min-height: 420px;
 }
 
+.w-\[58px\] {
+  width: 58px;
+}
+
 .w-auto {
   width: auto;
 }
@@ -816,6 +824,10 @@ body {
 
 .max-w-\[1112px\] {
   max-width: 1112px;
+}
+
+.max-w-\[1208px\] {
+  max-width: 1208px;
 }
 
 .max-w-\[1280px\] {
@@ -902,6 +914,10 @@ body {
   align-items: center;
 }
 
+.items-stretch {
+  align-items: stretch;
+}
+
 .justify-end {
   justify-content: flex-end;
 }
@@ -920,6 +936,10 @@ body {
 
 .gap-12 {
   gap: 3rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
 }
 
 .gap-3 {
@@ -1310,6 +1330,10 @@ body {
     flex-direction: row;
   }
 
+  .sm\:items-center {
+    align-items: center;
+  }
+
   .sm\:gap-16 {
     gap: 4rem;
   }
@@ -1589,6 +1613,10 @@ body {
     width: 401px;
   }
 
+  .lg\:w-auto {
+    width: auto;
+  }
+
   .lg\:max-w-\[234px\] {
     max-width: 234px;
   }
@@ -1625,6 +1653,10 @@ body {
     gap: 0px;
   }
 
+  .lg\:gap-10 {
+    gap: 2.5rem;
+  }
+
   .lg\:gap-\[19px\] {
     gap: 19px;
   }
@@ -1651,6 +1683,10 @@ body {
 
   .lg\:gap-\[52px\] {
     gap: 52px;
+  }
+
+  .lg\:gap-\[55px\] {
+    gap: 55px;
   }
 
   .lg\:gap-\[60px\] {
@@ -1682,6 +1718,11 @@ body {
   .lg\:px-10 {
     padding-left: 2.5rem;
     padding-right: 2.5rem;
+  }
+
+  .lg\:px-9 {
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
   }
 
   .lg\:px-\[60px\] {
