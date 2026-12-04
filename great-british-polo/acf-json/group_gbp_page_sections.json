@@ -486,6 +486,106 @@
                         }
                     ]
                 },
+                "layout_gbp_partners": {
+                    "key": "layout_gbp_partners",
+                    "name": "partners",
+                    "label": "Partners",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_partners_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "e.g. Our partners",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_partners_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "Supporting lines under the heading.",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_partners_groups",
+                            "label": "Groups",
+                            "name": "groups",
+                            "type": "repeater",
+                            "instructions": "Add a group per partner tier (Title, Team, Official, etc.).",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add group",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_partners_group_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "e.g. TITLE PARTNER",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_partners_group_size",
+                                    "label": "Logo size",
+                                    "name": "size",
+                                    "type": "select",
+                                    "instructions": "Large for a single title partner, medium for team partners, small for official partners.",
+                                    "required": 0,
+                                    "choices": {
+                                        "large": "Large",
+                                        "medium": "Medium",
+                                        "small": "Small"
+                                    },
+                                    "default_value": "medium",
+                                    "return_format": "value",
+                                    "allow_null": 0,
+                                    "multiple": 0,
+                                    "ui": 0
+                                },
+                                {
+                                    "key": "field_gbp_partners_group_logos",
+                                    "label": "Logos",
+                                    "name": "logos",
+                                    "type": "repeater",
+                                    "required": 0,
+                                    "layout": "table",
+                                    "button_label": "Add logo",
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_gbp_partners_logo_image",
+                                            "label": "Logo",
+                                            "name": "image",
+                                            "type": "image",
+                                            "required": 0,
+                                            "return_format": "array",
+                                            "preview_size": "thumbnail",
+                                            "library": "all"
+                                        },
+                                        {
+                                            "key": "field_gbp_partners_logo_name",
+                                            "label": "Name",
+                                            "name": "name",
+                                            "type": "text",
+                                            "required": 0
+                                        },
+                                        {
+                                            "key": "field_gbp_partners_logo_link",
+                                            "label": "Link",
+                                            "name": "link",
+                                            "type": "link",
+                                            "required": 0,
+                                            "return_format": "array"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
                 "layout_gbp_schedule": {
                     "key": "layout_gbp_schedule",
                     "name": "schedule",
@@ -642,5 +742,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796379600
+    "modified": 1796380500
 }
