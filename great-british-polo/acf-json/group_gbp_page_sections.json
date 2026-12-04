@@ -384,6 +384,44 @@
                         }
                     ]
                 },
+                "layout_gbp_photo_gallery": {
+                    "key": "layout_gbp_photo_gallery",
+                    "name": "photo_gallery",
+                    "label": "Photo gallery",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_photo_gallery_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_photo_gallery_body",
+                            "label": "Body",
+                            "name": "body",
+                            "type": "wysiwyg",
+                            "instructions": "Use bold for the closing line if needed.",
+                            "required": 0,
+                            "tabs": "all",
+                            "toolbar": "basic",
+                            "media_upload": 0
+                        },
+                        {
+                            "key": "field_gbp_photo_gallery_images",
+                            "label": "Images",
+                            "name": "images",
+                            "type": "gallery",
+                            "instructions": "Typically nine portrait photos in display order.",
+                            "required": 0,
+                            "return_format": "array",
+                            "preview_size": "medium",
+                            "insert": "append",
+                            "library": "all"
+                        }
+                    ]
+                },
                 "layout_gbp_closing_actions": {
                     "key": "layout_gbp_closing_actions",
                     "name": "closing_actions",
@@ -475,5 +513,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796376551
+    "modified": 1796377200
 }
