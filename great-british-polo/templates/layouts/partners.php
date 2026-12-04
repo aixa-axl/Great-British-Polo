@@ -22,8 +22,14 @@ $size_classes = array(
 
 $gap_classes = array(
 	'large'  => 'gap-8',
-	'medium' => 'gap-10 md:gap-16 lg:gap-20 xl:gap-[120px]',
-	'small'  => 'gap-8 md:gap-6 lg:gap-[33px]',
+	'medium' => 'gap-14 md:gap-24 lg:gap-[180px] xl:gap-[266px]',
+	'small'  => 'gap-10 md:gap-12 lg:gap-16 xl:gap-[80px]',
+);
+
+$row_height_classes = array(
+	'large'  => 'sm:min-h-[120px] md:min-h-[150px] lg:min-h-[184px]',
+	'medium' => 'sm:min-h-[72px] md:min-h-[100px] lg:min-h-[142px]',
+	'small'  => 'sm:min-h-[56px] md:min-h-[70px] lg:min-h-[100px]',
 );
 ?>
 <section class="bg-forest px-5 py-16 text-center text-champagne md:px-10 md:py-20 lg:px-[103px] lg:py-[100px]">
@@ -57,6 +63,7 @@ $gap_classes = array(
 
 					$logo_class = 'h-auto w-auto object-contain ' . $size_classes[ $size ];
 					$row_gap    = $gap_classes[ $size ];
+					$row_height = $row_height_classes[ $size ];
 
 					$rendered = array();
 					foreach ( $logos as $logo ) {
@@ -80,7 +87,7 @@ $gap_classes = array(
 						<?php endif; ?>
 
 						<?php if ( $rendered ) : ?>
-							<ul class="m-0 flex list-none flex-col flex-wrap items-center justify-center p-0 sm:flex-row <?php echo esc_attr( $row_gap ); ?>">
+							<ul class="m-0 flex list-none flex-col flex-wrap items-center justify-center p-0 sm:flex-row sm:items-center <?php echo esc_attr( $row_gap ); ?>">
 								<?php foreach ( $rendered as $logo ) : ?>
 									<?php
 									$logo_image = isset( $logo['image'] ) ? $logo['image'] : null;
@@ -96,9 +103,9 @@ $gap_classes = array(
 										esc_attr( $logo_class )
 									);
 									?>
-									<li class="flex items-center justify-center">
+									<li class="flex items-center justify-center <?php echo esc_attr( $row_height ); ?>">
 										<?php if ( ! empty( $logo_link['url'] ) ) : ?>
-											<a href="<?php echo esc_url( $logo_link['url'] ); ?>" class="inline-flex items-center justify-center" <?php echo ! empty( $logo_link['target'] ) ? 'target="' . esc_attr( $logo_link['target'] ) . '" rel="noopener noreferrer"' : ''; ?>>
+											<a href="<?php echo esc_url( $logo_link['url'] ); ?>" class="inline-flex h-full items-center justify-center" <?php echo ! empty( $logo_link['target'] ) ? 'target="' . esc_attr( $logo_link['target'] ) . '" rel="noopener noreferrer"' : ''; ?>>
 												<?php echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											</a>
 										<?php else : ?>
