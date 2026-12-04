@@ -790,6 +790,10 @@ body {
   height: 70svh;
 }
 
+.h-\[80px\] {
+  height: 80px;
+}
+
 .h-auto {
   height: auto;
 }
@@ -862,6 +866,10 @@ body {
   max-width: 1074px;
 }
 
+.max-w-\[1100px\] {
+  max-width: 1100px;
+}
+
 .max-w-\[1112px\] {
   max-width: 1112px;
 }
@@ -872,6 +880,10 @@ body {
 
 .max-w-\[1208px\] {
   max-width: 1208px;
+}
+
+.max-w-\[120px\] {
+  max-width: 120px;
 }
 
 .max-w-\[1280px\] {
@@ -1016,6 +1028,10 @@ body {
 
 .gap-2 {
   gap: 0.5rem;
+}
+
+.gap-2\.5 {
+  gap: 0.625rem;
 }
 
 .gap-3 {
@@ -1247,6 +1263,10 @@ body {
 .py-8 {
   padding-top: 2rem;
   padding-bottom: 2rem;
+}
+
+.pb-10 {
+  padding-bottom: 2.5rem;
 }
 
 .pb-16 {
@@ -1518,6 +1538,10 @@ body {
     aspect-ratio: 1053/702;
   }
 
+  .md\:h-\[100px\] {
+    height: 100px;
+  }
+
   .md\:h-\[140px\] {
     height: 140px;
   }
@@ -1560,6 +1584,10 @@ body {
 
   .md\:min-h-\[70px\] {
     min-height: 70px;
+  }
+
+  .md\:max-w-\[140px\] {
+    max-width: 140px;
   }
 
   .md\:max-w-\[160px\] {
@@ -1708,6 +1736,10 @@ body {
     padding-bottom: 5rem;
   }
 
+  .md\:pb-12 {
+    padding-bottom: 3rem;
+  }
+
   .md\:pb-20 {
     padding-bottom: 5rem;
   }
@@ -1776,8 +1808,16 @@ body {
     font-size: 48px;
   }
 
+  .md\:tracking-\[-0\.22px\] {
+    letter-spacing: -0.22px;
+  }
+
   .md\:tracking-\[-0\.24px\] {
     letter-spacing: -0.24px;
+  }
+
+  .md\:tracking-\[-0\.34px\] {
+    letter-spacing: -0.34px;
   }
 
   .md\:tracking-\[-0\.36px\] {
@@ -1819,6 +1859,10 @@ body {
     bottom: 70px;
   }
 
+  .lg\:mb-6 {
+    margin-bottom: 1.5rem;
+  }
+
   .lg\:mb-\[21px\] {
     margin-bottom: 21px;
   }
@@ -1841,6 +1885,10 @@ body {
 
   .lg\:aspect-auto {
     aspect-ratio: auto;
+  }
+
+  .lg\:h-\[120px\] {
+    height: 120px;
   }
 
   .lg\:h-\[184px\] {
@@ -1927,6 +1975,10 @@ body {
     width: auto;
   }
 
+  .lg\:max-w-\[160px\] {
+    max-width: 160px;
+  }
+
   .lg\:max-w-\[184px\] {
     max-width: 184px;
   }
@@ -1981,6 +2033,10 @@ body {
 
   .lg\:gap-16 {
     gap: 4rem;
+  }
+
+  .lg\:gap-2\.5 {
+    gap: 0.625rem;
   }
 
   .lg\:gap-20 {
@@ -2199,6 +2255,10 @@ body {
 
   .lg\:tracking-\[-0\.45px\] {
     letter-spacing: -0.45px;
+  }
+
+  .lg\:tracking-\[-0\.4px\] {
+    letter-spacing: -0.4px;
   }
 
   .lg\:tracking-\[-0\.63px\] {

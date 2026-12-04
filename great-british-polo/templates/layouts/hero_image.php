@@ -1,22 +1,42 @@
 <?php
 /**
  * Layout: hero_image
- * Full-bleed photograph with optional logo, centred title, and supporting lines.
+ * Full-bleed photograph with optional logo, title, and supporting lines.
+ * Text can be centred or bottom-left.
  */
 
-$image     = get_sub_field( 'image' );
-$logo      = get_sub_field( 'logo' );
-$title     = get_sub_field( 'title' );
-$text      = get_sub_field( 'text' );
-$url       = gbp_image_url( $image );
-$logo_url  = gbp_image_url( $logo );
+$image    = get_sub_field( 'image' );
+$logo     = get_sub_field( 'logo' );
+$title    = get_sub_field( 'title' );
+$text     = get_sub_field( 'text' );
+$position = get_sub_field( 'position' );
+$url      = gbp_image_url( $image );
+$logo_url = gbp_image_url( $logo );
+
+$is_bottom_left = ( 'bottom_left' === $position );
 
 if ( ! $url && ! $logo_url && ! $title && ! $text ) {
 	return;
 }
+
+$section_class = $is_bottom_left
+	? 'relative flex w-full min-h-[420px] flex-col items-start justify-end overflow-hidden bg-saddle px-5 pb-10 pt-28 text-left text-champagne md:min-h-[560px] md:px-8 md:pb-12 md:pt-36 lg:min-h-[min(741px,85svh)] lg:p-[60px]'
+	: 'relative flex w-full items-center justify-center overflow-hidden bg-saddle px-5 pb-16 pt-28 text-center text-champagne md:px-10 md:pb-20 md:pt-36 lg:min-h-[min(741px,85svh)] lg:px-[120px] lg:pb-[100px] lg:pt-[227px]';
+
+$content_class = $is_bottom_left
+	? 'relative flex w-full max-w-[1100px] flex-col items-start gap-2.5 md:gap-2.5 lg:gap-2.5'
+	: 'relative flex min-h-[320px] w-full max-w-[1152px] flex-col items-center justify-center py-10 md:min-h-[400px] md:py-12 lg:min-h-0 lg:py-0';
+
+$title_class = $is_bottom_left
+	? 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]'
+	: 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] md:text-[36px] md:tracking-[-0.36px] lg:text-[45px] lg:tracking-[-0.45px]';
+
+$text_class = $is_bottom_left
+	? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[28px] lg:tracking-[-0.28px]'
+	: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[33px] lg:tracking-[-0.33px]';
 ?>
 <section
-	class="relative flex w-full items-center justify-center overflow-hidden bg-saddle px-5 pb-16 pt-28 text-center text-champagne md:px-10 md:pb-20 md:pt-36 lg:min-h-[min(741px,85svh)] lg:px-[120px] lg:pb-[100px] lg:pt-[227px]"
+	class="<?php echo esc_attr( $section_class ); ?>"
 	aria-label="<?php echo esc_attr__( 'Hero', 'great-british-polo' ); ?>"
 >
 	<?php if ( $url ) : ?>
@@ -27,24 +47,24 @@ if ( ! $url && ! $logo_url && ! $title && ! $text ) {
 		/>
 	<?php endif; ?>
 
-	<div class="relative flex min-h-[320px] w-full max-w-[1152px] flex-col items-center justify-center py-10 md:min-h-[400px] md:py-12 lg:min-h-0 lg:py-0">
+	<div class="<?php echo esc_attr( $content_class ); ?>">
 		<?php if ( $logo_url ) : ?>
 			<img
 				src="<?php echo esc_url( $logo_url ); ?>"
 				alt="<?php echo esc_attr( gbp_image_alt( $logo ) ); ?>"
-				class="mb-6 h-[100px] w-auto max-w-[140px] object-contain md:mb-8 md:h-[140px] md:max-w-[180px] lg:mb-[45px] lg:h-[184px] lg:max-w-[184px]"
+				class="<?php echo $is_bottom_left ? 'mb-4 h-[80px] w-auto max-w-[120px] object-contain md:mb-5 md:h-[100px] md:max-w-[140px] lg:mb-6 lg:h-[120px] lg:max-w-[160px]' : 'mb-6 h-[100px] w-auto max-w-[140px] object-contain md:mb-8 md:h-[140px] md:max-w-[180px] lg:mb-[45px] lg:h-[184px] lg:max-w-[184px]'; ?>"
 			/>
 		<?php endif; ?>
 
-		<div class="flex w-full flex-col items-center gap-2 md:gap-2.5 lg:gap-[9px]">
+		<div class="<?php echo $is_bottom_left ? 'flex w-full flex-col items-start gap-2.5' : 'flex w-full flex-col items-center gap-2 md:gap-2.5 lg:gap-[9px]'; ?>">
 			<?php if ( $title ) : ?>
-				<h1 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] md:text-[36px] md:tracking-[-0.36px] lg:text-[45px] lg:tracking-[-0.45px]">
+				<h1 class="<?php echo esc_attr( $title_class ); ?>">
 					<?php echo esc_html( $title ); ?>
 				</h1>
 			<?php endif; ?>
 
 			<?php if ( $text ) : ?>
-				<div class="font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[33px] lg:tracking-[-0.33px]">
+				<div class="<?php echo esc_attr( $text_class ); ?>">
 					<?php echo wp_kses_post( nl2br( esc_html( $text ) ) ); ?>
 				</div>
 			<?php endif; ?>

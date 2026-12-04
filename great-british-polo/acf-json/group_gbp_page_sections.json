@@ -58,11 +58,28 @@
                             "library": "all"
                         },
                         {
+                            "key": "field_gbp_hero_image_position",
+                            "label": "Text position",
+                            "name": "position",
+                            "type": "select",
+                            "instructions": "Centre is the event hero style. Bottom left is the gallery-style hero.",
+                            "required": 0,
+                            "choices": {
+                                "center": "Centre",
+                                "bottom_left": "Bottom left"
+                            },
+                            "default_value": "center",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
+                        },
+                        {
                             "key": "field_gbp_hero_image_logo",
                             "label": "Logo",
                             "name": "logo",
                             "type": "image",
-                            "instructions": "Optional. Shown centred above the title (e.g. partner mark).",
+                            "instructions": "Optional. Shown above the title (e.g. partner mark).",
                             "required": 0,
                             "return_format": "array",
                             "preview_size": "thumbnail",
@@ -73,7 +90,7 @@
                             "label": "Title",
                             "name": "title",
                             "type": "text",
-                            "instructions": "e.g. CHESHIRE \u00b7 2026 or GREAT BRITISH POLO DUBAI",
+                            "instructions": "e.g. CHESHIRE \u00b7 2026 or You had to be there.",
                             "required": 0
                         },
                         {
@@ -81,7 +98,7 @@
                             "label": "Text",
                             "name": "text",
                             "type": "textarea",
-                            "instructions": "Supporting lines under the title. Use a line break between location and date.",
+                            "instructions": "Supporting lines under the title.",
                             "required": 0,
                             "rows": 3,
                             "new_lines": ""
@@ -759,5 +776,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796381400
+    "modified": 1796382200
 }
