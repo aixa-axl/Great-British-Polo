@@ -219,6 +219,100 @@
                             "new_lines": ""
                         }
                     ]
+                },
+                "layout_gbp_partnership_panel": {
+                    "key": "layout_gbp_partnership_panel",
+                    "name": "partnership_panel",
+                    "label": "Partnership",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_partner_image",
+                            "label": "Image",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "array",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_gbp_partner_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_partner_tagline",
+                            "label": "Tagline",
+                            "name": "tagline",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_partner_body",
+                            "label": "Body",
+                            "name": "body",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 4,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_partner_body_2",
+                            "label": "Second paragraph",
+                            "name": "body_secondary",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 4,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_partner_link",
+                            "label": "Link",
+                            "name": "link",
+                            "type": "link",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_gbp_partner_logos",
+                            "label": "Logos",
+                            "name": "logos",
+                            "type": "repeater",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add logo",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_partner_logo_image",
+                                    "label": "Logo",
+                                    "name": "image",
+                                    "type": "image",
+                                    "required": 0,
+                                    "return_format": "array",
+                                    "preview_size": "thumbnail",
+                                    "library": "all"
+                                },
+                                {
+                                    "key": "field_gbp_partner_logo_name",
+                                    "label": "Name",
+                                    "name": "name",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_partner_logo_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "required": 0,
+                                    "return_format": "array"
+                                }
+                            ]
+                        }
+                    ]
                 }
             },
             "button_label": "Add section"
@@ -242,5 +336,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764837000
+    "modified": 1764838800
 }
