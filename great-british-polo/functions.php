@@ -323,14 +323,57 @@ function gbp_header_nav_links() {
 function gbp_the_header_nav( $class ) {
 	$rows = gbp_header_nav_links();
 	if ( $rows ) {
+		$is_stack = false !== strpos( $class, 'gbp-menu-stack' );
 		echo '<ul class="' . esc_attr( $class ) . '">';
-		foreach ( $rows as $row ) {
-			$link = isset( $row['link'] ) ? $row['link'] : null;
-			if ( empty( $link['url'] ) ) {
+		foreach ( $rows as $index => $row ) {
+			$link     = isset( $row['link'] ) ? $row['link'] : null;
+			$children = isset( $row['children'] ) && is_array( $row['children'] ) ? $row['children'] : array();
+			$child_links = array();
+
+			foreach ( $children as $child ) {
+				$child_link = isset( $child['link'] ) ? $child['link'] : null;
+				if ( ! empty( $child_link['url'] ) ) {
+					$child_links[] = $child_link;
+				}
+			}
+
+			$has_children = (bool) $child_links;
+			if ( empty( $link['url'] ) && ! $has_children ) {
 				continue;
 			}
-			echo '<li>';
-			gbp_the_link( $link, 'text-inherit no-underline' );
+
+			$item_class = $has_children ? 'gbp-has-children' : '';
+			echo '<li' . ( $item_class ? ' class="' . esc_attr( $item_class ) . '"' : '' ) . '>';
+
+			if ( $has_children && $is_stack ) {
+				echo '<div class="gbp-nav-parent">';
+				if ( ! empty( $link['url'] ) ) {
+					gbp_the_link( $link, 'text-inherit no-underline' );
+				} elseif ( ! empty( $link['title'] ) ) {
+					echo '<span class="text-inherit">' . esc_html( $link['title'] ) . '</span>';
+				}
+				echo '<button type="button" class="gbp-nav-toggle" data-nav-dropdown-toggle aria-expanded="false" aria-controls="gbp-submenu-' . esc_attr( (string) $index ) . '">';
+				echo '<span class="sr-only">' . esc_html__( 'Toggle submenu', 'great-british-polo' ) . '</span>';
+				echo '<span aria-hidden="true">+</span>';
+				echo '</button>';
+				echo '</div>';
+			} elseif ( ! empty( $link['url'] ) ) {
+				gbp_the_link( $link, 'text-inherit no-underline' );
+			} elseif ( ! empty( $link['title'] ) ) {
+				echo '<span class="text-inherit">' . esc_html( $link['title'] ) . '</span>';
+			}
+
+			if ( $has_children ) {
+				$submenu_id = 'gbp-submenu-' . $index;
+				echo '<ul class="gbp-submenu"' . ( $is_stack ? ' id="' . esc_attr( $submenu_id ) . '" hidden' : '' ) . '>';
+				foreach ( $child_links as $child_link ) {
+					echo '<li>';
+					gbp_the_link( $child_link, 'text-inherit no-underline' );
+					echo '</li>';
+				}
+				echo '</ul>';
+			}
+
 			echo '</li>';
 		}
 		echo '</ul>';

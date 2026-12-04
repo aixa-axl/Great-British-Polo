@@ -34,9 +34,9 @@
             "label": "Nav links",
             "name": "header_nav_links",
             "type": "repeater",
-            "instructions": "Second row under the logo. Example: Events, What we do, Partnerships, Gallery.",
+            "instructions": "Second row under the logo. Example: Events, What we do, Partnerships, Gallery. Add child links under What we do for the dropdown.",
             "required": 0,
-            "layout": "table",
+            "layout": "block",
             "button_label": "Add link",
             "sub_fields": [
                 {
@@ -46,6 +46,26 @@
                     "type": "link",
                     "required": 0,
                     "return_format": "array"
+                },
+                {
+                    "key": "field_gbp_header_nav_children",
+                    "label": "Dropdown links",
+                    "name": "children",
+                    "type": "repeater",
+                    "instructions": "Optional. Shown in a dropdown under this link (e.g. What we do).",
+                    "required": 0,
+                    "layout": "table",
+                    "button_label": "Add dropdown link",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_header_nav_child_link",
+                            "label": "Link",
+                            "name": "link",
+                            "type": "link",
+                            "required": 0,
+                            "return_format": "array"
+                        }
+                    ]
                 }
             ]
         },
@@ -229,5 +249,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764783000
+    "modified": 1796386500
 }
