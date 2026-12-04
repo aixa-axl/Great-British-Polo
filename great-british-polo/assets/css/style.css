@@ -766,6 +766,10 @@ body {
   aspect-ratio: 2/3;
 }
 
+.aspect-\[372\/351\] {
+  aspect-ratio: 372/351;
+}
+
 .aspect-\[4\/3\] {
   aspect-ratio: 4/3;
 }
@@ -1832,6 +1836,10 @@ body {
     letter-spacing: -0.54px;
   }
 
+  .md\:tracking-\[-0\.57px\] {
+    letter-spacing: -0.57px;
+  }
+
   .md\:tracking-\[-0\.66px\] {
     letter-spacing: -0.66px;
   }
@@ -1893,6 +1901,10 @@ body {
 
   .lg\:h-\[184px\] {
     height: 184px;
+  }
+
+  .lg\:h-\[351px\] {
+    height: 351px;
   }
 
   .lg\:h-\[476px\] {
@@ -1967,6 +1979,10 @@ body {
     width: 325px;
   }
 
+  .lg\:w-\[372px\] {
+    width: 372px;
+  }
+
   .lg\:w-\[401px\] {
     width: 401px;
   }
@@ -2003,6 +2019,10 @@ body {
     max-width: none;
   }
 
+  .lg\:shrink-0 {
+    flex-shrink: 0;
+  }
+
   .lg\:grid-cols-\[minmax\(0\2c 504px\)_minmax\(0\2c 1fr\)\] {
     grid-template-columns: minmax(0,504px) minmax(0,1fr);
   }
@@ -2017,6 +2037,10 @@ body {
 
   .lg\:items-end {
     align-items: flex-end;
+  }
+
+  .lg\:items-center {
+    align-items: center;
   }
 
   .lg\:justify-between {
@@ -2083,6 +2107,10 @@ body {
     gap: 52px;
   }
 
+  .lg\:gap-\[53px\] {
+    gap: 53px;
+  }
+
   .lg\:gap-\[55px\] {
     gap: 55px;
   }
@@ -2129,6 +2157,11 @@ body {
   .lg\:px-9 {
     padding-left: 2.25rem;
     padding-right: 2.25rem;
+  }
+
+  .lg\:px-\[100px\] {
+    padding-left: 100px;
+    padding-right: 100px;
   }
 
   .lg\:px-\[103px\] {

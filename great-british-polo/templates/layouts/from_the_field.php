@@ -1,0 +1,78 @@
+<?php
+/**
+ * Layout: from_the_field
+ * Heading plus stacked image/copy cards with night, saddle, or forest backgrounds.
+ */
+
+$heading = get_sub_field( 'heading' );
+$items   = get_sub_field( 'items' );
+
+$has_items = is_array( $items ) && $items;
+
+if ( ! $heading && ! $has_items ) {
+	return;
+}
+
+$backgrounds = array(
+	'night'  => 'bg-night',
+	'saddle' => 'bg-saddle',
+	'forest' => 'bg-forest',
+);
+?>
+<section class="bg-white px-5 py-16 text-night md:px-8 md:py-20 lg:px-[100px] lg:py-[100px]">
+	<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 md:gap-12 lg:gap-[53px]">
+		<?php if ( $heading ) : ?>
+			<h2 class="text-center font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+				<?php echo esc_html( $heading ); ?>
+			</h2>
+		<?php endif; ?>
+
+		<?php if ( $has_items ) : ?>
+			<div class="flex w-full flex-col gap-10 md:gap-12 lg:gap-[53px]">
+				<?php foreach ( $items as $item ) : ?>
+					<?php
+					$image      = isset( $item['image'] ) ? $item['image'] : null;
+					$title      = isset( $item['title'] ) ? $item['title'] : '';
+					$subtitle   = isset( $item['subtitle'] ) ? $item['subtitle'] : '';
+					$button     = isset( $item['button'] ) ? $item['button'] : null;
+					$background = isset( $item['background'] ) ? $item['background'] : 'night';
+					$image_url  = gbp_image_url( $image );
+					$panel_bg   = isset( $backgrounds[ $background ] ) ? $backgrounds[ $background ] : $backgrounds['night'];
+					$btn_style  = isset( $backgrounds[ $background ] ) ? $background : 'night';
+
+					if ( ! $image_url && ! $title && ! $subtitle && empty( $button['url'] ) ) {
+						continue;
+					}
+					?>
+					<article class="flex w-full flex-col gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:flex-row lg:items-center lg:gap-[72px] lg:p-[60px] <?php echo esc_attr( $panel_bg ); ?>">
+						<?php if ( $image_url ) : ?>
+							<img
+								src="<?php echo esc_url( $image_url ); ?>"
+								alt="<?php echo esc_attr( gbp_image_alt( $image ) ); ?>"
+								class="aspect-[372/351] h-auto w-full object-cover lg:h-[351px] lg:w-[372px] lg:shrink-0 lg:aspect-auto"
+							/>
+						<?php endif; ?>
+
+						<?php if ( $title || $subtitle || ! empty( $button['url'] ) ) : ?>
+							<div class="flex w-full max-w-[432px] flex-col items-start gap-4 md:gap-5 lg:gap-[21px]">
+								<?php if ( $title ) : ?>
+									<h3 class="font-display text-[28px] uppercase leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+										<?php echo esc_html( $title ); ?>
+									</h3>
+								<?php endif; ?>
+								<?php if ( $subtitle ) : ?>
+									<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.54px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
+										<?php echo esc_html( $subtitle ); ?>
+									</p>
+								<?php endif; ?>
+								<?php if ( ! empty( $button['url'] ) ) : ?>
+									<?php gbp_the_button( $button, $btn_style ); ?>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+	</div>
+</section>
