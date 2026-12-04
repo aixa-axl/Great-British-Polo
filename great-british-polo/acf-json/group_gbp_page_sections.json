@@ -58,11 +58,22 @@
                             "library": "all"
                         },
                         {
+                            "key": "field_gbp_hero_image_logo",
+                            "label": "Logo",
+                            "name": "logo",
+                            "type": "image",
+                            "instructions": "Optional. Shown centred above the title (e.g. partner mark).",
+                            "required": 0,
+                            "return_format": "array",
+                            "preview_size": "thumbnail",
+                            "library": "all"
+                        },
+                        {
                             "key": "field_gbp_hero_image_title",
                             "label": "Title",
                             "name": "title",
                             "type": "text",
-                            "instructions": "e.g. CHESHIRE \u00b7 2026",
+                            "instructions": "e.g. CHESHIRE \u00b7 2026 or GREAT BRITISH POLO DUBAI",
                             "required": 0
                         },
                         {
@@ -513,5 +524,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796377200
+    "modified": 1796378000
 }

@@ -726,6 +726,10 @@ body {
   margin-bottom: 1rem;
 }
 
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
 .mt-6 {
   margin-top: 1.5rem;
 }
@@ -768,6 +772,10 @@ body {
 
 .aspect-square {
   aspect-ratio: 1 / 1;
+}
+
+.h-\[100px\] {
+  height: 100px;
 }
 
 .h-\[27px\] {
@@ -826,10 +834,6 @@ body {
   max-width: 80rem;
 }
 
-.max-w-\[1000px\] {
-  max-width: 1000px;
-}
-
 .max-w-\[1032px\] {
   max-width: 1032px;
 }
@@ -842,12 +846,20 @@ body {
   max-width: 1112px;
 }
 
+.max-w-\[1152px\] {
+  max-width: 1152px;
+}
+
 .max-w-\[1208px\] {
   max-width: 1208px;
 }
 
 .max-w-\[1280px\] {
   max-width: 1280px;
+}
+
+.max-w-\[140px\] {
+  max-width: 140px;
 }
 
 .max-w-\[160px\] {
@@ -1410,12 +1422,20 @@ body {
     margin-bottom: 1.25rem;
   }
 
+  .md\:mb-8 {
+    margin-bottom: 2rem;
+  }
+
   .md\:block {
     display: block;
   }
 
   .md\:aspect-\[1053\/702\] {
     aspect-ratio: 1053/702;
+  }
+
+  .md\:h-\[140px\] {
+    height: 140px;
   }
 
   .md\:h-\[65svh\] {
@@ -1432,6 +1452,10 @@ body {
 
   .md\:min-h-\[560px\] {
     min-height: 560px;
+  }
+
+  .md\:max-w-\[180px\] {
+    max-width: 180px;
   }
 
   .md\:max-w-\[189px\] {
@@ -1620,8 +1644,8 @@ body {
     font-size: 48px;
   }
 
-  .md\:tracking-\[-0\.22px\] {
-    letter-spacing: -0.22px;
+  .md\:tracking-\[-0\.24px\] {
+    letter-spacing: -0.24px;
   }
 
   .md\:tracking-\[-0\.36px\] {
@@ -1651,6 +1675,10 @@ body {
     margin-bottom: 21px;
   }
 
+  .lg\:mb-\[45px\] {
+    margin-bottom: 45px;
+  }
+
   .lg\:block {
     display: block;
   }
@@ -1665,6 +1693,10 @@ body {
 
   .lg\:aspect-auto {
     aspect-ratio: auto;
+  }
+
+  .lg\:h-\[184px\] {
+    height: 184px;
   }
 
   .lg\:h-\[476px\] {
@@ -1717,6 +1749,10 @@ body {
 
   .lg\:w-auto {
     width: auto;
+  }
+
+  .lg\:max-w-\[184px\] {
+    max-width: 184px;
   }
 
   .lg\:max-w-\[234px\] {
@@ -1936,8 +1972,8 @@ body {
     font-size: 58px;
   }
 
-  .lg\:tracking-\[-0\.28px\] {
-    letter-spacing: -0.28px;
+  .lg\:tracking-\[-0\.33px\] {
+    letter-spacing: -0.33px;
   }
 
   .lg\:tracking-\[-0\.45px\] {
