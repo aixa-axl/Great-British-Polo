@@ -241,7 +241,7 @@ function gbp_header_overlays_media() {
 		return false;
 	}
 
-	return in_array( $sections[0]['acf_fc_layout'], array( 'hero', 'gallery_banner', 'statement_image' ), true );
+	return in_array( $sections[0]['acf_fc_layout'], array( 'hero', 'hero_image', 'gallery_banner', 'statement_image' ), true );
 }
 
 /**
