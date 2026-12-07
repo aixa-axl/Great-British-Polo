@@ -883,6 +883,10 @@ body {
   height: 100px;
 }
 
+.h-\[26px\] {
+  height: 26px;
+}
+
 .h-\[27px\] {
   height: 27px;
 }
@@ -2136,6 +2140,10 @@ body {
 
   .lg\:w-\[401px\] {
     width: 401px;
+  }
+
+  .lg\:w-\[476px\] {
+    width: 476px;
   }
 
   .lg\:w-auto {

@@ -901,12 +901,25 @@
                                     "library": "all"
                                 },
                                 {
+                                    "key": "field_gbp_from_the_field_item_logo",
+                                    "label": "Logo",
+                                    "name": "logo",
+                                    "type": "image",
+                                    "instructions": "Optional. Shown above the title instead of a text-only heading style (e.g. Great British Polo wordmark).",
+                                    "required": 0,
+                                    "return_format": "array",
+                                    "preview_size": "thumbnail",
+                                    "library": "all"
+                                },
+                                {
                                     "key": "field_gbp_from_the_field_item_title",
                                     "label": "Title",
                                     "name": "title",
-                                    "type": "text",
-                                    "instructions": "e.g. CHESHIRE 2026",
-                                    "required": 0
+                                    "type": "textarea",
+                                    "instructions": "e.g. CHESHIRE 2026 or Your invitation to St. Moritz awaits. Use a line break for two lines. Uppercase is applied automatically when no logo is set.",
+                                    "required": 0,
+                                    "rows": 2,
+                                    "new_lines": ""
                                 },
                                 {
                                     "key": "field_gbp_from_the_field_item_subtitle",
@@ -915,6 +928,16 @@
                                     "type": "text",
                                     "instructions": "e.g. Cheshire Polo Club",
                                     "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_from_the_field_item_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "Optional supporting copy under the subtitle. e.g. An exceptional weekend of polo, hospitality and alpine luxury.",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
                                 },
                                 {
                                     "key": "field_gbp_from_the_field_item_button",
@@ -1141,5 +1164,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796643000
+    "modified": 1796644000
 }

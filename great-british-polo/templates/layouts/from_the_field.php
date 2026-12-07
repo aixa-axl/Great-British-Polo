@@ -32,39 +32,63 @@ $backgrounds = array(
 				<?php foreach ( $items as $item ) : ?>
 					<?php
 					$image      = isset( $item['image'] ) ? $item['image'] : null;
+					$logo       = isset( $item['logo'] ) ? $item['logo'] : null;
 					$title      = isset( $item['title'] ) ? $item['title'] : '';
 					$subtitle   = isset( $item['subtitle'] ) ? $item['subtitle'] : '';
+					$text       = isset( $item['text'] ) ? $item['text'] : '';
 					$button     = isset( $item['button'] ) ? $item['button'] : null;
 					$background = isset( $item['background'] ) ? $item['background'] : 'night';
 					$image_url  = gbp_image_url( $image );
+					$logo_url   = gbp_image_url( $logo );
 					$panel_bg   = isset( $backgrounds[ $background ] ) ? $backgrounds[ $background ] : $backgrounds['night'];
 					$btn_style  = isset( $backgrounds[ $background ] ) ? $background : 'night';
+					$has_copy   = $logo_url || $title || $subtitle || $text || ! empty( $button['url'] );
 
-					if ( ! $image_url && ! $title && ! $subtitle && empty( $button['url'] ) ) {
+					if ( ! $image_url && ! $has_copy ) {
 						continue;
 					}
+
+					$image_class = $logo_url
+						? 'aspect-square h-auto w-full object-cover lg:h-[476px] lg:w-[476px] lg:shrink-0'
+						: 'aspect-[372/351] h-auto w-full object-cover lg:h-[351px] lg:w-[372px] lg:shrink-0 lg:aspect-auto';
 					?>
 					<article class="flex w-full flex-col gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:flex-row lg:items-center lg:gap-[72px] lg:p-[60px] <?php echo esc_attr( $panel_bg ); ?>">
 						<?php if ( $image_url ) : ?>
 							<img
 								src="<?php echo esc_url( $image_url ); ?>"
 								alt="<?php echo esc_attr( gbp_image_alt( $image ) ); ?>"
-								class="aspect-[372/351] h-auto w-full object-cover lg:h-[351px] lg:w-[372px] lg:shrink-0 lg:aspect-auto"
+								class="<?php echo esc_attr( $image_class ); ?>"
 							/>
 						<?php endif; ?>
 
-						<?php if ( $title || $subtitle || ! empty( $button['url'] ) ) : ?>
+						<?php if ( $has_copy ) : ?>
 							<div class="flex w-full max-w-[432px] flex-col items-start gap-4 md:gap-5 lg:gap-[21px]">
+								<?php if ( $logo_url ) : ?>
+									<img
+										src="<?php echo esc_url( $logo_url ); ?>"
+										alt="<?php echo esc_attr( gbp_image_alt( $logo ) ); ?>"
+										class="h-[26px] w-auto max-w-[319px] object-contain object-left"
+									/>
+								<?php endif; ?>
+
 								<?php if ( $title ) : ?>
-									<h3 class="font-display text-[28px] uppercase leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
-										<?php echo esc_html( $title ); ?>
+									<h3 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px] <?php echo $logo_url ? '' : 'uppercase'; ?>">
+										<?php echo nl2br( esc_html( $title ) ); ?>
 									</h3>
 								<?php endif; ?>
+
 								<?php if ( $subtitle ) : ?>
 									<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.54px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
 										<?php echo esc_html( $subtitle ); ?>
 									</p>
 								<?php endif; ?>
+
+								<?php if ( $text ) : ?>
+									<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.54px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
+										<?php echo nl2br( esc_html( $text ) ); ?>
+									</p>
+								<?php endif; ?>
+
 								<?php if ( ! empty( $button['url'] ) ) : ?>
 									<?php gbp_the_button( $button, $btn_style ); ?>
 								<?php endif; ?>
