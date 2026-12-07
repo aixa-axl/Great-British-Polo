@@ -1003,6 +1003,10 @@ body {
   max-width: 160px;
 }
 
+.max-w-\[182px\] {
+  max-width: 182px;
+}
+
 .max-w-\[200px\] {
   max-width: 200px;
 }
@@ -2466,6 +2470,10 @@ body {
 
 .\[\&_p\+_p\]\:mt-1 p+ p {
   margin-top: 0.25rem;
+}
+
+.\[\&_p\+_p\]\:mt-6 p+ p {
+  margin-top: 1.5rem;
 }
 
 .\[\&_strong\]\:font-bold strong {
