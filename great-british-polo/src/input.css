@@ -89,6 +89,31 @@
     margin-top: 1.5rem;
   }
 
+  .gbp-policy-body p,
+  .gbp-policy-body ul,
+  .gbp-policy-body ol {
+    margin: 0;
+  }
+
+  .gbp-policy-body ul,
+  .gbp-policy-body ol {
+    padding-left: 1.15em;
+  }
+
+  .gbp-policy-body ul {
+    list-style-type: disc;
+  }
+
+  .gbp-policy-body ol {
+    list-style-type: decimal;
+  }
+
+  .gbp-policy-body a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;

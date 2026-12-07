@@ -1073,6 +1073,63 @@
                         }
                     ]
                 },
+                "layout_gbp_legal_content": {
+                    "key": "layout_gbp_legal_content",
+                    "name": "legal_content",
+                    "label": "Legal content",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_legal_content_title",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "e.g. Privacy policy",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_legal_content_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "type": "textarea",
+                            "instructions": "Opening paragraph under the title.",
+                            "required": 0,
+                            "rows": 4,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_legal_content_sections",
+                            "label": "Sections",
+                            "name": "sections",
+                            "type": "repeater",
+                            "instructions": "Add each policy section in order. Use bullet lists in the body where needed.",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add section",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_legal_content_section_heading",
+                                    "label": "Heading",
+                                    "name": "heading",
+                                    "type": "text",
+                                    "instructions": "e.g. Who we are",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_legal_content_section_body",
+                                    "label": "Body",
+                                    "name": "body",
+                                    "type": "wysiwyg",
+                                    "instructions": "Paragraphs and lists. Emails become links automatically when written as mailto links.",
+                                    "required": 0,
+                                    "tabs": "all",
+                                    "toolbar": "basic",
+                                    "media_upload": 0
+                                }
+                            ]
+                        }
+                    ]
+                },
                 "layout_gbp_closing_actions": {
                     "key": "layout_gbp_closing_actions",
                     "name": "closing_actions",
@@ -1164,5 +1221,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796644000
+    "modified": 1796650000
 }
