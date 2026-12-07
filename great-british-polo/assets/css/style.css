@@ -955,6 +955,10 @@ body {
   max-width: 80rem;
 }
 
+.max-w-\[1000px\] {
+  max-width: 1000px;
+}
+
 .max-w-\[1032px\] {
   max-width: 1032px;
 }

@@ -928,6 +928,46 @@
                         }
                     ]
                 },
+                "layout_gbp_package_price": {
+                    "key": "layout_gbp_package_price",
+                    "name": "package_price",
+                    "label": "Package price",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_package_price_price",
+                            "label": "Price",
+                            "name": "price",
+                            "type": "text",
+                            "instructions": "e.g. \u00a316,000 + VAT",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_package_price_package",
+                            "label": "Package",
+                            "name": "package",
+                            "type": "text",
+                            "instructions": "Shown in uppercase. e.g. EXCLUSIVE PACKAGE FOR TWO GUESTS",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_package_price_note",
+                            "label": "Note",
+                            "name": "note",
+                            "type": "text",
+                            "instructions": "e.g. Available by private enquiry",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_package_price_email",
+                            "label": "Email",
+                            "name": "email",
+                            "type": "email",
+                            "instructions": "Shown after the note as a mailto link.",
+                            "required": 0
+                        }
+                    ]
+                },
                 "layout_gbp_experience_includes": {
                     "key": "layout_gbp_experience_includes",
                     "name": "experience_includes",
@@ -1101,5 +1141,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796641000
+    "modified": 1796643000
 }
