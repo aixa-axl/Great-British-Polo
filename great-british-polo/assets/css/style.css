@@ -772,6 +772,223 @@ body {
   text-underline-offset: 2px;
 }
 
+.gbp-enquiry .fluentform,
+  .gbp-enquiry [class*='fluentform_wrapper'],
+  .gbp-enquiry .ff-default,
+  .gbp-enquiry .frm-fluent-form,
+  .gbp-enquiry .ff-el-group,
+  .gbp-enquiry .ff-t-container,
+  .gbp-enquiry .ff-t-cell {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  border: 0;
+  background: transparent;
+}
+
+.gbp-enquiry .frm-fluent-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gbp-enquiry .ff-t-container,
+  .gbp-enquiry .ff-column-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .gbp-enquiry .ff-t-container,
+    .gbp-enquiry .ff-column-container {
+    flex-direction: row;
+    gap: 35px;
+  }
+
+  .gbp-enquiry .ff-t-cell,
+    .gbp-enquiry .ff-t-container > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.gbp-enquiry .ff-el-input--label,
+  .gbp-enquiry .ff-el-input--label label {
+  display: block;
+  margin: 0 0 7px;
+  color: #fff;
+  font-family: Lato, Helvetica Neue, Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .gbp-enquiry .ff-el-input--label,
+    .gbp-enquiry .ff-el-input--label label {
+    font-size: 19px;
+    letter-spacing: -0.57px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gbp-enquiry .ff-el-input--label,
+    .gbp-enquiry .ff-el-input--label label {
+    font-size: 21px;
+    letter-spacing: -0.63px;
+  }
+}
+
+.gbp-enquiry .ff-el-input--label .ff-el-required,
+  .gbp-enquiry .ff-el-required {
+  color: #edebe9;
+}
+
+.gbp-enquiry .ff-el-form-control,
+  .gbp-enquiry input.ff-el-form-control,
+  .gbp-enquiry select.ff-el-form-control,
+  .gbp-enquiry textarea.ff-el-form-control {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 52px;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #18233f;
+  font-family: Lato, Helvetica Neue, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  padding: 14px 16px !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+}
+
+.gbp-enquiry textarea.ff-el-form-control {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.gbp-enquiry select.ff-el-form-control {
+  background-image: linear-gradient(45deg, transparent 50%, #18233f 50%),
+      linear-gradient(135deg, #18233f 50%, transparent 50%) !important;
+  background-position: calc(100% - 18px) calc(50% - 3px),
+      calc(100% - 12px) calc(50% - 3px) !important;
+  background-size: 6px 6px, 6px 6px !important;
+  background-repeat: no-repeat !important;
+  padding-right: 36px !important;
+}
+
+.gbp-enquiry .ff-el-form-control:focus {
+  outline: 2px solid #edebe9;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+.gbp-enquiry .ff-el-form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+}
+
+.gbp-enquiry .ff-el-form-check-input,
+  .gbp-enquiry input[type='checkbox'].ff-el-form-check-input {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  margin: 2px 0 0;
+  border: 1px solid #8c8c8c;
+  border-radius: 0;
+  background: #fff;
+  accent-color: #18233f;
+}
+
+.gbp-enquiry .ff-el-form-check-label,
+  .gbp-enquiry label.ff-el-form-check-label {
+  color: #fff;
+  font-family: Lato, Helvetica Neue, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.42px;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .gbp-enquiry .ff-el-form-check-label,
+    .gbp-enquiry label.ff-el-form-check-label {
+    font-size: 16px;
+    letter-spacing: -0.48px;
+  }
+}
+
+.gbp-enquiry .ff-el-form-check-label a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.gbp-enquiry .ff-el-is-error .text-danger,
+  .gbp-enquiry .error,
+  .gbp-enquiry .ff-errors-in-stack,
+  .gbp-enquiry .ff-el-is-error .ff-el-help {
+  color: #edebe9 !important;
+  font-size: 14px;
+}
+
+.gbp-enquiry .ff-errors-in-stack {
+  margin-bottom: 16px;
+  border: 1px solid #edebe9;
+  padding: 12px 16px;
+}
+
+.gbp-enquiry .ff-message-success {
+  color: #fff;
+  font-family: Lato, Helvetica Neue, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.gbp-enquiry .ff-btn-submit,
+  .gbp-enquiry .ff_submit_btn,
+  .gbp-enquiry button.ff-btn-submit,
+  .gbp-enquiry input.ff-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-height: 47px;
+  margin: 8px 0 0;
+  padding: 12px 38px !important;
+  border: 2px solid #edebe9 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #edebe9 !important;
+  font-family: Lato, Helvetica Neue, Arial, sans-serif;
+  font-size: 16px !important;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.gbp-enquiry .ff-btn-submit:hover,
+  .gbp-enquiry .ff-btn-submit:focus,
+  .gbp-enquiry .ff_submit_btn:hover,
+  .gbp-enquiry .ff_submit_btn:focus {
+  background: #edebe9 !important;
+  color: #18233f !important;
+}
+
 .sr-only {
   border: 0;
   position: absolute;
@@ -996,6 +1213,10 @@ body {
   max-width: 1032px;
 }
 
+.max-w-\[1040px\] {
+  max-width: 1040px;
+}
+
 .max-w-\[1053px\] {
   max-width: 1053px;
 }
@@ -1014,6 +1235,10 @@ body {
 
 .max-w-\[1112px\] {
   max-width: 1112px;
+}
+
+.max-w-\[1146px\] {
+  max-width: 1146px;
 }
 
 .max-w-\[1152px\] {
@@ -1897,6 +2122,11 @@ body {
     padding-right: 2.5rem;
   }
 
+  .md\:px-12 {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
   .md\:px-8 {
     padding-left: 2rem;
     padding-right: 2rem;
@@ -2335,6 +2565,10 @@ body {
     gap: 60px;
   }
 
+  .lg\:gap-\[62px\] {
+    gap: 62px;
+  }
+
   .lg\:gap-\[69px\] {
     gap: 69px;
   }
@@ -2396,9 +2630,19 @@ body {
     padding-right: 124px;
   }
 
+  .lg\:px-\[183px\] {
+    padding-left: 183px;
+    padding-right: 183px;
+  }
+
   .lg\:px-\[60px\] {
     padding-left: 60px;
     padding-right: 60px;
+  }
+
+  .lg\:px-\[69px\] {
+    padding-left: 69px;
+    padding-right: 69px;
   }
 
   .lg\:px-\[84px\] {
@@ -2421,6 +2665,11 @@ body {
     padding-bottom: 27px;
   }
 
+  .lg\:py-\[50px\] {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
   .lg\:py-\[52px\] {
     padding-top: 52px;
     padding-bottom: 52px;
@@ -2429,6 +2678,11 @@ body {
   .lg\:py-\[60px\] {
     padding-top: 60px;
     padding-bottom: 60px;
+  }
+
+  .lg\:py-\[75px\] {
+    padding-top: 75px;
+    padding-bottom: 75px;
   }
 
   .lg\:pb-\[100px\] {
