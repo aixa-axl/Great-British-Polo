@@ -1,7 +1,7 @@
 <?php
 /**
  * Layout: hero_image
- * Full-bleed photograph with optional logo, title, and supporting lines.
+ * Full-bleed photograph with optional logo, title, supporting lines, and date.
  * Text can be centred or bottom-left.
  */
 
@@ -9,13 +9,14 @@ $image    = get_sub_field( 'image' );
 $logo     = get_sub_field( 'logo' );
 $title    = get_sub_field( 'title' );
 $text     = get_sub_field( 'text' );
+$date     = get_sub_field( 'date' );
 $position = get_sub_field( 'position' );
 $url      = gbp_image_url( $image );
 $logo_url = gbp_image_url( $logo );
 
 $is_bottom_left = ( 'bottom_left' === $position );
 
-if ( ! $url && ! $logo_url && ! $title && ! $text ) {
+if ( ! $url && ! $logo_url && ! $title && ! $text && ! $date ) {
 	return;
 }
 
@@ -33,6 +34,10 @@ $title_class = $is_bottom_left
 
 $text_class = $is_bottom_left
 	? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[28px] lg:tracking-[-0.28px]'
+	: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[33px] lg:tracking-[-0.33px]';
+
+$date_class = $is_bottom_left
+	? 'font-display text-[16px] leading-[1.2] tracking-[-0.16px] md:text-[20px] md:tracking-[-0.2px] lg:text-[24px] lg:tracking-[-0.24px]'
 	: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[33px] lg:tracking-[-0.33px]';
 ?>
 <section
@@ -56,7 +61,7 @@ $text_class = $is_bottom_left
 			/>
 		<?php endif; ?>
 
-		<div class="<?php echo $is_bottom_left ? 'flex w-full flex-col items-start gap-2.5' : 'flex w-full flex-col items-center gap-2 md:gap-2.5 lg:gap-[9px]'; ?>">
+		<div class="<?php echo $is_bottom_left ? 'flex w-full flex-col items-start gap-2.5' : 'flex w-full flex-col items-center gap-2 md:gap-2.5 lg:gap-[14px]'; ?>">
 			<?php if ( $title ) : ?>
 				<h1 class="<?php echo esc_attr( $title_class ); ?>">
 					<?php echo esc_html( $title ); ?>
@@ -67,6 +72,12 @@ $text_class = $is_bottom_left
 				<div class="<?php echo esc_attr( $text_class ); ?>">
 					<?php echo wp_kses_post( nl2br( esc_html( $text ) ) ); ?>
 				</div>
+			<?php endif; ?>
+
+			<?php if ( $date ) : ?>
+				<p class="<?php echo esc_attr( $date_class ); ?>">
+					<?php echo esc_html( $date ); ?>
+				</p>
 			<?php endif; ?>
 		</div>
 	</div>

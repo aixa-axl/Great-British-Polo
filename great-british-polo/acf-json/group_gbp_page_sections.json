@@ -98,10 +98,18 @@
                             "label": "Text",
                             "name": "text",
                             "type": "textarea",
-                            "instructions": "Supporting lines under the title.",
+                            "instructions": "Supporting lines under the title. e.g. SNOW POLO WORLD CUP 2027",
                             "required": 0,
                             "rows": 3,
                             "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_hero_image_date",
+                            "label": "Date",
+                            "name": "date",
+                            "type": "text",
+                            "instructions": "Optional date line under the text. e.g. 22nd\u201325th January 2027",
+                            "required": 0
                         }
                     ]
                 },
@@ -1011,5 +1019,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796386000
+    "modified": 1796640000
 }
