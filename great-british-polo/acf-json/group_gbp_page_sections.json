@@ -928,6 +928,50 @@
                         }
                     ]
                 },
+                "layout_gbp_experience_includes": {
+                    "key": "layout_gbp_experience_includes",
+                    "name": "experience_includes",
+                    "label": "Experience includes",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_experience_includes_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "e.g. Your experience includes",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_experience_includes_items",
+                            "label": "Items",
+                            "name": "items",
+                            "type": "repeater",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add item",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_experience_includes_item_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "Shown in uppercase. e.g. FIVE-STAR ACCOMMODATION",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_experience_includes_item_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                }
+                            ]
+                        }
+                    ]
+                },
                 "layout_gbp_centered_content": {
                     "key": "layout_gbp_centered_content",
                     "name": "centered_content",
@@ -1057,5 +1101,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796640500
+    "modified": 1796641000
 }
