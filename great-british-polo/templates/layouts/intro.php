@@ -33,7 +33,7 @@ if ( ! $title && ! $subtitle && ! $body && ! $logo_url && empty( $button['url'] 
 							</h2>
 						<?php endif; ?>
 						<?php if ( $subtitle ) : ?>
-							<p class="font-display text-[20px] leading-[1.1] tracking-[-0.72px] md:text-[22px] lg:text-[18px]">
+							<p class="font-display text-[20px] leading-[1.1] tracking-[-0.72px] md:text-[22px] lg:text-[20px]">
 								<?php echo nl2br( esc_html( $subtitle ) ); ?>
 							</p>
 						<?php endif; ?>
