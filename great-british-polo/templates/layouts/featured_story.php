@@ -17,6 +17,15 @@ if ( ! in_array( $button_style, $allowed_styles, true ) ) {
 	$button_style = 'night';
 }
 
+// Escorted Tours: bottom itinerary copy uses body (Lato) instead of display (Prata).
+$page_id             = get_queried_object_id();
+$page_slug           = (string) get_post_field( 'post_name', $page_id );
+$page_title          = (string) get_the_title( $page_id );
+$is_escorted_tours   = is_page( array( 'escorted-tours', 'escorted-tour' ) )
+	|| false !== strpos( $page_slug, 'escorted-tour' )
+	|| false !== stripos( $page_title, 'Escorted Tour' );
+$text_font_class     = $is_escorted_tours ? 'font-sans' : 'font-display';
+
 if ( ! $url && ! $eyebrow && ! $title && ! $text && empty( $button['url'] ) ) {
 	return;
 }
@@ -54,7 +63,7 @@ if ( ! $url && ! $eyebrow && ! $title && ! $text && empty( $button['url'] ) ) {
 	<?php if ( $text || ! empty( $button['url'] ) ) : ?>
 		<div class="relative flex w-full max-w-[1060px] flex-col items-start gap-5 md:gap-6">
 			<?php if ( $text ) : ?>
-				<p class="w-full font-display text-[18px] font-normal leading-[1.1] tracking-[-0.54px] md:text-[21px] md:tracking-[-0.63px] lg:text-[22px] lg:tracking-[-0.66px]">
+				<p class="w-full <?php echo esc_attr( $text_font_class ); ?> text-[18px] font-normal leading-[1.1] tracking-[-0.54px] md:text-[21px] md:tracking-[-0.63px] lg:text-[22px] lg:tracking-[-0.66px]">
 					<?php echo nl2br( esc_html( $text ) ); ?>
 				</p>
 			<?php endif; ?>
