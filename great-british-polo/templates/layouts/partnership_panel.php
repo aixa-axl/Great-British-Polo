@@ -44,12 +44,12 @@ if ( ! $image_url && ! $has_copy && ! $has_logos ) {
 						<?php if ( $heading || $tagline ) : ?>
 							<div class="flex flex-col gap-3">
 								<?php if ( $heading ) : ?>
-									<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+									<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[35px]">
 										<?php echo esc_html( $heading ); ?>
 									</h2>
 								<?php endif; ?>
 								<?php if ( $tagline ) : ?>
-									<p class="font-sans text-[16px] uppercase leading-[1.3] md:text-[17px] lg:text-[18px]">
+									<p class="font-sans text-[16px] uppercase leading-[1.3] md:text-[17px] lg:text-[20px]">
 										<?php echo esc_html( $tagline ); ?>
 									</p>
 								<?php endif; ?>
@@ -58,12 +58,12 @@ if ( ! $image_url && ! $has_copy && ! $has_logos ) {
 
 						<div class="flex flex-col gap-6 md:gap-8 lg:gap-[37px]">
 							<?php if ( $body ) : ?>
-								<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px]">
+								<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[20px]">
 									<?php echo esc_html( $body ); ?>
 								</p>
 							<?php endif; ?>
 							<?php if ( $body_2 ) : ?>
-								<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px]">
+								<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[20px]">
 									<?php echo esc_html( $body_2 ); ?>
 								</p>
 							<?php endif; ?>
