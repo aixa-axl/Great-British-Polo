@@ -23,7 +23,7 @@ if ( ! $heading && ! $has_images && empty( $button['url'] ) ) {
 <section class="overflow-x-hidden bg-white py-12 text-night md:py-16 lg:py-[60px]">
 	<div class="flex w-full flex-col items-center gap-10 md:gap-12 lg:gap-[54px]">
 		<?php if ( $heading ) : ?>
-			<h2 class="w-full max-w-[756px] px-5 text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:px-8 md:text-[34px] md:tracking-[-0.34px] lg:px-9 lg:text-[40px] lg:tracking-[-0.4px]">
+			<h2 class="w-full max-w-[756px] px-5 text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:px-8 md:text-[34px] md:tracking-[-0.34px] lg:px-9 lg:text-[35px] lg:tracking-[-0.35px]">
 				<?php echo esc_html( $heading ); ?>
 			</h2>
 		<?php endif; ?>
