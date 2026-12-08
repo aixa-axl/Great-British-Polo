@@ -31,8 +31,8 @@ $content_class = $is_bottom_left
 	: 'relative flex min-h-[320px] w-full max-w-[1152px] flex-col items-center justify-center py-10 md:min-h-[400px] md:py-12 lg:min-h-0 lg:py-0';
 
 $title_class = $is_bottom_left
-	? 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]'
-	: 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] md:text-[36px] md:tracking-[-0.36px] lg:text-[45px] lg:tracking-[-0.45px]';
+	? 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]'
+	: 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] md:text-[36px] md:tracking-[-0.36px] lg:text-[35px] lg:tracking-[-0.35px]';
 
 if ( $is_text_18 ) {
 	$text_class = $is_bottom_left
@@ -40,8 +40,8 @@ if ( $is_text_18 ) {
 		: 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)]';
 } else {
 	$text_class = $is_bottom_left
-		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[28px] lg:tracking-[-0.28px]'
-		: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[33px] lg:tracking-[-0.33px]';
+		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[30px] lg:tracking-[-0.3px]'
+		: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[30px] lg:tracking-[-0.3px]';
 }
 
 $date_class = $is_bottom_left
