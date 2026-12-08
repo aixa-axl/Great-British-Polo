@@ -25,12 +25,12 @@ if ( ! $heading && ! $text && ! $has_buttons ) {
 		<?php if ( $heading || $text ) : ?>
 			<div class="flex w-full flex-col items-center gap-2">
 				<?php if ( $heading ) : ?>
-					<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+					<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[35px]">
 						<?php echo esc_html( $heading ); ?>
 					</h2>
 				<?php endif; ?>
 				<?php if ( $text ) : ?>
-					<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px]">
+					<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[20px]">
 						<?php echo esc_html( $text ); ?>
 					</p>
 				<?php endif; ?>
