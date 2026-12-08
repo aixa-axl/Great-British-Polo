@@ -36,8 +36,8 @@ $title_class = $is_bottom_left
 
 if ( $is_text_18 ) {
 	$text_class = $is_bottom_left
-		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px]'
-		: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)]';
+		? 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px]'
+		: 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)]';
 } else {
 	$text_class = $is_bottom_left
 		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[28px] lg:tracking-[-0.28px]'
