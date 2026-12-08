@@ -25,7 +25,7 @@ if ( ! $url && ! $heading && empty( $link['url'] ) ) {
 	<?php if ( $heading || ! empty( $link['url'] ) ) : ?>
 		<div class="relative flex w-full max-w-[780px] flex-col items-center gap-6 border-[3px] border-white bg-night px-6 py-10 text-white md:gap-7 md:px-12 md:py-16 lg:gap-8 lg:px-[100px] lg:py-[100px]">
 			<?php if ( $heading ) : ?>
-				<h2 class="w-full max-w-[580px] text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+				<h2 class="w-full max-w-[580px] text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 					<?php echo esc_html( $heading ); ?>
 				</h2>
 			<?php endif; ?>
