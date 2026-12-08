@@ -1305,6 +1305,10 @@ body {
   max-width: 580px;
 }
 
+.max-w-\[58px\] {
+  max-width: 58px;
+}
+
 .max-w-\[592px\] {
   max-width: 592px;
 }
