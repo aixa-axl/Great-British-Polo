@@ -49,7 +49,7 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_te
 							</h3>
 						<?php endif; ?>
 						<?php if ( $text ) : ?>
-							<p class="max-w-[454px] font-sans text-[15px] leading-[1.3] md:text-[16px]">
+							<p class="max-w-[454px] font-sans text-[15px] font-light leading-[1.3] md:text-[16px]">
 								<?php echo esc_html( $text ); ?>
 							</p>
 						<?php endif; ?>
