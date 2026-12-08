@@ -29,7 +29,7 @@ if ( ! $heading && ! $has_items && ! $footer ) {
 <section class="px-5 py-16 text-center text-champagne md:px-8 md:py-20 lg:px-9 lg:py-[100px] <?php echo esc_attr( $backgrounds[ $background ] ); ?>">
 	<div class="mx-auto flex w-full max-w-[943px] flex-col items-center gap-10 md:gap-12 lg:gap-[60px]">
 		<?php if ( $heading ) : ?>
-			<h2 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+			<h2 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 				<?php echo esc_html( $heading ); ?>
 			</h2>
 		<?php endif; ?>
@@ -51,7 +51,7 @@ if ( ! $heading && ! $has_items && ! $footer ) {
 							</p>
 						<?php endif; ?>
 						<?php if ( $text ) : ?>
-							<p class="w-full text-[17px] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
+							<p class="w-full text-[17px] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[20px] lg:tracking-[-0.6px]">
 								<?php echo esc_html( $text ); ?>
 							</p>
 						<?php endif; ?>
