@@ -1171,6 +1171,23 @@
                                     "type": "link",
                                     "required": 0,
                                     "return_format": "array"
+                                },
+                                {
+                                    "key": "field_gbp_from_the_field_item_button_format",
+                                    "label": "Button format",
+                                    "name": "button_format",
+                                    "type": "select",
+                                    "instructions": "Button keeps the solid CTA. Link shows an underlined text link (e.g. Start the conversation \u2192).",
+                                    "required": 0,
+                                    "choices": {
+                                        "button": "Button",
+                                        "link": "Link"
+                                    },
+                                    "default_value": "button",
+                                    "return_format": "value",
+                                    "allow_null": 0,
+                                    "multiple": 0,
+                                    "ui": 0
                                 }
                             ]
                         }
@@ -1572,5 +1589,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796695800
+    "modified": 1796696100
 }

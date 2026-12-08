@@ -61,13 +61,14 @@ $backgrounds = array(
 					$title      = isset( $item['title'] ) ? $item['title'] : '';
 					$subtitle   = isset( $item['subtitle'] ) ? $item['subtitle'] : '';
 					$text       = isset( $item['text'] ) ? $item['text'] : '';
-					$button     = isset( $item['button'] ) ? $item['button'] : null;
-					$background = isset( $item['background'] ) ? $item['background'] : 'night';
-					$image_url  = gbp_image_url( $image );
-					$logo_url   = gbp_image_url( $logo );
-					$panel_bg   = isset( $backgrounds[ $background ] ) ? $backgrounds[ $background ] : $backgrounds['night'];
-					$btn_style  = isset( $backgrounds[ $background ] ) ? $background : 'night';
-					$has_copy   = $logo_url || $title || $subtitle || $text || ! empty( $button['url'] );
+					$button        = isset( $item['button'] ) ? $item['button'] : null;
+					$button_format = isset( $item['button_format'] ) ? $item['button_format'] : 'button';
+					$background    = isset( $item['background'] ) ? $item['background'] : 'night';
+					$image_url     = gbp_image_url( $image );
+					$logo_url      = gbp_image_url( $logo );
+					$panel_bg      = isset( $backgrounds[ $background ] ) ? $backgrounds[ $background ] : $backgrounds['night'];
+					$btn_style     = isset( $backgrounds[ $background ] ) ? $background : 'night';
+					$has_copy      = $logo_url || $title || $subtitle || $text || ! empty( $button['url'] );
 
 					if ( ! $image_url && ! $has_copy ) {
 						continue;
@@ -115,7 +116,16 @@ $backgrounds = array(
 								<?php endif; ?>
 
 								<?php if ( ! empty( $button['url'] ) ) : ?>
-									<?php gbp_the_button( $button, $btn_style ); ?>
+									<?php if ( 'link' === $button_format ) : ?>
+										<?php
+										gbp_the_link(
+											$button,
+											'font-sans text-[16px] font-light leading-[1.2] tracking-[-0.48px] text-champagne underline decoration-solid underline-offset-[3px] md:text-[18px] md:tracking-[-0.54px] lg:text-[19px] lg:tracking-[-0.57px]'
+										);
+										?>
+									<?php else : ?>
+										<?php gbp_the_button( $button, $btn_style ); ?>
+									<?php endif; ?>
 								<?php endif; ?>
 							</div>
 						<?php endif; ?>
