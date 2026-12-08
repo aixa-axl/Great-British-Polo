@@ -1130,6 +1130,78 @@
                         }
                     ]
                 },
+                "layout_gbp_contact_details": {
+                    "key": "layout_gbp_contact_details",
+                    "name": "contact_details",
+                    "label": "Contact details",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_contact_details_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "e.g. Prefer to talk?",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_contact_details_phone_label",
+                            "label": "Phone label",
+                            "name": "phone_label",
+                            "type": "text",
+                            "instructions": "e.g. Telephone",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_contact_details_phone",
+                            "label": "Phone",
+                            "name": "phone",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_contact_details_email_label",
+                            "label": "Email label",
+                            "name": "email_label",
+                            "type": "text",
+                            "instructions": "e.g. Email",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_contact_details_email",
+                            "label": "Email",
+                            "name": "email",
+                            "type": "email",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_contact_details_hours_label",
+                            "label": "Hours label",
+                            "name": "hours_label",
+                            "type": "text",
+                            "instructions": "e.g. Office hours",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_contact_details_hours",
+                            "label": "Hours",
+                            "name": "hours",
+                            "type": "text",
+                            "instructions": "e.g. Monday to Friday, 9am\u20135.30pm",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_contact_details_show_social",
+                            "label": "Show social icons",
+                            "name": "show_social",
+                            "type": "true_false",
+                            "instructions": "Uses the social links from Header & Footer \u2192 Header.",
+                            "required": 0,
+                            "default_value": 1,
+                            "ui": 1
+                        }
+                    ]
+                },
                 "layout_gbp_enquiry_form": {
                     "key": "layout_gbp_enquiry_form",
                     "name": "enquiry_form",
@@ -1247,5 +1319,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796653000
+    "modified": 1796692200
 }

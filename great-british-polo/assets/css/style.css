@@ -1325,6 +1325,10 @@ body {
   max-width: 840px;
 }
 
+.max-w-\[880px\] {
+  max-width: 880px;
+}
+
 .max-w-\[960px\] {
   max-width: 960px;
 }
@@ -2503,6 +2507,10 @@ body {
 
   .lg\:gap-20 {
     gap: 5rem;
+  }
+
+  .lg\:gap-7 {
+    gap: 1.75rem;
   }
 
   .lg\:gap-8 {

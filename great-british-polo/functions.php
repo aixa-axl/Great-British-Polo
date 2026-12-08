@@ -392,16 +392,26 @@ function gbp_the_header_nav( $class ) {
 /**
  * Theme SVG for a known social network.
  *
- * @param string $label Network name.
+ * @param string $label   Network name.
+ * @param string $variant light (white) or dark (night).
  * @return string
  */
-function gbp_social_icon_uri( $label ) {
+function gbp_social_icon_uri( $label, $variant = 'light' ) {
 	$map = array(
 		'instagram' => 'social/instagram.svg',
 		'linkedin'  => 'social/linkedin.svg',
 		'facebook'  => 'social/facebook.svg',
 	);
+	$dark_map = array(
+		'instagram' => 'social/instagram-night.svg',
+		'linkedin'  => 'social/linkedin-night.svg',
+		'facebook'  => 'social/facebook-night.svg',
+	);
 	$key = strtolower( trim( (string) $label ) );
+
+	if ( 'dark' === $variant && isset( $dark_map[ $key ] ) ) {
+		return get_stylesheet_directory_uri() . '/assets/images/' . $dark_map[ $key ];
+	}
 
 	if ( ! isset( $map[ $key ] ) ) {
 		return '';
@@ -412,23 +422,49 @@ function gbp_social_icon_uri( $label ) {
 
 /**
  * Print the social icon row.
+ *
+ * @param array $args {
+ *     Optional. Arguments.
+ *     @type string $class   List class. Default white-header/footer style.
+ *     @type int    $size    Icon width/height in px. Default 20.
+ *     @type string $variant light or dark. Default light.
+ * }
  */
-function gbp_the_social_icons() {
-	echo '<ul class="m-0 flex list-none items-center gap-3 p-0">';
+function gbp_the_social_icons( $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'class'   => 'm-0 flex list-none items-center gap-3 p-0',
+			'size'    => 20,
+			'variant' => 'light',
+		)
+	);
+
+	$size    = max( 1, (int) $args['size'] );
+	$variant = ( 'dark' === $args['variant'] ) ? 'dark' : 'light';
+
+	echo '<ul class="' . esc_attr( $args['class'] ) . '">';
 	foreach ( gbp_social_links() as $item ) {
 		$label = isset( $item['label'] ) ? $item['label'] : '';
 		$url   = isset( $item['url'] ) ? $item['url'] : '';
-		$icon  = gbp_image_url( isset( $item['icon'] ) ? $item['icon'] : '' );
-		if ( ! $icon ) {
-			$icon = gbp_social_icon_uri( $label );
+		$icon  = '';
+
+		// Uploaded custom icons stay as-is; theme SVGs follow the colour variant.
+		if ( empty( $item['icon'] ) ) {
+			$icon = gbp_social_icon_uri( $label, $variant );
+		} else {
+			$icon = gbp_image_url( $item['icon'] );
 		}
+
 		if ( ! $icon ) {
 			continue;
 		}
 
 		$img = sprintf(
-			'<img src="%s" alt="" width="20" height="20" />',
-			esc_url( $icon )
+			'<img src="%s" alt="" width="%d" height="%d" class="block" />',
+			esc_url( $icon ),
+			$size,
+			$size
 		);
 
 		echo '<li>';
