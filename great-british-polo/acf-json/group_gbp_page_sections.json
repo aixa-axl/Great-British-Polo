@@ -518,6 +518,61 @@
                         }
                     ]
                 },
+                "layout_gbp_world_tour_destinations": {
+                    "key": "layout_gbp_world_tour_destinations",
+                    "name": "world_tour_destinations",
+                    "label": "World tour destinations",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_world_tour_destinations_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "e.g. Take your brand somewhere interesting.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_world_tour_destinations_images",
+                            "label": "Images",
+                            "name": "images",
+                            "type": "gallery",
+                            "instructions": "Typically four destination photos in display order.",
+                            "required": 0,
+                            "return_format": "array",
+                            "preview_size": "medium",
+                            "insert": "append",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_gbp_world_tour_destinations_button",
+                            "label": "Button",
+                            "name": "button",
+                            "type": "link",
+                            "instructions": "e.g. Explore the world tour",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_gbp_world_tour_destinations_button_style",
+                            "label": "Button colour",
+                            "name": "button_style",
+                            "type": "select",
+                            "required": 0,
+                            "choices": {
+                                "night": "Night",
+                                "saddle": "Saddle",
+                                "forest": "Forest",
+                                "sage": "Sage"
+                            },
+                            "default_value": "night",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
+                        }
+                    ]
+                },
                 "layout_gbp_image_cta": {
                     "key": "layout_gbp_image_cta",
                     "name": "image_cta",
@@ -1395,5 +1450,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796694300
+    "modified": 1796694600
 }
