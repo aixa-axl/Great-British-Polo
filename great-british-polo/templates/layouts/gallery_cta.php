@@ -30,7 +30,7 @@ if ( ! $url && ! $heading && empty( $button['url'] ) ) {
 	<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 from-0% to-transparent to-[51%]" aria-hidden="true"></div>
 	<div class="relative flex max-w-full flex-col items-start gap-5 md:gap-6">
 		<?php if ( $heading ) : ?>
-			<h2 class="font-display text-[26px] leading-[1.2] tracking-[-0.4px] text-champagne md:text-[34px] lg:text-[40px]">
+			<h2 class="font-display text-[26px] leading-[1.2] tracking-[-0.4px] text-champagne md:text-[34px] lg:text-[35px]">
 				<?php echo esc_html( $heading ); ?>
 			</h2>
 		<?php endif; ?>
