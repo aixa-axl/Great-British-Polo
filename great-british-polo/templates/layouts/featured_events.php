@@ -46,7 +46,7 @@ $backgrounds = array(
 						<?php endif; ?>
 
 						<?php if ( $destination ) : ?>
-							<h2 class="font-display text-[36px] uppercase leading-[1.2] tracking-[1.5px] md:text-[48px] md:tracking-[2px] lg:text-[58px] lg:tracking-[2.32px]">
+							<h2 class="font-display text-[36px] uppercase leading-[1.2] tracking-[1.5px] md:text-[48px] md:tracking-[2px] lg:text-[50px] lg:tracking-[2px]">
 								<?php echo esc_html( $destination ); ?>
 							</h2>
 						<?php endif; ?>
@@ -54,12 +54,12 @@ $backgrounds = array(
 						<?php if ( $venue || $date ) : ?>
 							<div class="flex flex-col items-center gap-1.5">
 								<?php if ( $venue ) : ?>
-									<p class="font-sans text-[18px] uppercase leading-[1.2] tracking-[-0.44px] md:text-[20px] lg:text-[22px]">
+									<p class="font-sans text-[18px] uppercase leading-[1.2] tracking-[-0.44px] md:text-[20px] lg:text-[20px]">
 										<?php echo esc_html( $venue ); ?>
 									</p>
 								<?php endif; ?>
 								<?php if ( $date ) : ?>
-									<p class="font-sans text-[18px] font-light leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px]">
+									<p class="font-sans text-[18px] font-light leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[20px]">
 										<?php echo esc_html( $date ); ?>
 									</p>
 								<?php endif; ?>
@@ -82,7 +82,7 @@ $backgrounds = array(
 						<?php if ( $caption || ! empty( $caption_link['url'] ) ) : ?>
 							<div class="flex flex-col gap-1.5 px-5 py-5 md:absolute md:inset-x-8 md:bottom-8 md:max-w-[877px] md:bg-transparent md:px-0 md:py-0 lg:inset-x-[37px] lg:bottom-[40px] <?php echo esc_attr( $panel_bg ); ?> md:bg-transparent">
 								<?php if ( $caption ) : ?>
-									<p class="font-display text-[20px] leading-[1.2] tracking-[-0.28px] text-champagne md:text-[24px] lg:text-[28px]">
+									<p class="font-display text-[20px] leading-[1.2] tracking-[-0.28px] text-champagne md:text-[24px] lg:text-[22px]">
 										<?php echo esc_html( $caption ); ?>
 									</p>
 								<?php endif; ?>
