@@ -40,13 +40,13 @@ if ( ! $url && ! $title && ! $subtitle && ! $text ) {
 		<?php if ( $title || $subtitle || $text ) : ?>
 			<div class="relative flex w-full max-w-[1088px] flex-col items-start gap-2 md:gap-2.5 lg:gap-3">
 				<?php if ( $title ) : ?>
-					<h1 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+					<h1 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 						<?php echo esc_html( $title ); ?>
 					</h1>
 				<?php endif; ?>
 
 				<?php if ( $subtitle ) : ?>
-					<p class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+					<p class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[30px] lg:tracking-[-0.3px]">
 						<?php echo nl2br( esc_html( $subtitle ) ); ?>
 					</p>
 				<?php endif; ?>
