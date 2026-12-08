@@ -1,7 +1,7 @@
 <?php
 /**
  * Layout: from_the_field
- * Heading plus stacked image/copy cards with night, saddle, or forest backgrounds.
+ * Heading plus stacked image/copy cards with night, saddle, forest, or sage backgrounds.
  */
 
 $heading = get_sub_field( 'heading' );
@@ -17,6 +17,7 @@ $backgrounds = array(
 	'night'  => 'bg-night',
 	'saddle' => 'bg-saddle',
 	'forest' => 'bg-forest',
+	'sage'   => 'bg-sage',
 );
 ?>
 <section class="bg-white px-5 py-16 text-night md:px-8 md:py-20 lg:px-[100px] lg:py-[100px]">

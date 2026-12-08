@@ -1545,6 +1545,11 @@ body {
   background-color: rgb(43 33 18 / var(--tw-bg-opacity, 1));
 }
 
+.bg-sage {
+  --tw-bg-opacity: 1;
+  background-color: rgb(113 131 124 / var(--tw-bg-opacity, 1));
+}
+
 .bg-transparent {
   background-color: transparent;
 }

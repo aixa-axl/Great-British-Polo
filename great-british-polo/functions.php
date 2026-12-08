@@ -247,7 +247,7 @@ function gbp_header_overlays_media() {
 /**
  * Button classes from the Figma button component.
  *
- * @param string $variant night, saddle, or forest.
+ * @param string $variant night, saddle, forest, or sage.
  * @return string
  */
 function gbp_button_class( $variant = 'night' ) {
@@ -255,6 +255,7 @@ function gbp_button_class( $variant = 'night' ) {
 		'night'  => 'bg-night',
 		'saddle' => 'bg-saddle',
 		'forest' => 'bg-forest',
+		'sage'   => 'bg-sage',
 	);
 	$background  = isset( $backgrounds[ $variant ] ) ? $backgrounds[ $variant ] : $backgrounds['night'];
 
@@ -265,7 +266,7 @@ function gbp_button_class( $variant = 'night' ) {
  * Print an ACF link as a design-system button.
  *
  * @param array|false $link    Link field value.
- * @param string      $variant night, saddle, or forest.
+ * @param string      $variant night, saddle, forest, or sage.
  */
 function gbp_the_button( $link, $variant = 'night' ) {
 	gbp_the_link( $link, gbp_button_class( $variant ) );
