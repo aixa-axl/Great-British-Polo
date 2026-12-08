@@ -259,7 +259,7 @@ function gbp_button_class( $variant = 'night' ) {
 	);
 	$background  = isset( $backgrounds[ $variant ] ) ? $backgrounds[ $variant ] : $backgrounds['night'];
 
-	return 'inline-flex items-center justify-center border-2 border-champagne px-[38px] py-3 text-center font-sans text-[16px] uppercase leading-[1.2] text-champagne no-underline ' . $background;
+	return 'gbp-btn inline-flex items-center justify-center border-2 border-champagne px-[38px] py-3 text-center font-sans text-[16px] uppercase leading-[1.2] text-champagne no-underline transition-colors ' . $background;
 }
 
 /**

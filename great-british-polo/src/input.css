@@ -9,6 +9,17 @@
 }
 
 @layer components {
+  .gbp-btn {
+    @apply transition-colors;
+  }
+
+  a.gbp-btn:hover,
+  a.gbp-btn:focus-visible,
+  .gbp-btn:hover,
+  .gbp-btn:focus-visible {
+    @apply bg-champagne text-night;
+  }
+
   .gbp-menu {
     @apply m-0 flex list-none flex-wrap items-center gap-[22px] p-0;
   }
