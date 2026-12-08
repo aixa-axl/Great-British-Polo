@@ -37,12 +37,12 @@ $row_height_classes = array(
 		<?php if ( $heading || $text ) : ?>
 			<div class="flex w-full max-w-[960px] flex-col items-center gap-6 md:gap-8 lg:gap-[34px]">
 				<?php if ( $heading ) : ?>
-					<h2 class="w-full font-display text-[32px] leading-[1.2] tracking-[-0.32px] md:text-[38px] md:tracking-[-0.38px] lg:text-[45px] lg:tracking-[-0.45px]">
+					<h2 class="w-full font-display text-[32px] leading-[1.2] tracking-[-0.32px] md:text-[38px] md:tracking-[-0.38px] lg:text-[35px] lg:tracking-[-0.35px]">
 						<?php echo esc_html( $heading ); ?>
 					</h2>
 				<?php endif; ?>
 				<?php if ( $text ) : ?>
-					<p class="w-full max-w-[840px] font-display text-[20px] leading-[1.2] tracking-[-0.2px] md:text-[24px] md:tracking-[-0.24px] lg:text-[28px] lg:tracking-[-0.28px]">
+					<p class="w-full max-w-[840px] font-display text-[20px] leading-[1.2] tracking-[-0.2px] md:text-[24px] md:tracking-[-0.24px] lg:text-[22px] lg:tracking-[-0.22px]">
 						<?php echo nl2br( esc_html( $text ) ); ?>
 					</p>
 				<?php endif; ?>
@@ -81,7 +81,7 @@ $row_height_classes = array(
 					?>
 					<div class="flex w-full flex-col items-center gap-8 md:gap-9 lg:gap-10">
 						<?php if ( $label ) : ?>
-							<p class="w-full font-sans text-[16px] uppercase leading-[1.2] tracking-[-0.48px] md:text-[18px] md:tracking-[-0.54px] lg:text-[21px] lg:tracking-[-0.63px]">
+							<p class="w-full font-sans text-[16px] uppercase leading-[1.2] tracking-[-0.48px] md:text-[18px] md:tracking-[-0.54px] lg:text-[20px] lg:tracking-[-0.6px]">
 								<?php echo esc_html( $label ); ?>
 							</p>
 						<?php endif; ?>
