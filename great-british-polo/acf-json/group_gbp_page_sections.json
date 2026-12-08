@@ -1171,7 +1171,8 @@
                             "key": "field_gbp_contact_details_email",
                             "label": "Email",
                             "name": "email",
-                            "type": "email",
+                            "type": "text",
+                            "instructions": "e.g. info@greatbritishpolo.com",
                             "required": 0
                         },
                         {
@@ -1319,5 +1320,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796692200
+    "modified": 1796692800
 }
