@@ -1349,6 +1349,14 @@ body {
   max-width: 880px;
 }
 
+.max-w-\[889px\] {
+  max-width: 889px;
+}
+
+.max-w-\[943px\] {
+  max-width: 943px;
+}
+
 .max-w-\[960px\] {
   max-width: 960px;
 }
@@ -1497,6 +1505,10 @@ body {
 
 .overflow-hidden {
   overflow: hidden;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
 }
 
 .border {
@@ -2265,6 +2277,10 @@ body {
     font-size: 22px;
   }
 
+  .md\:text-\[23px\] {
+    font-size: 23px;
+  }
+
   .md\:text-\[24px\] {
     font-size: 24px;
   }
@@ -2331,6 +2347,10 @@ body {
 
   .md\:tracking-\[-0\.66px\] {
     letter-spacing: -0.66px;
+  }
+
+  .md\:tracking-\[-0\.69px\] {
+    letter-spacing: -0.69px;
   }
 
   .md\:tracking-\[-0\.6px\] {
@@ -2672,11 +2692,6 @@ body {
 
   .lg\:p-\[60px\] {
     padding: 60px;
-  }
-
-  .lg\:px-0 {
-    padding-left: 0px;
-    padding-right: 0px;
   }
 
   .lg\:px-10 {

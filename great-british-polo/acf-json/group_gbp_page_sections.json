@@ -518,6 +518,60 @@
                         }
                     ]
                 },
+                "layout_gbp_beyond_the_boards": {
+                    "key": "layout_gbp_beyond_the_boards",
+                    "name": "beyond_the_boards",
+                    "label": "Beyond the boards",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_beyond_the_boards_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "e.g. Beyond the boards.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_beyond_the_boards_items",
+                            "label": "Themes",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "Add each theme row. Use middle dots (\u00b7) between items in the detail line.",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add theme",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_beyond_the_boards_item_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "e.g. On the field",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_beyond_the_boards_item_text",
+                                    "label": "Detail",
+                                    "name": "text",
+                                    "type": "text",
+                                    "instructions": "e.g. Team shirts \u00b7 Pitch-side branding \u00b7 Presentations \u00b7 Matchday visibility",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_gbp_beyond_the_boards_footer",
+                            "label": "Closing line",
+                            "name": "footer",
+                            "type": "textarea",
+                            "instructions": "e.g. Every partnership is different. We\u2019ll build yours around what matters to your brand.",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        }
+                    ]
+                },
                 "layout_gbp_world_tour_destinations": {
                     "key": "layout_gbp_world_tour_destinations",
                     "name": "world_tour_destinations",
@@ -1450,5 +1504,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796694600
+    "modified": 1796695200
 }
