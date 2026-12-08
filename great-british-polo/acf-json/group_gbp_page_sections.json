@@ -853,28 +853,34 @@
                             "key": "field_gbp_image_panel_intro",
                             "label": "Intro",
                             "name": "intro",
-                            "type": "text",
-                            "instructions": "e.g. Our events are deliberately intimate.",
-                            "required": 0
+                            "type": "wysiwyg",
+                            "instructions": "e.g. Our events are deliberately intimate. Use Bold / Italic as needed.",
+                            "required": 0,
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0
                         },
                         {
                             "key": "field_gbp_image_panel_body",
                             "label": "Body",
                             "name": "body",
-                            "type": "textarea",
+                            "type": "wysiwyg",
+                            "instructions": "Use Bold / Italic as needed.",
                             "required": 0,
-                            "rows": 4,
-                            "new_lines": ""
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0
                         },
                         {
                             "key": "field_gbp_image_panel_closing",
                             "label": "Closing",
                             "name": "closing",
-                            "type": "textarea",
-                            "instructions": "Shown in bold under the body.",
+                            "type": "wysiwyg",
+                            "instructions": "Closing line under the body. Use Bold / Italic as needed.",
                             "required": 0,
-                            "rows": 3,
-                            "new_lines": ""
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0
                         }
                     ]
                 },
@@ -1917,5 +1923,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796698800
+    "modified": 1796699100
 }

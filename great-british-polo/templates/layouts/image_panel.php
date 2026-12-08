@@ -33,21 +33,21 @@ if ( ! $url && ! $heading && ! $intro && ! $body && ! $closing ) {
 			<?php endif; ?>
 
 			<?php if ( $intro ) : ?>
-				<p class="w-full font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
-					<?php echo esc_html( $intro ); ?>
-				</p>
+				<div class="gbp-prose w-full font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px] [&_b]:font-bold [&_strong]:font-bold">
+					<?php echo wp_kses_post( $intro ); ?>
+				</div>
 			<?php endif; ?>
 
 			<?php if ( $body ) : ?>
-				<p class="w-full max-w-[486px] font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
-					<?php echo nl2br( esc_html( $body ) ); ?>
-				</p>
+				<div class="gbp-prose w-full max-w-[486px] font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px] [&_b]:font-bold [&_strong]:font-bold">
+					<?php echo wp_kses_post( $body ); ?>
+				</div>
 			<?php endif; ?>
 
 			<?php if ( $closing ) : ?>
-				<p class="w-full max-w-[566px] font-sans text-[17px] font-bold leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
-					<?php echo nl2br( esc_html( $closing ) ); ?>
-				</p>
+				<div class="gbp-prose w-full max-w-[566px] font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px] [&_b]:font-bold [&_strong]:font-bold">
+					<?php echo wp_kses_post( $closing ); ?>
+				</div>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
