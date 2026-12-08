@@ -1192,14 +1192,41 @@
                             "required": 0
                         },
                         {
-                            "key": "field_gbp_contact_details_show_social",
-                            "label": "Show social icons",
-                            "name": "show_social",
-                            "type": "true_false",
-                            "instructions": "Uses the social links from Header & Footer \u2192 Header.",
+                            "key": "field_gbp_contact_details_social_links",
+                            "label": "Social links",
+                            "name": "social_links",
+                            "type": "repeater",
+                            "instructions": "Upload dark icons for the white background. Label Instagram, LinkedIn, or Facebook to fall back to the theme night icons if Icon is empty.",
                             "required": 0,
-                            "default_value": 1,
-                            "ui": 1
+                            "layout": "table",
+                            "button_label": "Add social link",
+                            "sub_fields": [
+                                {
+                                    "key": "field_gbp_contact_details_social_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_contact_details_social_url",
+                                    "label": "URL",
+                                    "name": "url",
+                                    "type": "url",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_gbp_contact_details_social_icon",
+                                    "label": "Icon",
+                                    "name": "icon",
+                                    "type": "image",
+                                    "instructions": "Optional. Leave empty to use the theme night icon for Instagram, LinkedIn, or Facebook.",
+                                    "required": 0,
+                                    "return_format": "array",
+                                    "preview_size": "thumbnail",
+                                    "library": "all"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -1320,5 +1347,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796692800
+    "modified": 1796693100
 }

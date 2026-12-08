@@ -4,20 +4,21 @@
  * Centred "Prefer to talk?" contact block with optional social icons.
  */
 
-$heading      = get_sub_field( 'heading' );
-$phone_label  = get_sub_field( 'phone_label' );
-$phone        = get_sub_field( 'phone' );
-$email_label  = get_sub_field( 'email_label' );
-$email        = get_sub_field( 'email' );
-$hours_label  = get_sub_field( 'hours_label' );
-$hours        = get_sub_field( 'hours' );
-$show_social  = (bool) get_sub_field( 'show_social' );
+$heading       = get_sub_field( 'heading' );
+$phone_label   = get_sub_field( 'phone_label' );
+$phone         = get_sub_field( 'phone' );
+$email_label   = get_sub_field( 'email_label' );
+$email         = get_sub_field( 'email' );
+$hours_label   = get_sub_field( 'hours_label' );
+$hours         = get_sub_field( 'hours' );
+$social_links  = get_sub_field( 'social_links' );
+$social_links  = is_array( $social_links ) ? $social_links : array();
 
 $phone_href = preg_replace( '/[^\d+]/', '', (string) $phone );
 $has_phone  = $phone_label || $phone;
 $has_email  = $email_label || $email;
 $has_hours  = $hours_label || $hours;
-$has_social = $show_social && gbp_social_links();
+$has_social = ! empty( $social_links );
 
 if ( ! $heading && ! $has_phone && ! $has_email && ! $has_hours && ! $has_social ) {
 	return;
@@ -79,6 +80,7 @@ if ( ! $heading && ! $has_phone && ! $has_email && ! $has_hours && ! $has_social
 					'class'   => 'm-0 flex list-none items-center gap-5 p-0',
 					'size'    => 24,
 					'variant' => 'dark',
+					'links'   => $social_links,
 				)
 			);
 			?>

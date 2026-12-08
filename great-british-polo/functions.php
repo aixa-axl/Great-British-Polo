@@ -425,9 +425,10 @@ function gbp_social_icon_uri( $label, $variant = 'light' ) {
  *
  * @param array $args {
  *     Optional. Arguments.
- *     @type string $class   List class. Default white-header/footer style.
- *     @type int    $size    Icon width/height in px. Default 20.
- *     @type string $variant light or dark. Default light.
+ *     @type string     $class   List class. Default white-header/footer style.
+ *     @type int        $size    Icon width/height in px. Default 20.
+ *     @type string     $variant light or dark. Default light.
+ *     @type array|null $links   Optional social rows (label, url, icon). Defaults to site social links.
  * }
  */
 function gbp_the_social_icons( $args = array() ) {
@@ -437,14 +438,16 @@ function gbp_the_social_icons( $args = array() ) {
 			'class'   => 'm-0 flex list-none items-center gap-3 p-0',
 			'size'    => 20,
 			'variant' => 'light',
+			'links'   => null,
 		)
 	);
 
 	$size    = max( 1, (int) $args['size'] );
 	$variant = ( 'dark' === $args['variant'] ) ? 'dark' : 'light';
+	$links   = ( is_array( $args['links'] ) && $args['links'] ) ? $args['links'] : gbp_social_links();
 
 	echo '<ul class="' . esc_attr( $args['class'] ) . '">';
-	foreach ( gbp_social_links() as $item ) {
+	foreach ( $links as $item ) {
 		$label = isset( $item['label'] ) ? $item['label'] : '';
 		$url   = isset( $item['url'] ) ? $item['url'] : '';
 		$icon  = '';
