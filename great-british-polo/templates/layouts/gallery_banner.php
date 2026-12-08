@@ -23,7 +23,7 @@ if ( ! $url && ! $heading && empty( $button['url'] ) ) {
 	<?php endif; ?>
 	<div class="relative flex max-w-full flex-col items-start gap-5 md:gap-6">
 		<?php if ( $heading ) : ?>
-			<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] text-champagne md:text-[34px] lg:text-[40px]">
+			<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] text-champagne md:text-[34px] lg:text-[35px]">
 				<?php echo esc_html( $heading ); ?>
 			</h2>
 		<?php endif; ?>
