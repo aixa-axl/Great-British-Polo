@@ -19,13 +19,13 @@ if ( ! $heading && ! $body && ! $has_images ) {
 		<?php if ( $heading || $body ) : ?>
 			<div class="flex w-full flex-col items-center gap-4 text-center md:gap-5">
 				<?php if ( $heading ) : ?>
-					<h2 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+					<h2 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[35px]">
 						<?php echo esc_html( $heading ); ?>
 					</h2>
 				<?php endif; ?>
 
 				<?php if ( $body ) : ?>
-					<div class="gbp-prose w-full font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px] [&_p+_p]:mt-1 [&_strong]:font-bold">
+					<div class="gbp-prose w-full font-sans text-[18px] leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[20px] [&_p+_p]:mt-1 [&_strong]:font-bold">
 						<?php echo wp_kses_post( $body ); ?>
 					</div>
 				<?php endif; ?>
