@@ -1,7 +1,7 @@
 <?php
 /**
  * Layout: world_tour_destinations
- * Centred heading, four-up image strip, and button.
+ * Centred heading and button, with a full-bleed four-up image strip.
  */
 
 $heading      = get_sub_field( 'heading' );
@@ -20,8 +20,8 @@ if ( ! $heading && ! $has_images && empty( $button['url'] ) ) {
 	return;
 }
 ?>
-<section class="bg-white py-12 text-night md:py-16 lg:py-[60px]">
-	<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 md:gap-12 lg:gap-[54px]">
+<section class="overflow-x-hidden bg-white py-12 text-night md:py-16 lg:py-[60px]">
+	<div class="flex w-full flex-col items-center gap-10 md:gap-12 lg:gap-[54px]">
 		<?php if ( $heading ) : ?>
 			<h2 class="w-full max-w-[756px] px-5 text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:px-8 md:text-[34px] md:tracking-[-0.34px] lg:px-9 lg:text-[40px] lg:tracking-[-0.4px]">
 				<?php echo esc_html( $heading ); ?>
@@ -29,7 +29,7 @@ if ( ! $heading && ! $has_images && empty( $button['url'] ) ) {
 		<?php endif; ?>
 
 		<?php if ( $has_images ) : ?>
-			<div class="grid w-full grid-cols-2 gap-2 px-5 md:gap-3 md:px-8 lg:grid-cols-4 lg:gap-4 lg:px-0">
+			<div class="grid w-full grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4 lg:gap-4">
 				<?php foreach ( $images as $image ) : ?>
 					<?php
 					$url = gbp_image_url( $image );
