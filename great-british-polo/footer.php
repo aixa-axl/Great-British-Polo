@@ -61,12 +61,12 @@ $legal_class  = 'gbp-legal mt-[3px] gap-x-1 text-[15px] leading-[1.2] tracking-[
 					</div>
 				</div>
 
-				<div class="flex w-full max-w-[319px] flex-col items-start gap-8 md:gap-9 lg:items-end lg:gap-[34px]">
+				<div class="ml-auto flex w-full max-w-[319px] flex-col items-end gap-8 self-end md:gap-9 lg:gap-[34px]">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="block w-full max-w-[280px] no-underline lg:max-w-none">
-						<?php gbp_the_logo( $footer_logo, 'h-auto w-full object-contain object-left lg:object-right' ); ?>
+						<?php gbp_the_logo( $footer_logo, 'ml-auto h-auto w-full object-contain object-right' ); ?>
 					</a>
 					<?php if ( $phone || $email ) : ?>
-						<div class="flex flex-col gap-[7px] text-left font-sans text-[17px] leading-[1.3] tracking-[-0.57px] md:text-[18px] lg:w-[207px] lg:text-right lg:text-[19px]">
+						<div class="flex flex-col items-end gap-[7px] text-right font-sans text-[17px] leading-[1.3] tracking-[-0.57px] md:text-[18px] lg:text-[19px]">
 							<?php if ( $phone ) : ?>
 								<a href="<?php echo esc_url( 'tel:' . $phone_href ); ?>" class="text-white no-underline"><?php echo esc_html( $phone ); ?></a>
 							<?php endif; ?>
