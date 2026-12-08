@@ -71,7 +71,7 @@ if ( ! $has_media && ! $has_text ) {
 				<?php if ( $caption || ! empty( $caption_link['url'] ) ) : ?>
 					<div class="flex flex-col gap-1.5 bg-night px-5 py-5 md:absolute md:inset-x-8 md:bottom-8 md:max-w-[877px] md:bg-transparent md:px-0 md:py-0 lg:inset-x-[37px] lg:bottom-[70px]">
 						<?php if ( $caption ) : ?>
-							<p class="font-display text-[20px] leading-[1.2] tracking-[-0.28px] text-champagne md:text-[24px] lg:text-[28px]">
+							<p class="font-display text-[20px] leading-[1.2] tracking-[-0.28px] text-champagne md:text-[24px] lg:text-[22px]">
 								<?php echo esc_html( $caption ); ?>
 							</p>
 						<?php endif; ?>
