@@ -61,7 +61,7 @@ $legal_class  = 'gbp-legal mt-[3px] gap-x-1 text-[15px] leading-[1.2] tracking-[
 					</div>
 				</div>
 
-				<div class="ml-auto flex w-full max-w-[319px] flex-col items-end gap-8 self-end md:gap-9 lg:gap-[34px]">
+				<div class="ml-auto flex w-full max-w-[319px] flex-col items-end gap-8 md:gap-9 lg:ml-0 lg:gap-[34px]">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="block w-full max-w-[280px] no-underline lg:max-w-none">
 						<?php gbp_the_logo( $footer_logo, 'ml-auto h-auto w-full object-contain object-right' ); ?>
 					</a>
