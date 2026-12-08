@@ -627,6 +627,62 @@
                         }
                     ]
                 },
+                "layout_gbp_image_panel": {
+                    "key": "layout_gbp_image_panel",
+                    "name": "image_panel",
+                    "label": "Image panel",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_image_panel_image",
+                            "label": "Image",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "Full-bleed background photograph.",
+                            "required": 0,
+                            "return_format": "array",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_gbp_image_panel_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "textarea",
+                            "instructions": "One sentence per line. e.g. The right people. / In the right setting.",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_image_panel_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "type": "text",
+                            "instructions": "e.g. Our events are deliberately intimate.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_image_panel_body",
+                            "label": "Body",
+                            "name": "body",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 4,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_gbp_image_panel_closing",
+                            "label": "Closing",
+                            "name": "closing",
+                            "type": "textarea",
+                            "instructions": "Shown in bold under the body.",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
                 "layout_gbp_image_cta": {
                     "key": "layout_gbp_image_cta",
                     "name": "image_cta",
@@ -1504,5 +1560,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796695200
+    "modified": 1796695500
 }
