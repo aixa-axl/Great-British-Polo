@@ -37,7 +37,7 @@
   }
 
   .gbp-menu .gbp-submenu {
-    @apply absolute left-0 top-full z-50 mt-1 hidden min-w-[220px] list-none bg-night px-4 py-3 text-left text-champagne shadow-lg;
+    @apply absolute left-0 top-full z-50 mt-1 hidden min-w-[220px] list-none bg-white px-4 py-3 text-left text-night shadow-lg;
   }
 
   .gbp-menu .gbp-submenu li + li {
