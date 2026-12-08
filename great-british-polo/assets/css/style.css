@@ -657,8 +657,18 @@ body {
 }
 
 .gbp-menu a,
-  .gbp-menu-stack a,
-  .gbp-legal a {
+  .gbp-menu-stack a {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+.gbp-menu a:hover,
+  .gbp-menu-stack a:hover {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+}
+
+.gbp-legal a {
   color: inherit;
   text-decoration-line: none;
 }
@@ -1028,12 +1038,24 @@ body {
   right: 1.25rem;
 }
 
+.bottom-0 {
+  bottom: 0px;
+}
+
 .bottom-8 {
   bottom: 2rem;
 }
 
+.left-5 {
+  left: 1.25rem;
+}
+
 .top-0 {
   top: 0px;
+}
+
+.z-10 {
+  z-index: 10;
 }
 
 .z-50 {
@@ -1123,6 +1145,10 @@ body {
 
 .aspect-square {
   aspect-ratio: 1 / 1;
+}
+
+.h-1\/2 {
+  height: 50%;
 }
 
 .h-\[100px\] {
@@ -1377,12 +1403,20 @@ body {
   max-width: 889px;
 }
 
+.max-w-\[932px\] {
+  max-width: 932px;
+}
+
 .max-w-\[943px\] {
   max-width: 943px;
 }
 
 .max-w-\[960px\] {
   max-width: 960px;
+}
+
+.max-w-\[min\(100\%\2c 640px\)\] {
+  max-width: min(100%, 640px);
 }
 
 .max-w-full {
@@ -1615,6 +1649,12 @@ body {
   background-image: linear-gradient(to top, var(--tw-gradient-stops));
 }
 
+.from-black\/55 {
+  --tw-gradient-from: rgb(0 0 0 / 0.55) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
 .from-black\/70 {
   --tw-gradient-from: rgb(0 0 0 / 0.7) var(--tw-gradient-from-position);
   --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
@@ -1770,6 +1810,10 @@ body {
 
 .pb-2 {
   padding-bottom: 0.5rem;
+}
+
+.pr-5 {
+  padding-right: 1.25rem;
 }
 
 .pt-1\.5 {
@@ -2041,8 +2085,16 @@ body {
     bottom: 2.5rem;
   }
 
+  .md\:bottom-12 {
+    bottom: 3rem;
+  }
+
   .md\:bottom-8 {
     bottom: 2rem;
+  }
+
+  .md\:left-8 {
+    left: 2rem;
   }
 
   .md\:mb-5 {
@@ -2305,6 +2357,10 @@ body {
     padding-bottom: 5rem;
   }
 
+  .md\:pr-8 {
+    padding-right: 2rem;
+  }
+
   .md\:pt-14 {
     padding-top: 3.5rem;
   }
@@ -2444,8 +2500,16 @@ body {
     bottom: 40px;
   }
 
+  .lg\:bottom-\[60px\] {
+    bottom: 60px;
+  }
+
   .lg\:bottom-\[70px\] {
     bottom: 70px;
+  }
+
+  .lg\:left-\[60px\] {
+    left: 60px;
   }
 
   .lg\:mb-6 {
@@ -2752,6 +2816,10 @@ body {
     gap: 55px;
   }
 
+  .lg\:gap-\[58px\] {
+    gap: 58px;
+  }
+
   .lg\:gap-\[60px\] {
     gap: 60px;
   }
@@ -2825,6 +2893,11 @@ body {
     padding-right: 124px;
   }
 
+  .lg\:px-\[170px\] {
+    padding-left: 170px;
+    padding-right: 170px;
+  }
+
   .lg\:px-\[183px\] {
     padding-left: 183px;
     padding-right: 183px;
@@ -2891,6 +2964,10 @@ body {
 
   .lg\:pb-\[60px\] {
     padding-bottom: 60px;
+  }
+
+  .lg\:pr-\[60px\] {
+    padding-right: 60px;
   }
 
   .lg\:pt-20 {

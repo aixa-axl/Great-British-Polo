@@ -39,7 +39,10 @@
   }
 
   .gbp-menu a,
-  .gbp-menu-stack a,
+  .gbp-menu-stack a {
+    @apply text-inherit no-underline hover:underline hover:underline-offset-4;
+  }
+
   .gbp-legal a {
     @apply text-inherit no-underline;
   }
