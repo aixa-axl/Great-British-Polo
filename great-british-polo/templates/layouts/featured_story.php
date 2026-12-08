@@ -37,12 +37,12 @@ if ( ! $url && ! $eyebrow && ! $title && ! $text && empty( $button['url'] ) ) {
 	<?php if ( $eyebrow || $title ) : ?>
 		<div class="relative flex w-full max-w-[1100px] flex-col items-start gap-1.5 md:gap-2">
 			<?php if ( $eyebrow ) : ?>
-				<p class="font-sans text-[16px] uppercase leading-[1.2] tracking-[-0.32px] md:text-[19px] md:tracking-[-0.38px] lg:text-[22px] lg:tracking-[-0.44px]">
+				<p class="font-sans text-[16px] uppercase leading-[1.2] tracking-[-0.32px] md:text-[19px] md:tracking-[-0.38px] lg:text-[20px] lg:tracking-[-0.4px]">
 					<?php echo esc_html( $eyebrow ); ?>
 				</p>
 			<?php endif; ?>
 			<?php if ( $title ) : ?>
-				<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+				<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 					<?php echo esc_html( $title ); ?>
 				</h2>
 			<?php endif; ?>
@@ -54,7 +54,7 @@ if ( ! $url && ! $eyebrow && ! $title && ! $text && empty( $button['url'] ) ) {
 	<?php if ( $text || ! empty( $button['url'] ) ) : ?>
 		<div class="relative flex w-full max-w-[1060px] flex-col items-start gap-5 md:gap-6">
 			<?php if ( $text ) : ?>
-				<p class="w-full font-display text-[18px] font-normal leading-[1.1] tracking-[-0.54px] md:text-[21px] md:tracking-[-0.63px] lg:text-[24px] lg:tracking-[-0.72px]">
+				<p class="w-full font-display text-[18px] font-normal leading-[1.1] tracking-[-0.54px] md:text-[21px] md:tracking-[-0.63px] lg:text-[22px] lg:tracking-[-0.66px]">
 					<?php echo nl2br( esc_html( $text ) ); ?>
 				</p>
 			<?php endif; ?>
