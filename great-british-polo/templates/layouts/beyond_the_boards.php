@@ -46,7 +46,7 @@ if ( ! $heading && ! $has_items && ! $footer ) {
 					?>
 					<div class="flex w-full flex-col items-center gap-[3px] font-sans leading-[1.2]">
 						<?php if ( $title ) : ?>
-							<p class="w-full text-[20px] tracking-[-0.6px] md:text-[23px] md:tracking-[-0.69px] lg:text-[26px] lg:tracking-[-0.78px]">
+							<p class="w-full text-[20px] tracking-[-0.6px] md:text-[23px] md:tracking-[-0.69px] lg:text-[20px] lg:tracking-[-0.6px]">
 								<?php echo esc_html( $title ); ?>
 							</p>
 						<?php endif; ?>
