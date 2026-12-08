@@ -1,0 +1,94 @@
+<?php
+/**
+ * Layout: in_good_company
+ * Centred heading and logos, plus a saddle image/copy card with text link.
+ */
+
+$heading    = get_sub_field( 'heading' );
+$logos      = get_sub_field( 'logos' );
+$image      = get_sub_field( 'image' );
+$title      = get_sub_field( 'title' );
+$link       = get_sub_field( 'link' );
+$background = get_sub_field( 'background' );
+
+$backgrounds = array(
+	'saddle' => 'bg-saddle',
+	'night'  => 'bg-night',
+	'forest' => 'bg-forest',
+	'sage'   => 'bg-sage',
+);
+
+if ( ! isset( $backgrounds[ $background ] ) ) {
+	$background = 'saddle';
+}
+
+$has_logos = is_array( $logos ) && $logos;
+$image_url = gbp_image_url( $image );
+$has_card  = $image_url || $title || ! empty( $link['url'] );
+
+if ( ! $heading && ! $has_logos && ! $has_card ) {
+	return;
+}
+?>
+<section class="bg-white px-5 py-16 text-night md:px-8 md:py-20 lg:px-[60px] lg:py-[60px]">
+	<div class="mx-auto flex w-full max-w-[1100px] flex-col items-center gap-10 md:gap-12 lg:gap-[60px]">
+		<?php if ( $heading || $has_logos ) : ?>
+			<div class="flex w-full flex-col items-center gap-8 md:gap-9 lg:gap-10">
+				<?php if ( $heading ) : ?>
+					<h2 class="w-full text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+						<?php echo esc_html( $heading ); ?>
+					</h2>
+				<?php endif; ?>
+
+				<?php if ( $has_logos ) : ?>
+					<div class="flex w-full flex-wrap items-center justify-center gap-10 md:gap-16 lg:gap-[109px]">
+						<?php foreach ( $logos as $logo ) : ?>
+							<?php
+							$logo_url = gbp_image_url( $logo );
+							if ( ! $logo_url ) {
+								continue;
+							}
+							?>
+							<img
+								src="<?php echo esc_url( $logo_url ); ?>"
+								alt="<?php echo esc_attr( gbp_image_alt( $logo ) ); ?>"
+								class="h-auto max-h-[64px] w-auto max-w-[160px] object-contain md:max-h-[80px] md:max-w-[200px] lg:max-h-[96px] lg:max-w-[234px]"
+							/>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $has_card ) : ?>
+			<article class="flex w-full flex-col gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:flex-row lg:items-center lg:gap-[72px] lg:p-[60px] <?php echo esc_attr( $backgrounds[ $background ] ); ?>">
+				<?php if ( $image_url ) : ?>
+					<img
+						src="<?php echo esc_url( $image_url ); ?>"
+						alt="<?php echo esc_attr( gbp_image_alt( $image ) ); ?>"
+						class="aspect-square h-auto w-full object-cover lg:h-[476px] lg:w-[476px] lg:shrink-0"
+					/>
+				<?php endif; ?>
+
+				<?php if ( $title || ! empty( $link['url'] ) ) : ?>
+					<div class="flex w-full max-w-[432px] flex-col items-start gap-4 md:gap-5 lg:gap-[21px]">
+						<?php if ( $title ) : ?>
+							<h3 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+								<?php echo nl2br( esc_html( $title ) ); ?>
+							</h3>
+						<?php endif; ?>
+
+						<?php if ( ! empty( $link['url'] ) ) : ?>
+							<?php
+							gbp_the_link(
+								$link,
+								'font-sans text-[16px] font-light leading-[1.2] tracking-[-0.48px] text-champagne underline decoration-solid underline-offset-[3px] md:text-[18px] md:tracking-[-0.54px] lg:text-[19px] lg:tracking-[-0.57px]'
+							);
+							?>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+			</article>
+		<?php endif; ?>
+	</div>
+</section>
