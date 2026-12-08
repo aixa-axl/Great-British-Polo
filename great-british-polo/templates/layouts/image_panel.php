@@ -27,25 +27,25 @@ if ( ! $url && ! $heading && ! $intro && ! $body && ! $closing ) {
 	<?php if ( $heading || $intro || $body || $closing ) : ?>
 		<div class="relative flex w-full max-w-[844px] flex-col items-center gap-6 bg-white px-6 py-10 text-center text-night md:gap-7 md:px-10 md:py-12 lg:gap-8 lg:p-[60px]">
 			<?php if ( $heading ) : ?>
-				<h2 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+				<h2 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 					<?php echo nl2br( esc_html( $heading ) ); ?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( $intro ) : ?>
-				<div class="gbp-prose w-full font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px] [&_b]:font-bold [&_strong]:font-bold">
+				<div class="gbp-prose w-full font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[20px] lg:tracking-[-0.6px] [&_b]:font-bold [&_strong]:font-bold">
 					<?php echo wp_kses_post( $intro ); ?>
 				</div>
 			<?php endif; ?>
 
 			<?php if ( $body ) : ?>
-				<div class="gbp-prose w-full max-w-[486px] font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px] [&_b]:font-bold [&_strong]:font-bold">
+				<div class="gbp-prose w-full max-w-[486px] font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[20px] lg:tracking-[-0.6px] [&_b]:font-bold [&_strong]:font-bold">
 					<?php echo wp_kses_post( $body ); ?>
 				</div>
 			<?php endif; ?>
 
 			<?php if ( $closing ) : ?>
-				<div class="gbp-prose w-full max-w-[566px] font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px] [&_b]:font-bold [&_strong]:font-bold">
+				<div class="gbp-prose w-full max-w-[566px] font-sans text-[17px] leading-[1.2] tracking-[-0.5px] md:text-[19px] md:tracking-[-0.57px] lg:text-[20px] lg:tracking-[-0.6px] [&_b]:font-bold [&_strong]:font-bold">
 					<?php echo wp_kses_post( $closing ); ?>
 				</div>
 			<?php endif; ?>
