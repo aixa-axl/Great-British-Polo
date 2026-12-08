@@ -23,8 +23,8 @@ if ( ! $url && ! $logo_url && ! $title && ! $text && ! $date ) {
 }
 
 $section_class = $is_bottom_left
-	? 'relative flex w-full min-h-[420px] flex-col items-start justify-end overflow-hidden bg-saddle px-5 pb-10 pt-28 text-left text-champagne md:min-h-[560px] md:px-8 md:pb-12 md:pt-36 lg:min-h-[min(741px,85svh)] lg:p-[60px]'
-	: 'relative flex w-full items-center justify-center overflow-hidden bg-saddle px-5 pb-16 pt-28 text-center text-champagne md:px-10 md:pb-20 md:pt-36 lg:min-h-[min(741px,85svh)] lg:px-[120px] lg:pb-[100px] lg:pt-[227px]';
+	? 'relative flex h-[100vh] w-full flex-col items-start justify-end overflow-hidden bg-saddle px-5 pb-10 pt-28 text-left text-champagne md:px-8 md:pb-12 md:pt-36 lg:p-[60px]'
+	: 'relative flex h-[100vh] w-full items-center justify-center overflow-hidden bg-saddle px-5 pb-16 pt-28 text-center text-champagne md:px-10 md:pb-20 md:pt-36 lg:px-[120px] lg:pb-[100px] lg:pt-[227px]';
 
 $content_class = $is_bottom_left
 	? 'relative flex w-full max-w-[1100px] flex-col items-start gap-2.5 md:gap-2.5 lg:gap-2.5'

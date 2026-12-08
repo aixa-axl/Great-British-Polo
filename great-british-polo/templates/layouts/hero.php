@@ -26,7 +26,7 @@ if ( ! $video_url && ! $poster_url ) {
 }
 ?>
 <section class="relative w-full overflow-hidden bg-night" aria-label="<?php echo esc_attr__( 'Hero', 'great-british-polo' ); ?>">
-	<div class="relative h-[70svh] min-h-[420px] w-full md:h-[65svh] md:min-h-[520px] lg:h-[min(741px,85svh)] lg:min-h-[640px]">
+	<div class="relative h-[100vh] w-full">
 		<?php if ( $video_url ) : ?>
 			<video
 				class="absolute inset-0 h-full w-full object-cover object-center"
