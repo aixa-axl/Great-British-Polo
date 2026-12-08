@@ -17,7 +17,7 @@ if ( ! $title && ! $intro && ! $has_sections ) {
 <section class="bg-white px-5 py-16 text-night md:px-10 md:py-20 lg:px-32 lg:py-[100px]">
 	<div class="mx-auto flex w-full max-w-[1024px] flex-col items-start gap-6 md:gap-7 lg:gap-8">
 		<?php if ( $title ) : ?>
-			<h1 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[36px] md:tracking-[-0.36px] lg:text-[45px] lg:tracking-[-0.45px]">
+			<h1 class="w-full font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[36px] md:tracking-[-0.36px] lg:text-[35px] lg:tracking-[-0.35px]">
 				<?php echo esc_html( $title ); ?>
 			</h1>
 		<?php endif; ?>
