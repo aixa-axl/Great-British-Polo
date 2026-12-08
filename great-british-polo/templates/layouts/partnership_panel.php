@@ -30,7 +30,7 @@ if ( ! $image_url && ! $has_copy && ! $has_logos ) {
 <section class="bg-white px-5 py-10 md:px-8 md:py-12 lg:px-[60px] lg:py-[60px]">
 	<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 md:gap-12 lg:gap-[60px]">
 		<?php if ( $image_url || $has_copy ) : ?>
-			<div class="grid w-full items-start gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:grid-cols-[minmax(0,504px)_minmax(0,1fr)] lg:gap-[72px] lg:px-[60px] lg:py-[52px] <?php echo esc_attr( $panel_bg ); ?>">
+			<div class="grid w-full items-center gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:grid-cols-[minmax(0,504px)_minmax(0,1fr)] lg:gap-[72px] lg:px-[60px] lg:py-[52px] <?php echo esc_attr( $panel_bg ); ?>">
 				<?php if ( $image_url ) : ?>
 					<img
 						src="<?php echo esc_url( $image_url ); ?>"
