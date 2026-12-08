@@ -28,12 +28,12 @@ if ( ! $has_media && ! $has_text ) {
 				<?php if ( $eyebrow || $destination ) : ?>
 					<div class="flex flex-col items-center gap-4 md:gap-5 lg:gap-[22px]">
 						<?php if ( $eyebrow ) : ?>
-							<p class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+							<p class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[35px]">
 								<?php echo esc_html( $eyebrow ); ?>
 							</p>
 						<?php endif; ?>
 						<?php if ( $destination ) : ?>
-							<p class="font-display text-[36px] uppercase leading-[1.2] tracking-[1.5px] md:text-[48px] md:tracking-[2px] lg:text-[58px] lg:tracking-[2.32px]">
+							<p class="font-display text-[36px] uppercase leading-[1.2] tracking-[1.5px] md:text-[48px] md:tracking-[2px] lg:text-[50px] lg:tracking-[2px]">
 								<?php echo esc_html( $destination ); ?>
 							</p>
 						<?php endif; ?>
@@ -43,7 +43,7 @@ if ( ! $has_media && ! $has_text ) {
 				<?php if ( $venue || $date ) : ?>
 					<div class="flex flex-col items-center gap-1.5">
 						<?php if ( $venue ) : ?>
-							<p class="font-sans text-[18px] uppercase leading-[1.2] tracking-[-0.44px] md:text-[20px] lg:text-[22px]">
+							<p class="font-sans text-[18px] uppercase leading-[1.2] tracking-[-0.44px] md:text-[20px] lg:text-[20px]">
 								<?php echo esc_html( $venue ); ?>
 							</p>
 						<?php endif; ?>
