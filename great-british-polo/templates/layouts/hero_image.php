@@ -5,16 +5,18 @@
  * Text can be centred or bottom-left.
  */
 
-$image    = get_sub_field( 'image' );
-$logo     = get_sub_field( 'logo' );
-$title    = get_sub_field( 'title' );
-$text     = get_sub_field( 'text' );
-$date     = get_sub_field( 'date' );
-$position = get_sub_field( 'position' );
-$url      = gbp_image_url( $image );
-$logo_url = gbp_image_url( $logo );
+$image     = get_sub_field( 'image' );
+$logo      = get_sub_field( 'logo' );
+$title     = get_sub_field( 'title' );
+$text      = get_sub_field( 'text' );
+$text_size = get_sub_field( 'text_size' );
+$date      = get_sub_field( 'date' );
+$position  = get_sub_field( 'position' );
+$url       = gbp_image_url( $image );
+$logo_url  = gbp_image_url( $logo );
 
 $is_bottom_left = ( 'bottom_left' === $position );
+$is_text_18     = ( '18' === $text_size );
 
 if ( ! $url && ! $logo_url && ! $title && ! $text && ! $date ) {
 	return;
@@ -32,9 +34,15 @@ $title_class = $is_bottom_left
 	? 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]'
 	: 'font-display text-[28px] leading-[1.2] tracking-[-0.28px] [text-shadow:0_4px_4px_rgba(0,0,0,0.25)] md:text-[36px] md:tracking-[-0.36px] lg:text-[45px] lg:tracking-[-0.45px]';
 
-$text_class = $is_bottom_left
-	? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[28px] lg:tracking-[-0.28px]'
-	: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[33px] lg:tracking-[-0.33px]';
+if ( $is_text_18 ) {
+	$text_class = $is_bottom_left
+		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px]'
+		: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)]';
+} else {
+	$text_class = $is_bottom_left
+		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[28px] lg:tracking-[-0.28px]'
+		: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[33px] lg:tracking-[-0.33px]';
+}
 
 $date_class = $is_bottom_left
 	? 'font-display text-[16px] leading-[1.2] tracking-[-0.16px] md:text-[20px] md:tracking-[-0.2px] lg:text-[24px] lg:tracking-[-0.24px]'

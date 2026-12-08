@@ -188,6 +188,23 @@
                             "new_lines": ""
                         },
                         {
+                            "key": "field_gbp_hero_image_text_size",
+                            "label": "Text size",
+                            "name": "text_size",
+                            "type": "select",
+                            "instructions": "Default keeps the usual responsive size. Use 18px on pages like Enquire / Contact.",
+                            "required": 0,
+                            "choices": {
+                                "default": "Default",
+                                "18": "18px"
+                            },
+                            "default_value": "default",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
+                        },
+                        {
                             "key": "field_gbp_hero_image_date",
                             "label": "Date",
                             "name": "date",
@@ -1900,5 +1917,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796698500
+    "modified": 1796698800
 }
