@@ -1603,6 +1603,10 @@ body {
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
 }
 
+.bg-\[linear-gradient\(to_bottom\2c rgba\(0\2c 0\2c 0\2c 0\.6\)_0\%\2c rgba\(0\2c 0\2c 0\2c 0\)_43\.579\%\2c rgba\(0\2c 0\2c 0\2c 0\.6\)_100\%\)\] {
+  background-image: linear-gradient(to bottom,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0) 43.579%,rgba(0,0,0,0.6) 100%);
+}
+
 .bg-gradient-to-b {
   background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
 }
@@ -1843,6 +1847,10 @@ body {
 
 .font-light {
   font-weight: 300;
+}
+
+.font-normal {
+  font-weight: 400;
 }
 
 .font-semibold {
@@ -2181,6 +2189,10 @@ body {
     gap: 4rem;
   }
 
+  .md\:gap-2 {
+    gap: 0.5rem;
+  }
+
   .md\:gap-2\.5 {
     gap: 0.625rem;
   }
@@ -2397,6 +2409,10 @@ body {
     letter-spacing: -0.57px;
   }
 
+  .md\:tracking-\[-0\.63px\] {
+    letter-spacing: -0.63px;
+  }
+
   .md\:tracking-\[-0\.66px\] {
     letter-spacing: -0.66px;
   }
@@ -2538,6 +2554,10 @@ body {
 
   .lg\:min-h-\[788px\] {
     min-height: 788px;
+  }
+
+  .lg\:min-h-\[790px\] {
+    min-height: 790px;
   }
 
   .lg\:min-h-\[836px\] {
@@ -2955,6 +2975,10 @@ body {
 
   .lg\:tracking-\[-0\.33px\] {
     letter-spacing: -0.33px;
+  }
+
+  .lg\:tracking-\[-0\.44px\] {
+    letter-spacing: -0.44px;
   }
 
   .lg\:tracking-\[-0\.45px\] {
