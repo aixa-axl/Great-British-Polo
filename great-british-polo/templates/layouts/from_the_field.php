@@ -27,7 +27,7 @@ $backgrounds = array(
 		<?php if ( $heading || $has_logos ) : ?>
 			<div class="flex w-full flex-col items-center gap-8 md:gap-9 lg:gap-10">
 				<?php if ( $heading ) : ?>
-					<h2 class="text-center font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+					<h2 class="text-center font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[35px]">
 						<?php echo esc_html( $heading ); ?>
 					</h2>
 				<?php endif; ?>
@@ -98,19 +98,19 @@ $backgrounds = array(
 								<?php endif; ?>
 
 								<?php if ( $title ) : ?>
-									<h3 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px] <?php echo $logo_url ? '' : 'uppercase'; ?>">
+									<h3 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px] <?php echo $logo_url ? '' : 'uppercase'; ?>">
 										<?php echo nl2br( esc_html( $title ) ); ?>
 									</h3>
 								<?php endif; ?>
 
 								<?php if ( $subtitle ) : ?>
-									<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.54px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
+									<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.54px] md:text-[19px] md:tracking-[-0.57px] lg:text-[20px] lg:tracking-[-0.6px]">
 										<?php echo esc_html( $subtitle ); ?>
 									</p>
 								<?php endif; ?>
 
 								<?php if ( $text ) : ?>
-									<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.54px] md:text-[19px] md:tracking-[-0.57px] lg:text-[21px] lg:tracking-[-0.63px]">
+									<p class="font-sans text-[18px] leading-[1.2] tracking-[-0.54px] md:text-[19px] md:tracking-[-0.57px] lg:text-[20px] lg:tracking-[-0.6px]">
 										<?php echo nl2br( esc_html( $text ) ); ?>
 									</p>
 								<?php endif; ?>
