@@ -40,7 +40,7 @@ function gbp_enqueue_assets() {
 
 	wp_enqueue_style(
 		'great-british-polo-fonts',
-		'https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Prata&display=swap',
+		'https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Prata&display=swap',
 		array(),
 		null
 	);
@@ -241,7 +241,7 @@ function gbp_header_overlays_media() {
 		return false;
 	}
 
-	return in_array( $sections[0]['acf_fc_layout'], array( 'hero', 'hero_image', 'gallery_banner', 'gallery_cta', 'statement_image' ), true );
+	return in_array( $sections[0]['acf_fc_layout'], array( 'hero', 'hero_image', 'gallery_banner', 'gallery_cta', 'image_cta', 'statement_image' ), true );
 }
 
 /**
