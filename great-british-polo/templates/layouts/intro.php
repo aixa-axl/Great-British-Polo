@@ -41,7 +41,7 @@ if ( ! $title && ! $subtitle && ! $body && ! $logo_url && empty( $button['url'] 
 				<?php endif; ?>
 
 				<?php if ( $body ) : ?>
-					<div class="gbp-prose w-full max-w-[592px] font-sans text-[18px] font-normal leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px] [&_strong]:font-bold">
+					<div class="gbp-prose w-full max-w-[592px] font-sans text-[18px] font-light leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px] [&_strong]:font-bold [&_b]:font-bold">
 						<?php echo wp_kses_post( $body ); ?>
 					</div>
 				<?php endif; ?>
