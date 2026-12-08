@@ -20,6 +20,7 @@ $backgrounds = array(
 <section class="bg-night" aria-label="<?php echo esc_attr__( 'Featured events', 'great-british-polo' ); ?>">
 	<?php foreach ( $items as $item ) : ?>
 		<?php
+		$label        = isset( $item['label'] ) ? $item['label'] : '';
 		$destination  = isset( $item['destination'] ) ? $item['destination'] : '';
 		$venue        = isset( $item['venue'] ) ? $item['venue'] : '';
 		$date         = isset( $item['date'] ) ? $item['date'] : '';
@@ -30,14 +31,20 @@ $backgrounds = array(
 		$image_url    = gbp_image_url( $image );
 		$panel_bg     = isset( $backgrounds[ $background ] ) ? $backgrounds[ $background ] : $backgrounds['night'];
 
-		if ( ! $destination && ! $venue && ! $date && ! $image_url && ! $caption && empty( $caption_link['url'] ) ) {
+		if ( ! $label && ! $destination && ! $venue && ! $date && ! $image_url && ! $caption && empty( $caption_link['url'] ) ) {
 			continue;
 		}
 		?>
 		<article class="px-5 py-16 text-champagne md:px-8 md:py-20 lg:px-10 lg:py-[100px] <?php echo esc_attr( $panel_bg ); ?>">
 			<div class="mx-auto flex w-full max-w-[1053px] flex-col items-center gap-10 md:gap-12 lg:gap-[69px]">
-				<?php if ( $destination || $venue || $date ) : ?>
+				<?php if ( $label || $destination || $venue || $date ) : ?>
 					<div class="flex w-full max-w-[520px] flex-col items-center gap-4 text-center md:gap-5 lg:gap-[19px]">
+						<?php if ( $label ) : ?>
+							<p class="font-sans text-[18px] font-bold uppercase leading-[1.2] tracking-[-0.44px] md:text-[20px] lg:text-[22px]">
+								<?php echo esc_html( $label ); ?>
+							</p>
+						<?php endif; ?>
+
 						<?php if ( $destination ) : ?>
 							<h2 class="font-display text-[36px] uppercase leading-[1.2] tracking-[1.5px] md:text-[48px] md:tracking-[2px] lg:text-[58px] lg:tracking-[2.32px]">
 								<?php echo esc_html( $destination ); ?>

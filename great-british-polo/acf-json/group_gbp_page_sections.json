@@ -1240,6 +1240,14 @@
                                     "ui": 0
                                 },
                                 {
+                                    "key": "field_gbp_featured_events_item_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "Optional. Shown above the destination, e.g. NEXT STOP.",
+                                    "required": 0
+                                },
+                                {
                                     "key": "field_gbp_featured_events_item_destination",
                                     "label": "Destination",
                                     "name": "destination",
@@ -1874,5 +1882,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796697900
+    "modified": 1796698200
 }
