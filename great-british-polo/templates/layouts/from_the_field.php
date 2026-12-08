@@ -5,11 +5,13 @@
  */
 
 $heading = get_sub_field( 'heading' );
+$logos   = get_sub_field( 'logos' );
 $items   = get_sub_field( 'items' );
 
 $has_items = is_array( $items ) && $items;
+$has_logos = is_array( $logos ) && $logos;
 
-if ( ! $heading && ! $has_items ) {
+if ( ! $heading && ! $has_logos && ! $has_items ) {
 	return;
 }
 
@@ -22,10 +24,32 @@ $backgrounds = array(
 ?>
 <section class="bg-white px-5 py-16 text-night md:px-8 md:py-20 lg:px-[100px] lg:py-[100px]">
 	<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 md:gap-12 lg:gap-[53px]">
-		<?php if ( $heading ) : ?>
-			<h2 class="text-center font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
-				<?php echo esc_html( $heading ); ?>
-			</h2>
+		<?php if ( $heading || $has_logos ) : ?>
+			<div class="flex w-full flex-col items-center gap-8 md:gap-9 lg:gap-10">
+				<?php if ( $heading ) : ?>
+					<h2 class="text-center font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+						<?php echo esc_html( $heading ); ?>
+					</h2>
+				<?php endif; ?>
+
+				<?php if ( $has_logos ) : ?>
+					<div class="flex w-full flex-wrap items-center justify-center gap-10 md:gap-16 lg:gap-[109px]">
+						<?php foreach ( $logos as $logo ) : ?>
+							<?php
+							$logo_url = gbp_image_url( $logo );
+							if ( ! $logo_url ) {
+								continue;
+							}
+							?>
+							<img
+								src="<?php echo esc_url( $logo_url ); ?>"
+								alt="<?php echo esc_attr( gbp_image_alt( $logo ) ); ?>"
+								class="h-auto max-h-[64px] w-auto max-w-[160px] object-contain md:max-h-[80px] md:max-w-[200px] lg:max-h-[96px] lg:max-w-[234px]"
+							/>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+			</div>
 		<?php endif; ?>
 
 		<?php if ( $has_items ) : ?>

@@ -1169,6 +1169,10 @@ body {
   max-height: 56px;
 }
 
+.max-h-\[64px\] {
+  max-height: 64px;
+}
+
 .max-h-\[72px\] {
   max-height: 72px;
 }
@@ -2053,6 +2057,10 @@ body {
     max-height: 70px;
   }
 
+  .md\:max-h-\[80px\] {
+    max-height: 80px;
+  }
+
   .md\:min-h-\[100px\] {
     min-height: 100px;
   }
@@ -2095,6 +2103,10 @@ body {
 
   .md\:max-w-\[189px\] {
     max-width: 189px;
+  }
+
+  .md\:max-w-\[200px\] {
+    max-width: 200px;
   }
 
   .md\:max-w-\[260px\] {
@@ -2456,6 +2468,10 @@ body {
     max-height: 184px;
   }
 
+  .lg\:max-h-\[96px\] {
+    max-height: 96px;
+  }
+
   .lg\:min-h-0 {
     min-height: 0px;
   }
@@ -2618,6 +2634,10 @@ body {
 
   .lg\:gap-8 {
     gap: 2rem;
+  }
+
+  .lg\:gap-\[109px\] {
+    gap: 109px;
   }
 
   .lg\:gap-\[14px\] {
