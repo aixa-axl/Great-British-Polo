@@ -667,6 +667,24 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_gbp_beyond_the_boards_background",
+                            "label": "Background",
+                            "name": "background",
+                            "type": "select",
+                            "required": 0,
+                            "choices": {
+                                "night": "Night",
+                                "saddle": "Saddle",
+                                "forest": "Forest",
+                                "sage": "Sage"
+                            },
+                            "default_value": "night",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
+                        },
+                        {
                             "key": "field_gbp_beyond_the_boards_heading",
                             "label": "Heading",
                             "name": "heading",
@@ -1856,5 +1874,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796697600
+    "modified": 1796697900
 }
