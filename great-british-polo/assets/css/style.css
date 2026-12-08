@@ -599,7 +599,7 @@ body {
 }
 
 .gbp-btn {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-property: opacity;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
@@ -608,10 +608,7 @@ a.gbp-btn:hover,
   a.gbp-btn:focus-visible,
   .gbp-btn:hover,
   .gbp-btn:focus-visible {
-  --tw-bg-opacity: 1;
-  background-color: rgb(237 235 233 / var(--tw-bg-opacity, 1));
-  --tw-text-opacity: 1;
-  color: rgb(24 35 63 / var(--tw-text-opacity, 1));
+  opacity: 0.8;
 }
 
 .gbp-menu {
@@ -1011,8 +1008,7 @@ a.gbp-btn:hover,
   .gbp-enquiry .ff-btn-submit:focus,
   .gbp-enquiry .ff_submit_btn:hover,
   .gbp-enquiry .ff_submit_btn:focus {
-  background: #edebe9 !important;
-  color: #18233f !important;
+  opacity: 0.8;
 }
 
 .sr-only {
@@ -2049,8 +2045,8 @@ a.gbp-btn:hover,
   opacity: 0.72;
 }
 
-.transition-colors {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+.transition-opacity {
+  transition-property: opacity;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }

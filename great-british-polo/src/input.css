@@ -10,14 +10,14 @@
 
 @layer components {
   .gbp-btn {
-    @apply transition-colors;
+    @apply transition-opacity;
   }
 
   a.gbp-btn:hover,
   a.gbp-btn:focus-visible,
   .gbp-btn:hover,
   .gbp-btn:focus-visible {
-    @apply bg-champagne text-night;
+    @apply opacity-80;
   }
 
   .gbp-menu {
@@ -339,8 +339,7 @@
   .gbp-enquiry .ff-btn-submit:focus,
   .gbp-enquiry .ff_submit_btn:hover,
   .gbp-enquiry .ff_submit_btn:focus {
-    background: #edebe9 !important;
-    color: #18233f !important;
+    opacity: 0.8;
   }
 
   .sr-only {
