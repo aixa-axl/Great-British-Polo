@@ -28,12 +28,12 @@ if ( ! $title && ! $subtitle && ! $body && ! $logo_url && empty( $button['url'] 
 				<?php if ( $title || $subtitle ) : ?>
 					<div class="flex w-full flex-col items-center gap-1.5">
 						<?php if ( $title ) : ?>
-							<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[40px]">
+							<h2 class="font-display text-[28px] leading-[1.2] tracking-[-0.4px] md:text-[34px] lg:text-[35px]">
 								<?php echo esc_html( $title ); ?>
 							</h2>
 						<?php endif; ?>
 						<?php if ( $subtitle ) : ?>
-							<p class="font-display text-[20px] leading-[1.1] tracking-[-0.72px] md:text-[22px] lg:text-[24px]">
+							<p class="font-display text-[20px] leading-[1.1] tracking-[-0.72px] md:text-[22px] lg:text-[30px]">
 								<?php echo nl2br( esc_html( $subtitle ) ); ?>
 							</p>
 						<?php endif; ?>
@@ -41,7 +41,7 @@ if ( ! $title && ! $subtitle && ! $body && ! $logo_url && empty( $button['url'] 
 				<?php endif; ?>
 
 				<?php if ( $body ) : ?>
-					<div class="gbp-prose w-full max-w-[592px] font-sans text-[18px] font-light leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[21px] [&_strong]:font-bold [&_b]:font-bold">
+					<div class="gbp-prose w-full max-w-[592px] font-sans text-[18px] font-light leading-[1.2] tracking-[-0.63px] md:text-[19px] lg:text-[20px] [&_strong]:font-bold [&_b]:font-bold">
 						<?php echo wp_kses_post( $body ); ?>
 					</div>
 				<?php endif; ?>
