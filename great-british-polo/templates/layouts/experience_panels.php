@@ -44,7 +44,7 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_te
 					<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-50% to-black" aria-hidden="true"></div>
 					<div class="absolute inset-x-5 bottom-8 flex flex-col items-center gap-3 text-center text-champagne md:inset-x-8 md:bottom-10 md:gap-4 lg:bottom-16">
 						<?php if ( $title ) : ?>
-							<h3 class="font-display text-[28px] leading-[1.3] md:text-[30px] lg:text-[34px]">
+							<h3 class="font-display text-[28px] font-light leading-[1.3] md:text-[30px] lg:text-[35px]">
 								<?php echo esc_html( $title ); ?>
 							</h3>
 						<?php endif; ?>
@@ -72,7 +72,7 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_te
 				<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black/60" aria-hidden="true"></div>
 
 				<?php if ( $statement_heading ) : ?>
-					<h2 class="relative max-w-[1112px] font-display text-[26px] leading-[1.2] tracking-[-0.4px] md:text-[32px] lg:text-[40px]">
+					<h2 class="relative max-w-[1112px] font-display text-[26px] leading-[1.2] tracking-[-0.4px] md:text-[32px] lg:text-[35px]">
 						<?php echo esc_html( $statement_heading ); ?>
 					</h2>
 				<?php else : ?>
@@ -102,7 +102,7 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_te
 					/>
 				<?php endif; ?>
 				<?php if ( $statement_heading ) : ?>
-					<h2 class="relative max-w-[1112px] px-5 pt-10 font-display text-[26px] leading-[1.2] tracking-[-0.4px] text-champagne md:px-10 md:pt-14 md:text-[32px] lg:px-[84px] lg:pt-20 lg:text-[40px]">
+					<h2 class="relative max-w-[1112px] px-5 pt-10 font-display text-[26px] leading-[1.2] tracking-[-0.4px] text-champagne md:px-10 md:pt-14 md:text-[32px] lg:px-[84px] lg:pt-20 lg:text-[35px]">
 						<?php echo nl2br( esc_html( $statement_heading ) ); ?>
 					</h2>
 				<?php endif; ?>
