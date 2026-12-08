@@ -35,7 +35,7 @@ if ( ! $heading && ! $has_logos && ! $has_card ) {
 		<?php if ( $heading || $has_logos ) : ?>
 			<div class="flex w-full flex-col items-center gap-8 md:gap-9 lg:gap-10">
 				<?php if ( $heading ) : ?>
-					<h2 class="w-full text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+					<h2 class="w-full text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 						<?php echo esc_html( $heading ); ?>
 					</h2>
 				<?php endif; ?>
@@ -73,7 +73,7 @@ if ( ! $heading && ! $has_logos && ! $has_card ) {
 				<?php if ( $title || ! empty( $link['url'] ) ) : ?>
 					<div class="flex w-full max-w-[432px] flex-col items-start gap-4 md:gap-5 lg:gap-[21px]">
 						<?php if ( $title ) : ?>
-							<h3 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[40px] lg:tracking-[-0.4px]">
+							<h3 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 								<?php echo nl2br( esc_html( $title ) ); ?>
 							</h3>
 						<?php endif; ?>
