@@ -18,6 +18,13 @@ $logo_url  = gbp_image_url( $logo );
 $is_bottom_left = ( 'bottom_left' === $position );
 $is_text_18     = ( '18' === $text_size );
 
+$page_id      = get_queried_object_id();
+$page_slug    = (string) get_post_field( 'post_name', $page_id );
+$page_title   = (string) get_the_title( $page_id );
+$is_gallery   = is_page( 'gallery' )
+	|| 'gallery' === $page_slug
+	|| false !== stripos( $page_title, 'Gallery' );
+
 if ( ! $url && ! $logo_url && ! $title && ! $text && ! $date ) {
 	return;
 }
@@ -36,12 +43,16 @@ $title_class = $is_bottom_left
 
 if ( $is_text_18 ) {
 	$text_class = $is_bottom_left
-		? 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] lg:max-w-[720px]'
-		: 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] lg:max-w-[720px]';
+		? 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px]'
+		: 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)]';
+} elseif ( $is_gallery ) {
+	$text_class = $is_bottom_left
+		? 'w-full font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:max-w-[720px] lg:text-[30px] lg:tracking-[-0.3px]'
+		: 'w-full font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:max-w-[720px] lg:text-[30px] lg:tracking-[-0.3px]';
 } else {
 	$text_class = $is_bottom_left
-		? 'w-full font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:max-w-[900px] lg:text-[30px] lg:tracking-[-0.3px]'
-		: 'w-full font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:max-w-[900px] lg:text-[30px] lg:tracking-[-0.3px]';
+		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[30px] lg:tracking-[-0.3px]'
+		: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[30px] lg:tracking-[-0.3px]';
 }
 
 $date_class = $is_bottom_left
