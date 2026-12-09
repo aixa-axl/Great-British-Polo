@@ -19,7 +19,7 @@ if ( ! $url && ! $heading && empty( $button['url'] ) ) {
 	return;
 }
 ?>
-<section class="relative flex min-h-[420px] items-end overflow-hidden bg-night px-5 py-10 md:min-h-[560px] md:px-8 md:py-12 lg:min-h-[788px] lg:px-[60px] lg:py-[60px]">
+<section class="relative flex min-h-[420px] items-end overflow-hidden bg-night px-5 py-10 md:min-h-[560px] md:px-8 md:py-12 lg:h-[75vh] lg:min-h-0 lg:px-[60px] lg:py-[60px]">
 	<?php if ( $url ) : ?>
 		<img
 			src="<?php echo esc_url( $url ); ?>"
