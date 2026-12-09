@@ -59,7 +59,7 @@ if ( ! $url && ! $eyebrow && ! $title && ! $text && empty( $button['url'] ) ) {
 				</p>
 			<?php endif; ?>
 			<?php if ( ! empty( $button['url'] ) ) : ?>
-				<?php gbp_the_button( $button, $button_style ); ?>
+				<?php gbp_the_link( $button, gbp_button_class( $button_style ) . ' lg:px-[58px]' ); ?>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
