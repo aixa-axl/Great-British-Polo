@@ -27,11 +27,13 @@ $backgrounds = array(
 		$image        = isset( $item['image'] ) ? $item['image'] : null;
 		$caption      = isset( $item['caption'] ) ? $item['caption'] : '';
 		$caption_link = isset( $item['caption_link'] ) ? $item['caption_link'] : null;
+		$button       = isset( $item['button'] ) ? $item['button'] : null;
 		$background   = isset( $item['background'] ) ? $item['background'] : 'night';
 		$image_url    = gbp_image_url( $image );
 		$panel_bg     = isset( $backgrounds[ $background ] ) ? $backgrounds[ $background ] : $backgrounds['night'];
+		$btn_style    = isset( $backgrounds[ $background ] ) ? $background : 'night';
 
-		if ( ! $label && ! $destination && ! $venue && ! $date && ! $image_url && ! $caption && empty( $caption_link['url'] ) ) {
+		if ( ! $label && ! $destination && ! $venue && ! $date && ! $image_url && ! $caption && empty( $caption_link['url'] ) && empty( $button['url'] ) ) {
 			continue;
 		}
 		?>
@@ -92,6 +94,10 @@ $backgrounds = array(
 							</div>
 						<?php endif; ?>
 					</div>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $button['url'] ) ) : ?>
+					<?php gbp_the_button( $button, $btn_style ); ?>
 				<?php endif; ?>
 			</div>
 		</article>
