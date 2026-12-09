@@ -36,12 +36,12 @@ $title_class = $is_bottom_left
 
 if ( $is_text_18 ) {
 	$text_class = $is_bottom_left
-		? 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px]'
-		: 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)]';
+		? 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] lg:max-w-[720px]'
+		: 'w-full max-w-[794px] font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] lg:max-w-[720px]';
 } else {
 	$text_class = $is_bottom_left
-		? 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:text-[30px] lg:tracking-[-0.3px]'
-		: 'font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:text-[30px] lg:tracking-[-0.3px]';
+		? 'w-full font-display text-[18px] leading-[1.2] tracking-[-0.18px] md:text-[22px] md:tracking-[-0.22px] lg:max-w-[900px] lg:text-[30px] lg:tracking-[-0.3px]'
+		: 'w-full font-display text-[18px] leading-[1.2] tracking-[-0.18px] [text-shadow:0_4px_2px_rgba(0,0,0,0.25)] md:text-[24px] md:tracking-[-0.24px] lg:max-w-[900px] lg:text-[30px] lg:tracking-[-0.3px]';
 }
 
 $date_class = $is_bottom_left
