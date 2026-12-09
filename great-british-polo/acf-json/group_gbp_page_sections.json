@@ -396,6 +396,15 @@
                                     "required": 0,
                                     "rows": 2,
                                     "new_lines": ""
+                                },
+                                {
+                                    "key": "field_gbp_experience_card_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "Optional. Makes the whole card clickable. Leave empty for a non-linked panel.",
+                                    "required": 0,
+                                    "return_format": "array"
                                 }
                             ]
                         },
@@ -1932,5 +1941,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796699400
+    "modified": 1796699700
 }

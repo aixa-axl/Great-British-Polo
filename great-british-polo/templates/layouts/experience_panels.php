@@ -27,13 +27,30 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_te
 				$image = isset( $card['image'] ) ? $card['image'] : null;
 				$title = isset( $card['title'] ) ? $card['title'] : '';
 				$text  = isset( $card['text'] ) ? $card['text'] : '';
+				$link  = isset( $card['link'] ) ? $card['link'] : null;
 				$url   = gbp_image_url( $image );
+				$has_link = ! empty( $link['url'] );
 
 				if ( ! $url && ! $title && ! $text ) {
 					continue;
 				}
+
+				$card_class = 'relative block min-h-[420px] overflow-hidden bg-night no-underline md:min-h-[520px] lg:min-h-[620px]';
+				$link_target = ! empty( $link['target'] ) ? $link['target'] : '';
+				$link_rel    = '_blank' === $link_target ? 'noopener noreferrer' : '';
+				$link_label  = $title ? $title : ( ! empty( $link['title'] ) ? $link['title'] : __( 'View', 'great-british-polo' ) );
 				?>
-				<article class="relative min-h-[420px] overflow-hidden bg-night md:min-h-[520px] lg:min-h-[620px]">
+				<?php if ( $has_link ) : ?>
+					<a
+						href="<?php echo esc_url( $link['url'] ); ?>"
+						class="<?php echo esc_attr( $card_class ); ?>"
+						<?php echo $link_target ? 'target="' . esc_attr( $link_target ) . '"' : ''; ?>
+						<?php echo $link_rel ? 'rel="' . esc_attr( $link_rel ) . '"' : ''; ?>
+						aria-label="<?php echo esc_attr( $link_label ); ?>"
+					>
+				<?php else : ?>
+					<article class="<?php echo esc_attr( $card_class ); ?>">
+				<?php endif; ?>
 					<?php if ( $url ) : ?>
 						<img
 							src="<?php echo esc_url( $url ); ?>"
@@ -54,7 +71,11 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_te
 							</p>
 						<?php endif; ?>
 					</div>
-				</article>
+				<?php if ( $has_link ) : ?>
+					</a>
+				<?php else : ?>
+					</article>
+				<?php endif; ?>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
