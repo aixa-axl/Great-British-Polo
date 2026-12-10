@@ -803,7 +803,7 @@ a.gbp-btn:hover,
 .gbp-policy-body a {
   color: inherit;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 6px;
 }
 
 .gbp-enquiry .fluentform,
@@ -966,7 +966,7 @@ a.gbp-btn:hover,
 .gbp-enquiry .ff-el-form-check-label a {
   color: inherit;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 6px;
 }
 
 .gbp-enquiry .ff-el-is-error .text-danger,
@@ -1116,6 +1116,10 @@ a.gbp-btn:hover,
 
 .mb-6 {
   margin-bottom: 1.5rem;
+}
+
+.ml-auto {
+  margin-left: auto;
 }
 
 .mt-6 {
@@ -1754,6 +1758,11 @@ a.gbp-btn:hover,
      object-position: left;
 }
 
+.object-right {
+  -o-object-position: right;
+     object-position: right;
+}
+
 .p-0 {
   padding: 0px;
 }
@@ -1861,6 +1870,10 @@ a.gbp-btn:hover,
 
 .text-center {
   text-align: center;
+}
+
+.text-right {
+  text-align: right;
 }
 
 .font-display {
@@ -2047,8 +2060,8 @@ a.gbp-btn:hover,
   text-decoration-style: solid;
 }
 
-.underline-offset-\[3px\] {
-  text-underline-offset: 3px;
+.underline-offset-\[6px\] {
+  text-underline-offset: 6px;
 }
 
 .antialiased {
@@ -2553,6 +2566,10 @@ a.gbp-btn:hover,
     margin-bottom: 45px;
   }
 
+  .lg\:ml-0 {
+    margin-left: 0px;
+  }
+
   .lg\:block {
     display: block;
   }
@@ -2591,6 +2608,10 @@ a.gbp-btn:hover,
 
   .lg\:h-\[561px\] {
     height: 561px;
+  }
+
+  .lg\:h-\[927px\] {
+    height: 927px;
   }
 
   .lg\:max-h-\[100px\] {
@@ -2653,10 +2674,6 @@ a.gbp-btn:hover,
     min-height: 862px;
   }
 
-  .lg\:w-\[207px\] {
-    width: 207px;
-  }
-
   .lg\:w-\[325px\] {
     width: 325px;
   }
@@ -2701,6 +2718,10 @@ a.gbp-btn:hover,
     max-width: 357px;
   }
 
+  .lg\:max-w-\[720px\] {
+    max-width: 720px;
+  }
+
   .lg\:max-w-none {
     max-width: none;
   }
@@ -2723,10 +2744,6 @@ a.gbp-btn:hover,
 
   .lg\:items-start {
     align-items: flex-start;
-  }
-
-  .lg\:items-end {
-    align-items: flex-end;
   }
 
   .lg\:items-center {
@@ -2862,11 +2879,6 @@ a.gbp-btn:hover,
          column-gap: 109px;
   }
 
-  .lg\:object-right {
-    -o-object-position: right;
-       object-position: right;
-  }
-
   .lg\:p-10 {
     padding: 2.5rem;
   }
@@ -2918,6 +2930,11 @@ a.gbp-btn:hover,
   .lg\:px-\[183px\] {
     padding-left: 183px;
     padding-right: 183px;
+  }
+
+  .lg\:px-\[58px\] {
+    padding-left: 58px;
+    padding-right: 58px;
   }
 
   .lg\:px-\[60px\] {
@@ -2999,14 +3016,6 @@ a.gbp-btn:hover,
     padding-top: 227px;
   }
 
-  .lg\:text-right {
-    text-align: right;
-  }
-
-  .lg\:text-\[18px\] {
-    font-size: 18px;
-  }
-
   .lg\:text-\[19px\] {
     font-size: 19px;
   }
@@ -3031,52 +3040,44 @@ a.gbp-btn:hover,
     font-size: 26px;
   }
 
-  .lg\:text-\[28px\] {
-    font-size: 28px;
+  .lg\:text-\[30px\] {
+    font-size: 30px;
   }
 
   .lg\:text-\[33px\] {
     font-size: 33px;
   }
 
-  .lg\:text-\[34px\] {
-    font-size: 34px;
+  .lg\:text-\[35px\] {
+    font-size: 35px;
   }
 
-  .lg\:text-\[40px\] {
-    font-size: 40px;
-  }
-
-  .lg\:text-\[45px\] {
-    font-size: 45px;
-  }
-
-  .lg\:text-\[58px\] {
-    font-size: 58px;
+  .lg\:text-\[50px\] {
+    font-size: 50px;
   }
 
   .lg\:leading-\[26px\] {
     line-height: 26px;
   }
 
-  .lg\:tracking-\[-0\.24px\] {
-    letter-spacing: -0.24px;
+  .lg\:tracking-\[-0\.22px\] {
+    letter-spacing: -0.22px;
   }
 
-  .lg\:tracking-\[-0\.28px\] {
-    letter-spacing: -0.28px;
+  .lg\:tracking-\[-0\.24px\] {
+    letter-spacing: -0.24px;
   }
 
   .lg\:tracking-\[-0\.33px\] {
     letter-spacing: -0.33px;
   }
 
-  .lg\:tracking-\[-0\.44px\] {
-    letter-spacing: -0.44px;
+  .lg\:tracking-\[-0\.35px\] {
+    letter-spacing: -0.35px;
   }
 
-  .lg\:tracking-\[-0\.45px\] {
-    letter-spacing: -0.45px;
+  .lg\:tracking-\[-0\.3px\] {
+    letter-spacing: -0.3px;
   }
 
   .lg\:tracking-\[-0\.4px\] {
@@ -3091,6 +3092,10 @@ a.gbp-btn:hover,
     letter-spacing: -0.63px;
   }
 
+  .lg\:tracking-\[-0\.66px\] {
+    letter-spacing: -0.66px;
+  }
+
   .lg\:tracking-\[-0\.6px\] {
     letter-spacing: -0.6px;
   }
@@ -3103,8 +3108,8 @@ a.gbp-btn:hover,
     letter-spacing: -0.78px;
   }
 
-  .lg\:tracking-\[2\.32px\] {
-    letter-spacing: 2.32px;
+  .lg\:tracking-\[2px\] {
+    letter-spacing: 2px;
   }
 }
 

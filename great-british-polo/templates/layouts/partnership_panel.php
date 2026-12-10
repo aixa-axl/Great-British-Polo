@@ -68,7 +68,7 @@ if ( ! $image_url && ! $has_copy && ! $has_logos ) {
 								</p>
 							<?php endif; ?>
 							<?php if ( ! empty( $link['url'] ) ) : ?>
-								<?php gbp_the_link( $link, 'font-sans text-[17px] font-light leading-[1.2] tracking-[-0.57px] text-champagne underline md:text-[18px] lg:text-[19px]' ); ?>
+								<?php gbp_the_link( $link, 'font-sans text-[17px] font-light leading-[1.2] tracking-[-0.57px] text-champagne underline underline-offset-[6px] md:text-[18px] lg:text-[19px]' ); ?>
 							<?php endif; ?>
 						</div>
 					</div>

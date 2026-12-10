@@ -135,7 +135,7 @@
   .gbp-policy-body a {
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 6px;
   }
 
   .gbp-enquiry .fluentform,
@@ -296,7 +296,7 @@
   .gbp-enquiry .ff-el-form-check-label a {
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 6px;
   }
 
   .gbp-enquiry .ff-el-is-error .text-danger,

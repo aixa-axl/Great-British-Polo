@@ -76,7 +76,7 @@ if ( ! $has_media && ! $has_text ) {
 							</p>
 						<?php endif; ?>
 						<?php if ( ! empty( $caption_link['url'] ) ) : ?>
-							<?php gbp_the_link( $caption_link, 'font-sans text-[17px] font-light leading-[1.2] tracking-[-0.57px] text-white underline md:text-[19px]' ); ?>
+							<?php gbp_the_link( $caption_link, 'font-sans text-[17px] font-light leading-[1.2] tracking-[-0.57px] text-white underline underline-offset-[6px] md:text-[19px]' ); ?>
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>

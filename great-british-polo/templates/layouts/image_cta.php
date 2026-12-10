@@ -33,7 +33,7 @@ if ( ! $url && ! $heading && empty( $link['url'] ) ) {
 			<?php if ( ! empty( $link['url'] ) ) : ?>
 				<a
 					href="<?php echo esc_url( $link['url'] ); ?>"
-					class="text-center font-sans text-[16px] font-bold leading-[1.2] tracking-[-0.48px] text-white underline decoration-solid underline-offset-[3px] md:text-[18px] md:tracking-[-0.54px] lg:text-[19px] lg:tracking-[-0.57px]"
+					class="text-center font-sans text-[16px] font-bold leading-[1.2] tracking-[-0.48px] text-white underline decoration-solid underline-offset-[6px] md:text-[18px] md:tracking-[-0.54px] lg:text-[19px] lg:tracking-[-0.57px]"
 					<?php echo ! empty( $link['target'] ) ? ' target="' . esc_attr( $link['target'] ) . '" rel="noopener noreferrer"' : ''; ?>
 				>
 					<?php echo esc_html( ! empty( $link['title'] ) ? $link['title'] : $link['url'] ); ?>

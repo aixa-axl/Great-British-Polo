@@ -82,7 +82,7 @@ if ( ! $heading && ! $has_logos && ! $has_card ) {
 							<?php
 							gbp_the_link(
 								$link,
-								'font-sans text-[16px] font-light leading-[1.2] tracking-[-0.48px] text-champagne underline decoration-solid underline-offset-[3px] md:text-[18px] md:tracking-[-0.54px] lg:text-[19px] lg:tracking-[-0.57px]'
+								'font-sans text-[16px] font-light leading-[1.2] tracking-[-0.48px] text-champagne underline decoration-solid underline-offset-[6px] md:text-[18px] md:tracking-[-0.54px] lg:text-[19px] lg:tracking-[-0.57px]'
 							);
 							?>
 						<?php endif; ?>

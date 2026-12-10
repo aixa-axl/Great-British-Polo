@@ -36,7 +36,7 @@ if ( ! $price && ! $package && ! $note && ! $email ) {
 					<span aria-hidden="true"> | </span>
 				<?php endif; ?>
 				<?php if ( $email ) : ?>
-					<a href="<?php echo esc_url( 'mailto:' . antispambot( $email ) ); ?>" class="text-inherit underline">
+					<a href="<?php echo esc_url( 'mailto:' . antispambot( $email ) ); ?>" class="text-inherit underline underline-offset-[6px]">
 						<?php echo esc_html( antispambot( $email ) ); ?>
 					</a>
 				<?php endif; ?>
