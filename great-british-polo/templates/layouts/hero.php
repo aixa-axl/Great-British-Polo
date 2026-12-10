@@ -28,33 +28,36 @@ if ( ! $video_url && ! $poster_url ) {
 <section class="relative w-full overflow-hidden bg-night" aria-label="<?php echo esc_attr__( 'Hero', 'great-british-polo' ); ?>">
 	<?php
 	/*
-	 * Mobile: tall frame with object-contain so the full video width (and baked-in logo) stays visible.
+	 * Mobile: tall portrait frame (90svh). Video stays full-width at the top so the
+	 * baked-in logo is not side-cropped; remaining height is night for overlay copy.
 	 * Desktop: full-bleed cover.
 	 */
 	?>
-	<div class="relative h-[90svh] min-h-[520px] w-full md:h-[100vh] md:h-[100svh] md:min-h-0 lg:h-[100vh]">
-		<?php if ( $video_url ) : ?>
-			<video
-				class="absolute inset-0 h-full w-full object-contain object-center md:object-cover"
-				autoplay
-				muted
-				loop
-				playsinline
-				<?php echo $poster_url ? 'poster="' . esc_url( $poster_url ) . '"' : ''; ?>
-			>
-				<source src="<?php echo esc_url( $video_url ); ?>" <?php echo ! empty( $video['mime_type'] ) ? 'type="' . esc_attr( $video['mime_type'] ) . '"' : ''; ?> />
-			</video>
-		<?php else : ?>
-			<img
-				src="<?php echo esc_url( $poster_url ); ?>"
-				alt="<?php echo esc_attr( $poster_alt ); ?>"
-				class="absolute inset-0 h-full w-full object-contain object-center md:object-cover"
-			/>
-		<?php endif; ?>
+	<div class="relative flex h-[90svh] min-h-[520px] w-full flex-col md:block md:h-[100vh] md:h-[100svh] md:min-h-0 lg:h-[100vh]">
+		<div class="relative w-full shrink-0 md:absolute md:inset-0 md:h-full">
+			<?php if ( $video_url ) : ?>
+				<video
+					class="block h-auto w-full object-contain object-center md:absolute md:inset-0 md:h-full md:object-cover"
+					autoplay
+					muted
+					loop
+					playsinline
+					<?php echo $poster_url ? 'poster="' . esc_url( $poster_url ) . '"' : ''; ?>
+				>
+					<source src="<?php echo esc_url( $video_url ); ?>" <?php echo ! empty( $video['mime_type'] ) ? 'type="' . esc_attr( $video['mime_type'] ) . '"' : ''; ?> />
+				</video>
+			<?php else : ?>
+				<img
+					src="<?php echo esc_url( $poster_url ); ?>"
+					alt="<?php echo esc_attr( $poster_alt ); ?>"
+					class="block h-auto w-full object-contain object-center md:absolute md:inset-0 md:h-full md:object-cover"
+				/>
+			<?php endif; ?>
+		</div>
 
 		<?php if ( $has_copy ) : ?>
-			<div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" aria-hidden="true"></div>
-			<div class="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-5 z-10 w-[calc(100%-2.5rem)] max-w-[640px] pr-5 text-white md:bottom-12 md:left-8 md:w-auto md:pr-8 lg:bottom-[60px] lg:left-[60px] lg:pr-[60px]">
+			<div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent md:block" aria-hidden="true"></div>
+			<div class="relative z-10 mt-auto px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 text-white md:absolute md:bottom-12 md:left-8 md:mt-0 md:w-auto md:max-w-[640px] md:px-0 md:pb-0 md:pt-0 md:pr-8 lg:bottom-[60px] lg:left-[60px] lg:pr-[60px]">
 				<div class="flex flex-col gap-1.5 md:gap-2">
 					<?php if ( $heading ) : ?>
 						<h1 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
