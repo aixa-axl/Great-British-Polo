@@ -1069,6 +1069,10 @@ a.gbp-btn:hover,
   bottom: 2rem;
 }
 
+.bottom-\[max\(1\.5rem\2c env\(safe-area-inset-bottom\)\)\] {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
 .left-5 {
   left: 1.25rem;
 }
@@ -1182,6 +1186,10 @@ a.gbp-btn:hover,
   height: 100px;
 }
 
+.h-\[100svh\] {
+  height: 100svh;
+}
+
 .h-\[100vh\] {
   height: 100vh;
 }
@@ -1248,6 +1256,10 @@ a.gbp-btn:hover,
 
 .w-\[58px\] {
   width: 58px;
+}
+
+.w-\[calc\(100\%-2\.5rem\)\] {
+  width: calc(100% - 2.5rem);
 }
 
 .w-auto {
@@ -1444,10 +1456,6 @@ a.gbp-btn:hover,
 
 .max-w-\[960px\] {
   max-width: 960px;
-}
-
-.max-w-\[min\(100\%\2c 640px\)\] {
-  max-width: min(100%, 640px);
 }
 
 .max-w-full {
@@ -2215,6 +2223,10 @@ a.gbp-btn:hover,
     min-height: 70px;
   }
 
+  .md\:w-auto {
+    width: auto;
+  }
+
   .md\:max-w-\[140px\] {
     max-width: 140px;
   }
@@ -2584,6 +2596,10 @@ a.gbp-btn:hover,
 
   .lg\:aspect-auto {
     aspect-ratio: auto;
+  }
+
+  .lg\:h-\[100vh\] {
+    height: 100vh;
   }
 
   .lg\:h-\[120px\] {
