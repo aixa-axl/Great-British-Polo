@@ -352,6 +352,12 @@
     opacity: 0.8;
   }
 
+  /* Theme owns the Instagram CTA; hide Smash Balloon’s follow control. */
+  .gbp-instagram #sbi_load .sbi_follow_btn,
+  .gbp-instagram .sbi_follow_btn {
+    display: none !important;
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;

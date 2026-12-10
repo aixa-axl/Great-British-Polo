@@ -1828,11 +1828,20 @@
                             "required": 0
                         },
                         {
+                            "key": "field_gbp_instagram_feed_button",
+                            "label": "Instagram button",
+                            "name": "button",
+                            "type": "link",
+                            "instructions": "Desktop: sits to the right of the heading. Set URL to the Instagram profile and title to the button label (e.g. Join us on Instagram).",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
                             "key": "field_gbp_instagram_feed_shortcode",
                             "label": "Smash Balloon shortcode",
                             "name": "shortcode",
                             "type": "text",
-                            "instructions": "Install Smash Balloon Social Photo Feed (free), connect a Creator/Business Instagram account, create a feed, then paste the Embed shortcode here (e.g. [instagram-feed feed=1]).",
+                            "instructions": "Install Smash Balloon Social Photo Feed (free), connect a Creator/Business Instagram account, create a feed, then paste the Embed shortcode here (e.g. [instagram-feed feed=1]). Turn off Smash Balloon’s Follow button in the feed customizer so only the GBP button shows.",
                             "required": 0
                         }
                     ]
@@ -1981,5 +1990,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797000000
+    "modified": 1797003600
 }

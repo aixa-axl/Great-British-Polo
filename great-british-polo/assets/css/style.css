@@ -1022,6 +1022,13 @@ a.gbp-btn:hover,
   opacity: 0.8;
 }
 
+/* Theme owns the Instagram CTA; hide Smash Balloon’s follow control. */
+
+.gbp-instagram #sbi_load .sbi_follow_btn,
+  .gbp-instagram .sbi_follow_btn {
+  display: none !important;
+}
+
 .sr-only {
   border: 0;
   position: absolute;
@@ -1468,6 +1475,10 @@ a.gbp-btn:hover,
 
 .max-w-none {
   max-width: none;
+}
+
+.shrink-0 {
+  flex-shrink: 0;
 }
 
 .list-none {
@@ -2754,6 +2765,10 @@ a.gbp-btn:hover,
     max-width: 720px;
   }
 
+  .lg\:max-w-\[min\(100\%\2c 720px\)\] {
+    max-width: min(100%, 720px);
+  }
+
   .lg\:max-w-none {
     max-width: none;
   }
@@ -3046,6 +3061,10 @@ a.gbp-btn:hover,
 
   .lg\:pt-\[227px\] {
     padding-top: 227px;
+  }
+
+  .lg\:text-left {
+    text-align: left;
   }
 
   .lg\:text-\[19px\] {
