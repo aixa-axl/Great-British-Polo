@@ -4,6 +4,15 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      environment:
+        description: WP Engine environment to deploy to
+        required: true
+        type: choice
+        options:
+          - gbpolo
+          - greatbriti1stg
+        default: gbpolo
 
 jobs:
   deploy:
@@ -26,11 +35,11 @@ jobs:
         run: npm run build
         working-directory: great-british-polo
 
-      - name: Deploy to staging
+      - name: Deploy to WP Engine
         uses: wpengine/github-action-wpe-site-deploy@v3
         with:
           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
-          WPE_ENV: greatbriti1stg
+          WPE_ENV: ${{ github.event.inputs.environment || 'gbpolo' }}
           SRC_PATH: "great-british-polo/"
           REMOTE_PATH: "wp-content/themes/great-british-polo/"
           FLAGS: -avz --inplace --delete --exclude-from=great-british-polo/.deployignore
