@@ -389,7 +389,7 @@
       display: none;
     }
 
-    /* Fixed square cards — width drives height; kill SBI padding-bottom hacks. */
+    /* Fixed portrait cards — width drives height; kill SBI padding-bottom hacks. */
     .gbp-instagram #sb_instagram #sbi_images .sbi_item {
       float: none !important;
       position: relative !important;
@@ -397,7 +397,7 @@
       flex: 0 0 78% !important;
       width: 78% !important;
       max-width: 78% !important;
-      aspect-ratio: 1 / 1 !important;
+      aspect-ratio: 4 / 5 !important;
       height: auto !important;
       min-height: 0 !important;
       max-height: none !important;
