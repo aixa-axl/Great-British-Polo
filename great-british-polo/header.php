@@ -63,20 +63,39 @@ $header_class = $overlay
 			</nav>
 		</div>
 
-		<div id="mobile-nav-panel" class="border-t border-white/30 bg-night px-5 py-6 lg:hidden" data-mobile-nav-panel hidden>
-			<nav aria-label="<?php echo esc_attr__( 'Header menu', 'great-british-polo' ); ?>">
-				<?php gbp_the_header_nav( 'gbp-menu-stack text-[16px] leading-[1.2]' ); ?>
-			</nav>
-			<div class="mt-6">
-				<?php
-				if ( ! empty( $button['url'] ) ) {
-					gbp_the_button( $button, 'night' );
-				} else {
-					echo '<span class="' . esc_attr( gbp_button_class( 'night' ) ) . '">' . esc_html__( 'Enquire', 'great-british-polo' ) . '</span>';
-				}
-				?>
+		<div
+			id="mobile-nav-panel"
+			class="gbp-mobile-nav fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col bg-night px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-white transition-transform duration-300 ease-out lg:hidden"
+			data-mobile-nav-panel
+			aria-hidden="true"
+		>
+			<div class="flex shrink-0 items-center justify-between border-b border-white/30 py-4">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="no-underline" data-mobile-nav-close>
+					<?php gbp_the_logo( $logo, 'h-[27px] w-auto max-w-[220px] object-contain' ); ?>
+				</a>
+				<button
+					type="button"
+					class="inline-flex items-center justify-center border border-champagne px-3 py-2 font-sans text-[16px] uppercase text-champagne"
+					data-mobile-nav-close
+				>
+					<?php esc_html_e( 'Close', 'great-british-polo' ); ?>
+				</button>
 			</div>
-			<div class="mt-6">
+
+			<nav class="min-h-0 flex-1 overflow-y-auto py-8" aria-label="<?php echo esc_attr__( 'Header menu', 'great-british-polo' ); ?>">
+				<?php gbp_the_header_nav( 'gbp-menu-stack text-[20px] leading-[1.2]' ); ?>
+			</nav>
+
+			<div class="mt-auto flex shrink-0 flex-col gap-6 border-t border-white/30 pt-6">
+				<div>
+					<?php
+					if ( ! empty( $button['url'] ) ) {
+						gbp_the_button( $button, 'night' );
+					} else {
+						echo '<span class="' . esc_attr( gbp_button_class( 'night' ) ) . '">' . esc_html__( 'Enquire', 'great-british-polo' ) . '</span>';
+					}
+					?>
+				</div>
 				<?php gbp_the_social_icons(); ?>
 			</div>
 		</div>

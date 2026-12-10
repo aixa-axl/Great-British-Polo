@@ -1022,6 +1022,16 @@ a.gbp-btn:hover,
   opacity: 0.8;
 }
 
+.gbp-mobile-nav {
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+.gbp-mobile-nav.is-open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
 /* Theme owns the Instagram CTA; hide Smash Balloon’s follow control. */
 
 .gbp-instagram #sbi_load .sbi_follow_btn,
@@ -1133,6 +1143,10 @@ a.gbp-btn:hover,
   position: static;
 }
 
+.fixed {
+  position: fixed;
+}
+
 .absolute {
   position: absolute;
 }
@@ -1183,6 +1197,10 @@ a.gbp-btn:hover,
   z-index: 50;
 }
 
+.z-\[100\] {
+  z-index: 100;
+}
+
 .col-start-2 {
   grid-column-start: 2;
 }
@@ -1220,12 +1238,12 @@ a.gbp-btn:hover,
   margin-left: auto;
 }
 
-.mt-6 {
-  margin-top: 1.5rem;
-}
-
 .mt-\[3px\] {
   margin-top: 3px;
+}
+
+.mt-auto {
+  margin-top: auto;
 }
 
 .block {
@@ -1274,6 +1292,10 @@ a.gbp-btn:hover,
 
 .h-1\/2 {
   height: 50%;
+}
+
+.h-\[100dvh\] {
+  height: 100dvh;
 }
 
 .h-\[100px\] {
@@ -1334,6 +1356,10 @@ a.gbp-btn:hover,
 
 .max-h-\[93px\] {
   max-height: 93px;
+}
+
+.min-h-0 {
+  min-height: 0px;
 }
 
 .min-h-\[320px\] {
@@ -1564,6 +1590,10 @@ a.gbp-btn:hover,
   max-width: none;
 }
 
+.flex-1 {
+  flex: 1 1 0%;
+}
+
 .shrink-0 {
   flex-shrink: 0;
 }
@@ -1704,6 +1734,10 @@ a.gbp-btn:hover,
 
 .overflow-hidden {
   overflow: hidden;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
 }
 
 .overflow-x-hidden {
@@ -1936,11 +1970,6 @@ a.gbp-btn:hover,
   padding-bottom: 1.25rem;
 }
 
-.py-6 {
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-}
-
 .py-8 {
   padding-top: 2rem;
   padding-bottom: 2rem;
@@ -1958,6 +1987,10 @@ a.gbp-btn:hover,
   padding-bottom: 0.5rem;
 }
 
+.pb-\[max\(1\.5rem\2c env\(safe-area-inset-bottom\)\)\] {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
 .pr-5 {
   padding-right: 1.25rem;
 }
@@ -1972,6 +2005,14 @@ a.gbp-btn:hover,
 
 .pt-28 {
   padding-top: 7rem;
+}
+
+.pt-6 {
+  padding-top: 1.5rem;
+}
+
+.pt-\[max\(1rem\2c env\(safe-area-inset-top\)\)\] {
+  padding-top: max(1rem, env(safe-area-inset-top));
 }
 
 .text-left {
@@ -2187,6 +2228,20 @@ a.gbp-btn:hover,
   transition-property: opacity;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
+}
+
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 .\[text-shadow\:0_4px_2px_rgba\(0\2c 0\2c 0\2c 0\.25\)\] {

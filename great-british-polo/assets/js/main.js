@@ -6,10 +6,31 @@
 	var panel = document.querySelector('[data-mobile-nav-panel]');
 
 	if (toggle && panel) {
+		var closeButtons = document.querySelectorAll('[data-mobile-nav-close]');
+
+		function setMobileNavOpen(open) {
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+			panel.classList.toggle('is-open', open);
+			document.documentElement.classList.toggle('overflow-hidden', open);
+			document.body.classList.toggle('overflow-hidden', open);
+		}
+
 		toggle.addEventListener('click', function () {
 			var open = toggle.getAttribute('aria-expanded') === 'true';
-			toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-			panel.hidden = open;
+			setMobileNavOpen(!open);
+		});
+
+		closeButtons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				setMobileNavOpen(false);
+			});
+		});
+
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+				setMobileNavOpen(false);
+			}
 		});
 	}
 
