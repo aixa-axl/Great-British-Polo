@@ -26,8 +26,13 @@ if ( ! $video_url && ! $poster_url ) {
 }
 ?>
 <section class="relative w-full overflow-hidden bg-night" aria-label="<?php echo esc_attr__( 'Hero', 'great-british-polo' ); ?>">
-	<?php /* Mobile uses a landscape frame so baked-in video logos are not side-cropped; desktop stays full-bleed. */ ?>
-	<div class="relative aspect-video w-full md:aspect-auto md:h-[100vh] md:h-[100svh] lg:h-[100vh]">
+	<?php
+	/*
+	 * Mobile: tall frame with object-contain so the full video width (and baked-in logo) stays visible.
+	 * Desktop: full-bleed cover.
+	 */
+	?>
+	<div class="relative h-[75svh] min-h-[520px] w-full md:h-[100vh] md:h-[100svh] md:min-h-0 lg:h-[100vh]">
 		<?php if ( $video_url ) : ?>
 			<video
 				class="absolute inset-0 h-full w-full object-contain object-center md:object-cover"

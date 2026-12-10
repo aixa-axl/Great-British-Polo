@@ -1039,6 +1039,10 @@ a.gbp-btn:hover,
   pointer-events: none;
 }
 
+.visible {
+  visibility: visible;
+}
+
 .absolute {
   position: absolute;
 }
@@ -1178,10 +1182,6 @@ a.gbp-btn:hover,
   aspect-ratio: 1 / 1;
 }
 
-.aspect-video {
-  aspect-ratio: 16 / 9;
-}
-
 .h-1\/2 {
   height: 50%;
 }
@@ -1204,6 +1204,10 @@ a.gbp-btn:hover,
 
 .h-\[63px\] {
   height: 63px;
+}
+
+.h-\[75svh\] {
+  height: 75svh;
 }
 
 .h-\[80px\] {
@@ -1252,6 +1256,10 @@ a.gbp-btn:hover,
 
 .min-h-\[420px\] {
   min-height: 420px;
+}
+
+.min-h-\[520px\] {
+  min-height: 520px;
 }
 
 .w-\[58px\] {
@@ -2167,10 +2175,6 @@ a.gbp-btn:hover,
     aspect-ratio: 1053/702;
   }
 
-  .md\:aspect-auto {
-    aspect-ratio: auto;
-  }
-
   .md\:h-\[100px\] {
     height: 100px;
   }
@@ -2201,6 +2205,10 @@ a.gbp-btn:hover,
 
   .md\:max-h-\[80px\] {
     max-height: 80px;
+  }
+
+  .md\:min-h-0 {
+    min-height: 0px;
   }
 
   .md\:min-h-\[100px\] {
