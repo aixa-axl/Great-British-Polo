@@ -18,10 +18,10 @@ if ( ! $heading && ! $has_feed ) {
 	return;
 }
 ?>
-<section class="bg-white px-5 py-16 text-night md:px-8 md:py-20 lg:px-[69px] lg:py-[75px]">
-	<div class="mx-auto flex w-full max-w-[1146px] flex-col items-center gap-10 md:gap-12 lg:gap-[50px]">
+<section class="bg-white px-5 py-16 text-night md:px-8 md:py-20 lg:px-[60px] lg:py-[100px]">
+	<div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 md:gap-12 lg:gap-[60px]">
 		<?php if ( $heading ) : ?>
-			<h2 class="w-full max-w-[1040px] text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
+			<h2 class="w-full text-center font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
 				<?php echo esc_html( $heading ); ?>
 			</h2>
 		<?php endif; ?>
