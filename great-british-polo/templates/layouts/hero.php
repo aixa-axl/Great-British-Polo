@@ -2,47 +2,93 @@
 /**
  * Layout: hero
  *
- * Full-bleed video. Placeholder image is an ACF field only — nothing is hardcoded.
+ * Full-bleed video. Optional separate mobile video below md.
+ * Placeholder image is an ACF field only — nothing is hardcoded.
  */
 
-$video       = get_sub_field( 'video' );
-$placeholder = get_sub_field( 'placeholder' );
-$heading     = get_sub_field( 'heading' );
-$text        = get_sub_field( 'text' );
+$video        = get_sub_field( 'video' );
+$video_mobile = get_sub_field( 'video_mobile' );
+$placeholder  = get_sub_field( 'placeholder' );
+$heading      = get_sub_field( 'heading' );
+$text         = get_sub_field( 'text' );
 
-$video_url = '';
-if ( is_array( $video ) && ! empty( $video['url'] ) ) {
-	$video_url = $video['url'];
-} elseif ( is_numeric( $video ) ) {
-	$video_url = (string) wp_get_attachment_url( (int) $video );
-}
+/**
+ * Resolve an ACF file field to a URL + mime type.
+ *
+ * @param mixed $file File field value.
+ * @return array{url:string,mime:string}
+ */
+$gbp_hero_video = static function ( $file ) {
+	$url  = '';
+	$mime = '';
+
+	if ( is_array( $file ) && ! empty( $file['url'] ) ) {
+		$url  = $file['url'];
+		$mime = ! empty( $file['mime_type'] ) ? $file['mime_type'] : '';
+	} elseif ( is_numeric( $file ) ) {
+		$url  = (string) wp_get_attachment_url( (int) $file );
+		$mime = (string) get_post_mime_type( (int) $file );
+	}
+
+	return array(
+		'url'  => $url,
+		'mime' => $mime,
+	);
+};
+
+$desktop = $gbp_hero_video( $video );
+$mobile  = $gbp_hero_video( $video_mobile );
+
+$desktop_url = $desktop['url'];
+$mobile_url  = $mobile['url'];
+$has_mobile  = (bool) $mobile_url;
+$has_desktop = (bool) $desktop_url;
 
 $poster_url = gbp_image_url( $placeholder );
 $poster_alt = gbp_image_alt( $placeholder );
 $has_copy   = $heading || $text;
 
-if ( ! $video_url && ! $poster_url ) {
+if ( ! $desktop_url && ! $mobile_url && ! $poster_url ) {
 	return;
 }
 ?>
 <section class="relative w-full overflow-hidden bg-night" aria-label="<?php echo esc_attr__( 'Hero', 'great-british-polo' ); ?>">
 	<div class="relative h-[90svh] min-h-[520px] w-full md:h-[100vh] md:h-[100svh] md:min-h-0 lg:h-[100vh]">
-		<?php if ( $video_url ) : ?>
+		<?php if ( $has_mobile ) : ?>
 			<video
-				class="absolute inset-0 h-full w-full object-cover object-center"
+				class="absolute inset-0 h-full w-full object-cover object-center md:hidden"
 				autoplay
 				muted
 				loop
 				playsinline
 				<?php echo $poster_url ? 'poster="' . esc_url( $poster_url ) . '"' : ''; ?>
 			>
-				<source src="<?php echo esc_url( $video_url ); ?>" <?php echo ! empty( $video['mime_type'] ) ? 'type="' . esc_attr( $video['mime_type'] ) . '"' : ''; ?> />
+				<source src="<?php echo esc_url( $mobile_url ); ?>" <?php echo $mobile['mime'] ? 'type="' . esc_attr( $mobile['mime'] ) . '"' : ''; ?> />
 			</video>
-		<?php else : ?>
+		<?php endif; ?>
+
+		<?php if ( $has_desktop ) : ?>
+			<video
+				class="absolute inset-0 h-full w-full object-cover object-center<?php echo $has_mobile ? ' hidden md:block' : ''; ?>"
+				autoplay
+				muted
+				loop
+				playsinline
+				<?php echo $poster_url ? 'poster="' . esc_url( $poster_url ) . '"' : ''; ?>
+			>
+				<source src="<?php echo esc_url( $desktop_url ); ?>" <?php echo $desktop['mime'] ? 'type="' . esc_attr( $desktop['mime'] ) . '"' : ''; ?> />
+			</video>
+		<?php elseif ( ! $has_mobile && $poster_url ) : ?>
 			<img
 				src="<?php echo esc_url( $poster_url ); ?>"
 				alt="<?php echo esc_attr( $poster_alt ); ?>"
 				class="absolute inset-0 h-full w-full object-cover object-center"
+			/>
+		<?php elseif ( $has_mobile && $poster_url ) : ?>
+			<img
+				src="<?php echo esc_url( $poster_url ); ?>"
+				alt="<?php echo esc_attr( $poster_alt ); ?>"
+				class="absolute inset-0 hidden h-full w-full object-cover object-center md:block"
 			/>
 		<?php endif; ?>
 
