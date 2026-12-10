@@ -1069,8 +1069,8 @@ a.gbp-btn:hover,
   bottom: 2rem;
 }
 
-.bottom-\[max\(1\.5rem\2c env\(safe-area-inset-bottom\)\)\] {
-  bottom: max(1.5rem, env(safe-area-inset-bottom));
+.bottom-\[max\(1rem\2c env\(safe-area-inset-bottom\)\)\] {
+  bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 .left-5 {
@@ -1178,16 +1178,16 @@ a.gbp-btn:hover,
   aspect-ratio: 1 / 1;
 }
 
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
 .h-1\/2 {
   height: 50%;
 }
 
 .h-\[100px\] {
   height: 100px;
-}
-
-.h-\[100svh\] {
-  height: 100svh;
 }
 
 .h-\[100vh\] {
@@ -2167,8 +2167,20 @@ a.gbp-btn:hover,
     aspect-ratio: 1053/702;
   }
 
+  .md\:aspect-auto {
+    aspect-ratio: auto;
+  }
+
   .md\:h-\[100px\] {
     height: 100px;
+  }
+
+  .md\:h-\[100svh\] {
+    height: 100svh;
+  }
+
+  .md\:h-\[100vh\] {
+    height: 100vh;
   }
 
   .md\:h-\[140px\] {
@@ -2342,6 +2354,11 @@ a.gbp-btn:hover,
 
   .md\:bg-transparent {
     background-color: transparent;
+  }
+
+  .md\:object-cover {
+    -o-object-fit: cover;
+       object-fit: cover;
   }
 
   .md\:p-8 {

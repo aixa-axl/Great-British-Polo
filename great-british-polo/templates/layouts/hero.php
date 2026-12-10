@@ -26,10 +26,11 @@ if ( ! $video_url && ! $poster_url ) {
 }
 ?>
 <section class="relative w-full overflow-hidden bg-night" aria-label="<?php echo esc_attr__( 'Hero', 'great-british-polo' ); ?>">
-	<div class="relative h-[100vh] h-[100svh] w-full lg:h-[100vh]">
+	<?php /* Mobile uses a landscape frame so baked-in video logos are not side-cropped; desktop stays full-bleed. */ ?>
+	<div class="relative aspect-video w-full md:aspect-auto md:h-[100vh] md:h-[100svh] lg:h-[100vh]">
 		<?php if ( $video_url ) : ?>
 			<video
-				class="absolute inset-0 h-full w-full object-cover object-center"
+				class="absolute inset-0 h-full w-full object-contain object-center md:object-cover"
 				autoplay
 				muted
 				loop
@@ -42,13 +43,13 @@ if ( ! $video_url && ! $poster_url ) {
 			<img
 				src="<?php echo esc_url( $poster_url ); ?>"
 				alt="<?php echo esc_attr( $poster_alt ); ?>"
-				class="absolute inset-0 h-full w-full object-cover object-center"
+				class="absolute inset-0 h-full w-full object-contain object-center md:object-cover"
 			/>
 		<?php endif; ?>
 
 		<?php if ( $has_copy ) : ?>
 			<div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" aria-hidden="true"></div>
-			<div class="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-5 z-10 w-[calc(100%-2.5rem)] max-w-[640px] pr-5 text-white md:bottom-12 md:left-8 md:w-auto md:pr-8 lg:bottom-[60px] lg:left-[60px] lg:pr-[60px]">
+			<div class="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-5 z-10 w-[calc(100%-2.5rem)] max-w-[640px] pr-5 text-white md:bottom-12 md:left-8 md:w-auto md:pr-8 lg:bottom-[60px] lg:left-[60px] lg:pr-[60px]">
 				<div class="flex flex-col gap-1.5 md:gap-2">
 					<?php if ( $heading ) : ?>
 						<h1 class="font-display text-[28px] leading-[1.2] tracking-[-0.28px] md:text-[34px] md:tracking-[-0.34px] lg:text-[35px] lg:tracking-[-0.35px]">
