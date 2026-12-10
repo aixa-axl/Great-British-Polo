@@ -32,7 +32,7 @@ if ( ! $video_url && ! $poster_url ) {
 	 * Desktop: full-bleed cover.
 	 */
 	?>
-	<div class="relative h-[75svh] min-h-[520px] w-full md:h-[100vh] md:h-[100svh] md:min-h-0 lg:h-[100vh]">
+	<div class="relative h-[90svh] min-h-[520px] w-full md:h-[100vh] md:h-[100svh] md:min-h-0 lg:h-[100vh]">
 		<?php if ( $video_url ) : ?>
 			<video
 				class="absolute inset-0 h-full w-full object-contain object-center md:object-cover"

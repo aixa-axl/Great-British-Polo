@@ -1206,12 +1206,12 @@ a.gbp-btn:hover,
   height: 63px;
 }
 
-.h-\[75svh\] {
-  height: 75svh;
-}
-
 .h-\[80px\] {
   height: 80px;
+}
+
+.h-\[90svh\] {
+  height: 90svh;
 }
 
 .h-auto {
