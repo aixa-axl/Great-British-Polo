@@ -1129,6 +1129,10 @@ a.gbp-btn:hover,
   pointer-events: none;
 }
 
+.static {
+  position: static;
+}
+
 .absolute {
   position: absolute;
 }
@@ -2259,6 +2263,10 @@ a.gbp-btn:hover,
 
   .md\:block {
     display: block;
+  }
+
+  .md\:hidden {
+    display: none;
   }
 
   .md\:aspect-\[1053\/702\] {
