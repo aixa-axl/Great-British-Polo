@@ -1813,6 +1813,30 @@
                         }
                     ]
                 },
+                "layout_gbp_instagram_feed": {
+                    "key": "layout_gbp_instagram_feed",
+                    "name": "instagram_feed",
+                    "label": "Instagram feed",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_gbp_instagram_feed_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "e.g. Follow us on Instagram",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_gbp_instagram_feed_shortcode",
+                            "label": "Smash Balloon shortcode",
+                            "name": "shortcode",
+                            "type": "text",
+                            "instructions": "Install Smash Balloon Social Photo Feed (free), connect a Creator/Business Instagram account, create a feed, then paste the Embed shortcode here (e.g. [instagram-feed feed=1]).",
+                            "required": 0
+                        }
+                    ]
+                },
                 "layout_gbp_framed_cta": {
                     "key": "layout_gbp_framed_cta",
                     "name": "framed_cta",
@@ -1957,5 +1981,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796700000
+    "modified": 1797000000
 }
