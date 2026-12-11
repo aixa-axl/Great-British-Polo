@@ -1554,10 +1554,6 @@ a.gbp-btn:hover,
   max-width: 794px;
 }
 
-.max-w-\[800px\] {
-  max-width: 800px;
-}
-
 .max-w-\[840px\] {
   max-width: 840px;
 }
@@ -1572,6 +1568,10 @@ a.gbp-btn:hover,
 
 .max-w-\[889px\] {
   max-width: 889px;
+}
+
+.max-w-\[900px\] {
+  max-width: 900px;
 }
 
 .max-w-\[932px\] {

@@ -53,7 +53,7 @@ $backgrounds = array(
 		<?php endif; ?>
 
 		<?php if ( $has_items ) : ?>
-			<div class="mx-auto flex w-full max-w-[800px] flex-col gap-10 md:gap-12 lg:gap-[53px]">
+			<div class="mx-auto flex w-full max-w-[900px] flex-col gap-10 md:gap-12 lg:gap-[53px]">
 				<?php foreach ( $items as $item ) : ?>
 					<?php
 					$image      = isset( $item['image'] ) ? $item['image'] : null;
