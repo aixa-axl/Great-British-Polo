@@ -53,7 +53,7 @@ $backgrounds = array(
 		<?php endif; ?>
 
 		<?php if ( $has_items ) : ?>
-			<div class="flex w-full flex-col gap-10 md:gap-12 lg:gap-[53px]">
+			<div class="mx-auto flex w-full max-w-[636px] flex-col gap-10 md:gap-12 lg:gap-[53px]">
 				<?php foreach ( $items as $item ) : ?>
 					<?php
 					$image      = isset( $item['image'] ) ? $item['image'] : null;
@@ -78,7 +78,7 @@ $backgrounds = array(
 						? 'aspect-square h-auto w-full object-cover lg:aspect-auto lg:h-full lg:w-full lg:min-h-0'
 						: 'aspect-[372/351] h-auto w-full object-cover lg:aspect-auto lg:h-full lg:w-full lg:min-h-0';
 					?>
-					<article class="grid w-full grid-cols-1 gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:h-[471px] lg:grid-cols-2 lg:items-stretch lg:gap-[72px] lg:overflow-hidden lg:p-[60px] <?php echo esc_attr( $panel_bg ); ?>">
+					<article class="grid w-full grid-cols-1 gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:h-[471px] lg:grid-cols-2 lg:items-stretch lg:gap-8 lg:overflow-hidden lg:p-8 <?php echo esc_attr( $panel_bg ); ?>">
 						<?php if ( $image_url ) : ?>
 							<img
 								src="<?php echo esc_url( $image_url ); ?>"
