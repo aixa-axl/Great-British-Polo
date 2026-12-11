@@ -373,6 +373,15 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_gbp_experience_panels_section_id",
+                            "label": "Section ID",
+                            "name": "section_id",
+                            "type": "text",
+                            "instructions": "Optional. Anchor for same-page links, e.g. experience. Link a button to #experience (or /page-slug/#experience). Letters, numbers and hyphens only.",
+                            "required": 0,
+                            "placeholder": "experience"
+                        },
+                        {
                             "key": "field_gbp_experience_cards",
                             "label": "Cards",
                             "name": "cards",
@@ -2018,5 +2027,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797100000
+    "modified": 1797103600
 }

@@ -10,6 +10,7 @@ $statement_heading   = get_sub_field( 'statement_heading' );
 $statement_style     = get_sub_field( 'statement_style' );
 $statement_text      = get_sub_field( 'statement_text' );
 $statement_button    = get_sub_field( 'statement_button' );
+$section_id          = sanitize_title( (string) get_sub_field( 'section_id' ) );
 $statement_url       = gbp_image_url( $statement_image );
 $has_cards           = is_array( $cards ) && $cards;
 $is_invite           = ( 'invite' === $statement_style );
@@ -19,7 +20,7 @@ if ( ! $has_cards && ! $statement_url && ! $statement_heading && ! $statement_te
 	return;
 }
 ?>
-<section class="bg-night">
+<section class="bg-night scroll-mt-24"<?php echo $section_id ? ' id="' . esc_attr( $section_id ) . '"' : ''; ?>>
 	<?php if ( $has_cards ) : ?>
 		<div class="grid grid-cols-1 md:grid-cols-2">
 			<?php foreach ( $cards as $card ) : ?>
