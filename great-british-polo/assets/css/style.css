@@ -3104,6 +3104,10 @@ a.gbp-btn:hover,
     padding: 2.5rem;
   }
 
+  .lg\:p-8 {
+    padding: 2rem;
+  }
+
   .lg\:p-\[60px\] {
     padding: 60px;
   }
