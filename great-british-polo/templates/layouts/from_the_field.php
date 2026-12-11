@@ -75,10 +75,10 @@ $backgrounds = array(
 					}
 
 					$image_class = $logo_url
-						? 'aspect-square h-auto w-full object-cover lg:h-[476px] lg:w-[476px] lg:shrink-0'
-						: 'aspect-[372/351] h-auto w-full object-cover lg:h-[351px] lg:w-[372px] lg:shrink-0 lg:aspect-auto';
+						? 'aspect-square h-auto w-full object-cover'
+						: 'aspect-[372/351] h-auto w-full object-cover lg:aspect-square';
 					?>
-					<article class="flex w-full flex-col gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:flex-row lg:items-center lg:gap-[72px] lg:p-[60px] <?php echo esc_attr( $panel_bg ); ?>">
+					<article class="grid w-full grid-cols-1 gap-8 px-5 py-8 text-champagne md:gap-10 md:px-8 md:py-10 lg:grid-cols-2 lg:items-center lg:gap-[72px] lg:p-[60px] <?php echo esc_attr( $panel_bg ); ?>">
 						<?php if ( $image_url ) : ?>
 							<img
 								src="<?php echo esc_url( $image_url ); ?>"
@@ -88,7 +88,7 @@ $backgrounds = array(
 						<?php endif; ?>
 
 						<?php if ( $has_copy ) : ?>
-							<div class="flex w-full max-w-[432px] flex-col items-start gap-4 md:gap-5 lg:gap-[21px]">
+							<div class="flex w-full flex-col items-start gap-4 md:gap-5 lg:gap-[21px]">
 								<?php if ( $logo_url ) : ?>
 									<img
 										src="<?php echo esc_url( $logo_url ); ?>"

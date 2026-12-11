@@ -2771,6 +2771,10 @@ a.gbp-btn:hover,
     aspect-ratio: auto;
   }
 
+  .lg\:aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+
   .lg\:h-\[100vh\] {
     height: 100vh;
   }
@@ -2781,10 +2785,6 @@ a.gbp-btn:hover,
 
   .lg\:h-\[184px\] {
     height: 184px;
-  }
-
-  .lg\:h-\[351px\] {
-    height: 351px;
   }
 
   .lg\:h-\[476px\] {
@@ -2867,10 +2867,6 @@ a.gbp-btn:hover,
     width: 325px;
   }
 
-  .lg\:w-\[372px\] {
-    width: 372px;
-  }
-
   .lg\:w-\[401px\] {
     width: 401px;
   }
@@ -2921,6 +2917,10 @@ a.gbp-btn:hover,
 
   .lg\:shrink-0 {
     flex-shrink: 0;
+  }
+
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .lg\:grid-cols-4 {
