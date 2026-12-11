@@ -51,7 +51,7 @@ if ( ! $title && ! $subtitle && ! $body && ! $logo_url && empty( $button['url'] 
 				<img
 					src="<?php echo esc_url( $logo_url ); ?>"
 					alt="<?php echo esc_attr( gbp_image_alt( $logo ) ); ?>"
-					class="h-auto w-full max-w-[58px] object-contain"
+					class="h-auto w-full max-w-[96px] object-contain md:max-w-[120px]"
 				/>
 			<?php endif; ?>
 		</div>
