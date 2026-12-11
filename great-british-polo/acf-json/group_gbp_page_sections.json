@@ -1209,6 +1209,23 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_gbp_schedule_background",
+                            "label": "Background",
+                            "name": "background",
+                            "type": "select",
+                            "instructions": "Night is the default. Choose Forest for a green panel. Existing schedules stay Night until you change this.",
+                            "required": 0,
+                            "choices": {
+                                "night": "Night",
+                                "forest": "Forest"
+                            },
+                            "default_value": "night",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0
+                        },
+                        {
                             "key": "field_gbp_schedule_heading",
                             "label": "Heading",
                             "name": "heading",
@@ -2001,5 +2018,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797007200
+    "modified": 1797100000
 }
